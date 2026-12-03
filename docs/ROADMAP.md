@@ -1,0 +1,28 @@
+# Topluluk Kur — Yol haritası
+
+North Star: **Yaşayan Topluluk Sayısı** — son 4 haftanın her birinde en az 1 etkinliği olan ve en az 10 aktif üyesi bulunan topluluklar.
+
+| Sprint | Süre | Hedef | Kabul kriteri | Durum |
+| --- | --- | --- | --- | --- |
+| S0 – Concierge pilot | 2 hafta | Landing + form + WhatsApp ile ilk kohort (kodsuz) | 10+ başvuru, en az 5 ödeme taahhüdü | ⏳ |
+| S1 – Temel | 2 hafta | Auth, `communities`, `community_members`, roller, RLS, public sayfa | Başka topluluğun verisini görememe testi geçer | ✅ |
+| S2 – Kişiler | 2 hafta | `contacts`, aşama panosu, katılım formu + KVKK onayı | Form → kontak → aşama taşıma uçtan uca çalışır | ✅ (CSV import hariç) |
+| S3 – Ritim | 2 hafta | Etkinlik, yoklama, haftalık seri, danışan seans kaydı | Pilot kurucuların %70'i haftalık etkinliği sistemden girer | ⏳ |
+| S4 – Oyun | 2 hafta | Rozetler, kohort lig tablosu, mentor eşleştirme | XP yalnızca sunucudan yazılır; tavan kuralı test edilir | 🟡 XP çekirdeği hazır |
+| S5 – Gelir | 2 hafta | Planlar, plan limitleri, iyzico, komisyon kaydı | İlk ücretli abonelik sistemden alınır | ⏳ |
+
+## Sıradaki işler (S2 tamamlama + S3)
+
+- [ ] CSV import (`contacts`, `source = 'import'`)
+- [ ] Kişi detay sayfası: notlar, etiketler, danışan seansları
+- [ ] Üye davet linki (`community_members` için davet tokenı)
+- [ ] `events` + `event_attendance` tabloları, haftalık seri hesaplama
+- [ ] Cloudflare Turnstile ile katılım formu koruması
+- [ ] Aydınlatma metni sayfası (KVKK Uyum Kiti şablonundan)
+
+## Bilinçli olarak MVP dışında
+
+- Yerleşik chat / forum → WhatsApp, Telegram veya Discord linki
+- Video LMS → canlı oturum + kayıt linki
+- Mobil uygulama → mobile-first responsive web
+- AI özellikleri → ilk 100 aktif kurucudan sonra
