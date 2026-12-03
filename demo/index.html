@@ -7,6 +7,10 @@
 <title>Topluluk Kur — Canlı Demo</title>
 <meta name="description" content="Topluluk Kur etkileşimli demo: topluluğunu kur, kişilerini yönet, etkinlik yap, linklerini onaya gönder.">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#d9480f">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/qrcode-generator/qrcode.js"></script>
 <style>
 :root{--b50:#fff4ec;--b100:#ffe3cf;--b500:#e8590c;--b600:#d9480f;--b700:#b8390b;--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--canvas:#fafaf9;--ok:#047857;--okbg:#ecfdf5;--warn:#b45309;--warnbg:#fffbeb;--err:#b91c1c;--errbg:#fef2f2}
 *{box-sizing:border-box}html{color-scheme:light}
@@ -45,7 +49,7 @@ label.f{display:block;margin-bottom:12px}label.f>span{display:block;font-size:13
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:var(--canvas)}
 .tag{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11px;margin-right:4px}
 .t-form{background:var(--b50);color:var(--b700)}.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-err{background:var(--errbg);color:var(--err)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0;overflow-x:auto}.tabs a{flex:none}
 .tabs a{text-decoration:none;padding:10px 16px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a.on{color:var(--ink);border-color:var(--b600)}
 .kanban{overflow-x:auto;padding-bottom:6px}
@@ -75,6 +79,45 @@ details>summary{cursor:pointer;color:var(--b700);font-weight:600;font-size:14px}
 footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var(--muted)}
 footer .wrap{padding:20px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header.top{position:relative;z-index:40}
+.mega{display:none;gap:2px;flex:1;margin-left:12px}
+.mega button{background:none;border:0;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer}
+.mega button:hover,.mega button[aria-expanded="true"]{background:var(--canvas)}
+.mega-panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.mega-panel .wrap{display:grid;gap:24px;padding:28px 16px}
+.mega-panel a{display:block;text-decoration:none;border-radius:12px;padding:10px 12px}.mega-panel a:hover{background:var(--canvas)}
+.mega-items{display:grid;gap:4px}
+nav.main .m-hide{display:none}
+@media(min-width:768px){.mega{display:flex}.mega-panel .wrap{grid-template-columns:240px 1fr}.mega-items{grid-template-columns:1fr 1fr}nav.main .m-hide{display:inline-block}}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(6px)}
+.bottom ul{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin:0;padding:0}
+.bottom a,.bottom button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;background:none;border:0;width:100%;cursor:pointer}
+.bottom .on{color:var(--b700)}.bottom svg{width:24px;height:24px}
+.sheet{position:fixed;inset:0;z-index:49;background:#fff;overflow:auto;padding:16px 16px 96px}
+.sheet h2{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:20px 0 8px}
+.sheet ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px}
+.sheet li+li{border-top:1px solid var(--line)}.sheet a{display:block;padding:12px 16px;text-decoration:none}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+@media(min-width:768px){.bottom,.sheet{display:none}body{padding-bottom:0}}
+.site-foot{display:grid;gap:28px;padding:40px 16px}
+@media(min-width:800px){.site-foot{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.site-foot h2{font-size:14px;margin:0 0 10px}.site-foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.site-foot a{text-decoration:none;color:var(--muted)}.site-foot a:hover{color:var(--ink)}
+.foot-bottom{border-top:1px solid var(--line)}.foot-bottom .wrap{padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px}
+.map{height:60vh;min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;z-index:0}
+.map-sm{height:220px;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:0;margin-top:6px}
+.tk-marker{background:transparent;border:0}
+.tk-marker span{display:grid;place-items:center;width:36px;height:36px;border-radius:999px 999px 999px 0;transform:rotate(-45deg);background:var(--b600);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);color:#fff;font:700 10px/1 system-ui,sans-serif}
+.tk-marker span b{transform:rotate(45deg)}
+.tk-popup strong{display:block;font-size:14px}.tk-popup .meta{color:var(--muted);font-size:12px;margin:2px 0 8px}
+.tk-popup a{color:var(--b700);font-weight:600;margin-right:10px}
+.qr-box svg{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--b600);background:var(--b50);font-weight:700}
+.prose p,.prose li{line-height:1.7}.prose h2{margin-top:28px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.faq summary{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -96,16 +139,27 @@ footer .wrap{padding:20px 16px;display:flex;flex-wrap:wrap;justify-content:space
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#/"><span class="logo" aria-hidden="true">TK</span>Topluluk Kur</a>
-    <nav class="main" id="nav" aria-label="Ana menü"></nav>
+    <nav class="mega" id="mega" aria-label="Ana menü"></nav>
+    <nav class="main" id="nav" aria-label="Hesap menüsü"></nav>
   </div>
+  <div id="mega-panel"></div>
 </header>
 <main id="app" class="wrap" tabindex="-1"></main>
 <footer>
-  <div class="wrap">
-    <span>© Topluluk Kur · IZM Game Studios</span>
-    <span><a href="https://github.com/izmgamestudios/toplulukkur">Kaynak kod (GitHub)</a> · Öğren → Uygula → Paylaş → Mentor ol</span>
+  <div class="wrap site-foot">
+    <div>
+      <a class="brand" href="#/"><span class="logo" aria-hidden="true">TK</span>Topluluk Kur</a>
+      <p class="muted small" style="max-width:300px">Topluluk kurmayı öğreten topluluk. Her katılımcı kendi topluluğunu kurar; mezun olan mentor olur.</p>
+      <p class="small"><a href="mailto:izmgamestudios@gmail.com" style="color:var(--b700)">izmgamestudios@gmail.com</a></p>
+    </div>
+    <nav aria-label="Platform"><h2>Platform</h2><ul><li><a href="#/panel">Kurucu paneli</a></li><li><a href="#/linkler">Link dizini</a></li><li><a href="#/harita">Topluluk haritası</a></li><li><a href="#/hakkimizda">Nasıl çalışır?</a></li></ul></nav>
+    <nav aria-label="Hakkında"><h2>Hakkında</h2><ul><li><a href="#/hakkimizda">Hakkımızda</a></li><li><a href="#/emegi-gecenler">Emeği geçenler</a></li><li><a href="#/sss">Sık sorulan sorular</a></li><li><a href="#/iletisim">İletişim</a></li></ul></nav>
+    <nav aria-label="Yasal"><h2>Yasal</h2><ul><li><a href="#/kvkk">KVKK aydınlatma metni</a></li><li><a href="#/sss">Link onay kuralları</a></li><li><a href="https://github.com/izmgamestudios/toplulukkur">Kaynak kod (GitHub)</a></li></ul></nav>
   </div>
+  <div class="foot-bottom"><div class="wrap"><span>© 2026 Topluluk Kur · IZM Game Studios, Sakarya</span><span>Harita verileri © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları</span></div></div>
 </footer>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Menü" hidden></div>
+<nav class="bottom" id="bottom" aria-label="Alt menü"></nav>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -133,8 +187,25 @@ const LINK_TYPES = {
   form:{label:'Başvuru formu',badge:'FRM',ph:'https://forms.gle/...',re:GENERIC,strip:false}
 };
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+const MEGA = [
+  {key:'platform', label:'Platform', intro:'Topluluğunu tek panelden yönet: kişiler, etkinlikler, linkler ve QR.', items:[
+    ['#/panel','Kurucu paneli','Toplulukların, XP’n ve seviyen'],['#/panel','Kişi panosu','Hedef kitleden ekibe 7 aşamalı yaşam döngüsü'],
+    ['#/panel','Etkinlik ve haftalık seri','Yoklama al, ritmini sürdür'],['#/panel','Linkler ve QR','Onaylı gruplar, takipli linkler, QR ile katılım']]},
+  {key:'kesfet', label:'Keşfet', intro:'Yakınındaki ya da dünyanın öbür ucundaki toplulukları bul.', items:[
+    ['#/harita','Topluluk haritası','OpenStreetMap üzerinde yerel buluşma noktaları'],['#/linkler?kapsam=local','Yerel topluluklar','Şehrindeki gruplar ve başvurular'],
+    ['#/linkler?kapsam=national','Ulusal topluluklar','Ülke çapındaki kanallar'],['#/linkler?kapsam=international','Uluslararası','Sınır tanımayan topluluklar']]},
+  {key:'ogren', label:'Öğren', intro:'Topluluk kurmayı, kendi topluluğunu kurarak öğren.', items:[
+    ['#/hakkimizda','Kurucu Kampı','8 haftada yaşayan bir topluluk'],['#/sss','Seviyeler ve XP','Kıvılcım’dan Kurucu Usta’ya'],['#/sss','Sık sorulan sorular','Linkler, onay, QR, KVKK']]},
+  {key:'hakkinda', label:'Hakkında', intro:'Topluluk Kur’u kim, neden yapıyor?', items:[
+    ['#/hakkimizda','Hakkımızda','Vizyon ve ilkeler'],['#/emegi-gecenler','Emeği geçenler','Ekip ve açık kaynak teşekkürleri'],
+    ['#/iletisim','İletişim','Bize ulaş'],['#/kvkk','KVKK aydınlatma metni','Kişisel veriler nasıl işlenir']]}
+];
+const ICONS = {home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', compass:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm3.5-12.5-2 5-5 2 2-5z', map:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zm0 0v14m6-12v14', grid:'M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z', menu:'M4 7h16M4 12h16M4 17h16', chevron:'m6 9 6 6 6-6'};
+const icon = (n, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+const BOTTOM = [['#/','Ana sayfa','home',''],['#/linkler','Keşfet','compass','linkler'],['#/harita','Harita','map','harita'],['#/panel','Panel','grid','panel']];
+const SOURCES = ['qr','link-dizini','harita'];
 const ME = 'me';
-const STORE_KEY = 'toplulukkur-demo-v1';
+const STORE_KEY = 'toplulukkur-demo-v2';
 const DAY = 864e5;
 
 // ------------------------------------------------------------------ helpers
@@ -183,9 +254,10 @@ function sampleState() {
   const mk = (slug, name, description, owner) => { const c = {id:uid(), slug, name, description, owner, isPublic:true, createdAt:new Date(now - 30*DAY).toISOString()}; s.communities.push(c); return c; };
   const mine = mk('sakarya-kurucular', 'Sakarya Kurucular Kulübü', 'Sakarya’da girişim kuran ve kurmak isteyenlerin buluştuğu topluluk. Her hafta bir buluşma, ayda bir demo günü.', ME);
   const ist = mk('istanbul-oyun-gelistiricileri', 'İstanbul Oyun Geliştiricileri', 'Bağımsız oyun geliştiricileri için haftalık game jam ve oyun testi buluşmaları.', 'u2');
+  const izm = mk('izmir-tasarim-toplulugu', 'İzmir Tasarım Topluluğu', 'UI/UX ve grafik tasarımcılar için portfolyo geceleri ve atölyeler.', 'u4');
   const ber = mk('berlin-turk-girisimciler', 'Berlin Türk Girişimciler', 'Almanya’daki Türk kurucular için ağ, mentorluk ve yatırımcı buluşmaları.', 'u3');
   const people = [['Ayşe Demir','lead'],['Mehmet Kaya','lead'],['Elif Şahin','follower'],['Can Yıldız','member'],['Zeynep Arslan','member'],['Burak Çelik','active_member'],['Selin Koç','customer'],['Emre Aydın','client'],['Deniz Öztürk','team']];
-  people.forEach(([n, st], i) => s.contacts.push({id:uid(), communityId:mine.id, name:n, email:slugify(n).replace(/-/g,'.') + '@ornek.com', stage:st, source:i < 2 ? 'join_form' : 'manual', consent:i !== 3, createdAt:new Date(now - (20 - i)*DAY).toISOString()}));
+  people.forEach(([n, st], i) => s.contacts.push({id:uid(), communityId:mine.id, name:n, email:slugify(n).replace(/-/g,'.') + '@ornek.com', stage:st, source:i < 2 ? 'join_form' : 'manual', tags:i === 0 ? ['qr'] : [], consent:i !== 3, createdAt:new Date(now - (20 - i)*DAY).toISOString()}));
   const ev = (cid, title, daysAgo, mode, loc) => { const e = {id:uid(), communityId:cid, title, startsAt:new Date(now - daysAgo*DAY).toISOString(), mode, location:loc}; s.events.push(e); return e; };
   const e1 = ev(mine.id, 'Kurucu kahvesi #3', 1, 'offline', 'Sakarya Kent Kütüphanesi');
   const e2 = ev(mine.id, 'Kurucu kahvesi #2', 8, 'offline', 'Sakarya Kent Kütüphanesi');
@@ -193,14 +265,15 @@ function sampleState() {
   ev(mine.id, 'Demo günü', -6, 'hybrid', 'Sakarya Teknokent + YouTube canlı');
   ev(ist.id, 'Hafta sonu game jam', -3, 'offline', 'Kadıköy');
   s.contacts.filter((c) => c.communityId === mine.id).slice(2, 7).forEach((c) => { s.attendance.push({eventId:e1.id, contactId:c.id}); s.attendance.push({eventId:e2.id, contactId:c.id}); });
-  const link = (cid, type, title, url, scope, country, city, status) => s.links.push({id:uid(), communityId:cid, type, title, url, scope, country:scope === 'international' ? null : country, city:scope === 'local' ? city : null, status, note:null, createdAt:new Date(now - 5*DAY).toISOString()});
-  link(mine.id, 'telegram', 'Sakarya kurucular Telegram grubu', 'https://t.me/sakaryakurucular', 'local', 'TR', 'Sakarya', 'approved');
-  link(mine.id, 'form', 'Demo günü başvuru formu', 'https://forms.gle/ornekBasvuru', 'local', 'TR', 'Sakarya', 'approved');
+  const link = (cid, type, title, url, scope, country, city, status, lat = null, lng = null) => s.links.push({id:uid(), communityId:cid, type, title, url, scope, country:scope === 'international' ? null : country, city:scope === 'local' ? city : null, status, note:null, lat:scope === 'local' ? lat : null, lng:scope === 'local' ? lng : null, createdAt:new Date(now - 5*DAY).toISOString()});
+  link(mine.id, 'telegram', 'Sakarya kurucular Telegram grubu', 'https://t.me/sakaryakurucular', 'local', 'TR', 'Sakarya', 'approved', 40.7731, 30.3948);
+  link(mine.id, 'form', 'Demo günü başvuru formu', 'https://forms.gle/ornekBasvuru', 'local', 'TR', 'Sakarya', 'approved', 40.7569, 30.3783);
+  link(izm.id, 'telegram', 'İzmir tasarımcılar grubu', 'https://t.me/izmirtasarim', 'local', 'TR', 'İzmir', 'approved', 38.4237, 27.1428);
   link(mine.id, 'youtube', 'Demo günü kayıtları', 'https://www.youtube.com/@sakarya-kurucular', 'national', 'TR', null, 'pending');
-  link(mine.id, 'whatsapp', 'Duyuru kanalı', 'https://whatsapp.com/channel/0029VaOrnek', 'local', 'TR', 'Sakarya', 'pending');
-  link(ist.id, 'skool', 'Oyun geliştirme sınıfı', 'https://www.skool.com/istanbul-gamedev', 'local', 'TR', 'İstanbul', 'approved');
+  link(mine.id, 'whatsapp', 'Duyuru kanalı', 'https://whatsapp.com/channel/0029VaOrnek', 'local', 'TR', 'Sakarya', 'pending', 40.7810, 30.4020);
+  link(ist.id, 'skool', 'Oyun geliştirme sınıfı', 'https://www.skool.com/istanbul-gamedev', 'local', 'TR', 'İstanbul', 'approved', 40.9903, 29.0290);
   link(ist.id, 'slack', 'Geliştirici Slack', 'https://join.slack.com/t/istgamedev/shared_invite/zt-ornek', 'national', 'TR', null, 'approved');
-  link(ber.id, 'facebook', 'Berlin Türk girişimciler grubu', 'https://www.facebook.com/groups/berlinturkgirisim', 'local', 'DE', 'Berlin', 'approved');
+  link(ber.id, 'facebook', 'Berlin Türk girişimciler grubu', 'https://www.facebook.com/groups/berlinturkgirisim', 'local', 'DE', 'Berlin', 'approved', 52.4987, 13.4180);
   link(ber.id, 'email', 'Mentorluk başvurusu', 'mailto:mentor@ornek.org', 'international', null, null, 'pending');
   link(ber.id, 'website', 'Topluluk web sitesi', 'https://ornek.org/berlin', 'international', null, null, 'approved');
   const xp = (cid, action, points, daysAgo) => s.xp.push({communityId:cid, user:ME, action, points, at:new Date(now - daysAgo*DAY).toISOString()});
@@ -246,11 +319,22 @@ function parseRoute() {
 }
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 
+let megaOpen = null, sheetOpen = false;
 function renderNav(active) {
-  const items = [['#/linkler','Linkler','linkler'],['#/panel','Panel','panel']];
-  if (state.role === 'admin') items.push(['#/yonetim','Link onayları','yonetim']);
-  document.getElementById('nav').innerHTML = items.map(([h, l, k]) => `<a href="${h}" class="${k === active ? 'on' : ''}">${l}</a>`).join('');
+  const items = [['#/panel','Panel','panel','m-hide']];
+  if (state.role === 'admin') items.unshift(['#/yonetim','Link onayları','yonetim','']);
+  document.getElementById('nav').innerHTML = items.map(([h, l, k, c]) => `<a href="${h}" class="${c} ${k === active ? 'on' : ''}">${l}</a>`).join('');
   document.getElementById('role').value = state.role;
+  document.getElementById('mega').innerHTML = MEGA.map((g) => `<button type="button" id="mega-trigger-${g.key}" data-action="mega" data-key="${g.key}" aria-expanded="${megaOpen === g.key}" aria-controls="mega-panel-inner">${g.label} ${icon('chevron', 14)}</button>`).join('');
+  const g = MEGA.find((x) => x.key === megaOpen);
+  document.getElementById('mega-panel').innerHTML = g ? `<div class="mega-panel" id="mega-panel-inner"><div class="wrap"><div><p style="font-size:18px;font-weight:700;margin:0">${g.label}</p><p class="muted small">${g.intro}</p></div>
+    <div class="mega-items">${g.items.map(([h, t, d]) => `<a href="${h}"><strong style="display:block">${t}</strong><span class="muted small">${d}</span></a>`).join('')}</div></div></div>` : '';
+  document.getElementById('bottom').innerHTML = `<ul>${BOTTOM.map(([h, l, ic, k]) => { const on = !sheetOpen && k === active && (k !== '' || parseRoute().parts.length === 0); return `<li><a href="${h}" class="${on ? 'on' : ''}" ${on ? 'aria-current="page"' : ''}>${icon(ic)}${l}</a></li>`; }).join('')}
+    <li><button type="button" data-action="sheet" aria-expanded="${sheetOpen}" aria-controls="sheet" class="${sheetOpen ? 'on' : ''}">${icon('menu')}Menü</button></li></ul>`;
+  const sheet = document.getElementById('sheet');
+  sheet.hidden = !sheetOpen;
+  sheet.innerHTML = sheetOpen ? MEGA.map((x) => `<h2>${x.label}</h2><ul>${x.items.map(([h, t, d]) => `<li><a href="${h}"><strong style="display:block">${t}</strong><span class="muted small">${d}</span></a></li>`).join('')}</ul>`).join('') : '';
+  document.body.style.overflow = sheetOpen ? 'hidden' : '';
 }
 
 function render() {
@@ -261,13 +345,16 @@ function render() {
     if (parts.length === 0) html = viewHome();
     else if (parts[0] === 'panel' && parts.length === 1) { active = 'panel'; html = viewPanel(); }
     else if (parts[0] === 'panel') { active = 'panel'; html = viewCommunity(parts[1], parts[2] || 'kisiler'); }
-    else if (parts[0] === 'c') html = viewPublic(parts[1]);
+    else if (parts[0] === 'c') html = viewPublic(parts[1], query);
+    else if (parts[0] === 'harita') { active = 'harita'; html = viewMap(); }
+    else if (PAGES[parts[0]]) html = PAGES[parts[0]]();
     else if (parts[0] === 'linkler') { active = 'linkler'; html = viewDirectory(query); }
     else if (parts[0] === 'yonetim') { active = 'yonetim'; html = viewAdmin(query); }
     else if (parts[0] === 'go') html = viewGo(parts[1]);
     else html = notFound();
   } catch (err) { console.error(err); html = `<p class="msg err">Bir hata oluştu. “Örnek verilerle sıfırla” ile demoyu yenileyebilirsin.</p>`; }
   renderNav(active);
+  destroyMaps();
   app.innerHTML = html;
   bindDynamic();
 }
@@ -295,7 +382,10 @@ function viewHome() {
       ['3. Link ekle → admin onayı','Telegram, WhatsApp, Slack, Facebook, Skool, YouTube, web, e-posta, form. Sonra rolünü “Platform admini” yapıp onayla.', mine ? '#/panel/' + mine.slug + '/linkler' : '#/panel'],
       ['4. Katılım sayfası','Herkese açık sayfa, onaylı linkler, yaklaşan etkinlikler ve KVKK onaylı katılım formu.', mine ? '#/c/' + mine.slug : '#/linkler'],
       ['5. Lokasyonlu link dizini','Yerel, ulusal, uluslararası; ülke, şehir ve platforma göre filtrele.', '#/linkler'],
-      ['6. Takipli yönlendirme','Her link /go/… üzerinden açılır: sadece onaylı linkler çalışır ve tıklamalar sayılır.', '#/linkler']
+      ['6. Takipli yönlendirme','Her link /go/… üzerinden açılır: sadece onaylı linkler çalışır ve tıklamalar sayılır.', '#/linkler'],
+      ['7. QR ile katılım','Paylaş & QR sekmesinden QR’ı indir; QR ile gelenler “QR” etiketiyle panona düşer.', mine ? '#/panel/' + mine.slug + '/paylas' : '#/panel'],
+      ['8. Topluluk haritası','Yerel buluşma noktaları OpenStreetMap üzerinde; yerel link eklerken haritaya tıkla.', '#/harita'],
+      ['9. Mobil uyum','Telefonda alt menü ve tam ekran menü; masaüstünde mega menü.', '#/sss']
     ].map(([t, d, h]) => `<a class="card" style="text-decoration:none" href="${esc(h)}"><h3>${t}</h3><p class="muted small" style="margin:6px 0 0">${d}</p></a>`).join('')}
   </div>`;
 }
@@ -323,7 +413,7 @@ function viewPanel() {
 
 function communityHeader(c, tab) {
   const lv = levelFor(communityXp(c.id)); const st = streak(c.id);
-  const tabs = [['kisiler','Kişiler',''],['etkinlikler','Etkinlikler','/etkinlikler'],['linkler','Linkler','/linkler']];
+  const tabs = [['kisiler','Kişiler',''],['etkinlikler','Etkinlikler','/etkinlikler'],['linkler','Linkler','/linkler'],['paylas','Paylaş & QR','/paylas']];
   return `<a class="muted small" href="#/panel">← Panel</a>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start">
     <div><h1>${esc(c.name)}</h1><p class="muted small">Rolün: Kurucu · <a href="#/c/${esc(c.slug)}" style="color:var(--b700)">/c/${esc(c.slug)}</a></p></div>
@@ -343,6 +433,7 @@ function viewCommunity(slug, tab) {
   if (!c) return notFound();
   if (tab === 'etkinlikler') return communityHeader(c, tab) + tabEvents(c);
   if (tab === 'linkler') return communityHeader(c, tab) + tabLinks(c);
+  if (tab === 'paylas') return communityHeader(c, tab) + tabShare(c);
   return communityHeader(c, 'kisiler') + tabContacts(c);
 }
 
@@ -360,7 +451,7 @@ function tabContacts(c) {
     <section class="kanban" aria-label="Yaşam döngüsü panosu"><div class="kanban-grid">
       ${STAGES.map((s) => { const items = contacts.filter((x) => x.stage === s); return `<div class="col"><h3>${STAGE_LABELS[s]} <span class="pill">${items.length}</span></h3>
         ${items.map((x) => `<div class="cardlet"><div class="trunc small" style="font-weight:600" title="${esc(x.name)}">${esc(x.name)}</div>${x.email ? `<div class="trunc xs muted">${esc(x.email)}</div>` : ''}
-          <div style="margin-top:4px">${x.source === 'join_form' ? '<span class="tag t-form">Form</span>' : ''}${x.consent ? '<span class="tag t-ok">Onaylı</span>' : '<span class="tag t-warn">Onay yok</span>'}</div>
+          <div style="margin-top:4px">${x.source === 'join_form' ? '<span class="tag t-form">Form</span>' : ''}${(x.tags || []).includes('qr') ? '<span class="tag t-form">QR</span>' : ''}${x.consent ? '<span class="tag t-ok">Onaylı</span>' : '<span class="tag t-warn">Onay yok</span>'}</div>
           <select data-action="move-stage" data-id="${x.id}" aria-label="Aşamayı değiştir">${STAGES.map((v) => `<option value="${v}" ${v === x.stage ? 'selected' : ''}>${STAGE_LABELS[v]}</option>`).join('')}</select></div>`).join('') || '<p class="xs muted" style="text-align:center">Boş</p>'}</div>`; }).join('')}
     </div></section></div>`;
 }
@@ -401,7 +492,12 @@ function linkFieldsHtml() {
     <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="small" style="font-weight:600;margin-bottom:4px">Kapsam</legend>
       <div class="seg" data-scope-seg>${SCOPES.map((s) => `<label class="${s === 'national' ? 'on' : ''}"><input type="radio" name="scope" value="${s}" ${s === 'national' ? 'checked' : ''}>${SCOPE_LABELS[s]}</label>`).join('')}</div></fieldset>
     <label class="f" data-country-wrap><span>Ülke</span><select class="in" name="country">${COUNTRIES.map((c) => `<option value="${c}" ${c === 'TR' ? 'selected' : ''}>${esc(countryName(c))}</option>`).join('')}</select></label>
-    <label class="f" data-city-wrap hidden><span>Şehir / ilçe</span><input class="in" name="city" maxlength="80" placeholder="Sakarya"></label>`;
+    <label class="f" data-city-wrap hidden><span>Şehir / ilçe</span><input class="in" name="city" maxlength="80" placeholder="Sakarya"></label>
+    <div data-picker-wrap hidden style="margin-bottom:12px"><span class="small" style="font-weight:600">Haritada konum (isteğe bağlı)</span>
+      <div class="xs muted">Buluşma yerini işaretlemek için haritaya tıkla. Onaylanınca Harita’da görünür.</div>
+      <div class="map-sm" data-picker role="application" aria-label="Konum seçmek için haritaya tıkla"></div>
+      <input type="hidden" name="lat"><input type="hidden" name="lng">
+      <div class="xs muted" style="display:flex;justify-content:space-between;margin-top:4px"><span data-picker-out>Konum seçilmedi</span><button type="button" class="link-btn" data-action="clear-pin">Konumu temizle</button></div></div>`;
 }
 
 const locationLabel = (l) => SCOPE_LABELS[l.scope] + (l.scope === 'national' ? ' · ' + countryName(l.country) : l.scope === 'local' ? ` · ${l.city}, ${countryName(l.country)}` : '');
@@ -418,7 +514,7 @@ function tabLinks(c) {
         <span class="badge" aria-hidden="true">${LINK_TYPES[l.type].badge}</span>
         <div style="flex:1;min-width:0"><strong>${esc(l.title)}</strong> <span class="tag ${STATUS_TAG[l.status]}">${STATUS_LABELS[l.status]}</span>
           <div class="trunc small muted" title="${esc(l.url)}">${LINK_TYPES[l.type].label} · ${esc(l.url.replace(/^mailto:/, ''))}</div>
-          <div class="xs muted">${esc(locationLabel(l))}</div>
+          <div class="xs muted">${esc(locationLabel(l))}${l.lat != null ? ' · 📍 haritada' : ''}</div>
           ${l.status === 'rejected' && l.note ? `<p class="msg err small">Ret gerekçesi: ${esc(l.note)}</p>` : ''}
           ${l.status === 'approved' ? `<button class="link-btn" style="color:var(--b700)" data-action="edit-link" data-id="${l.id}">Başlığı düzenle (yeniden onaya düşer)</button>` : ''}</div>
         <div style="text-align:right"><div class="small" style="font-weight:600">${clicksOf(l.id)} tıklama</div><button class="link-btn" data-action="del-link" data-id="${l.id}">Sil</button></div></li>`).join('')}</ul>`
@@ -436,7 +532,8 @@ function publicLinkList(links, showCommunity) {
     <a class="btn btn-ghost btn-sm" href="#/go/${l.id}" aria-label="${esc(l.title)} bağlantısını aç">Aç ↗</a></li>`; }).join('')}</ul>`;
 }
 
-function viewPublic(slug) {
+function viewPublic(slug, q) {
+  const source = SOURCES.includes(q.get('kaynak')) ? q.get('kaynak') : '';
   const c = state.communities.find((x) => x.slug === slug && x.isPublic);
   if (!c) return notFound();
   const links = state.links.filter((l) => l.communityId === c.id && l.status === 'approved');
@@ -450,14 +547,18 @@ function viewPublic(slug) {
       ${links.length ? `<h2 style="margin-top:28px">Bize buradan ulaş</h2>${publicLinkList(links, false)}<p class="xs muted">Linkler Topluluk Kur ekibi tarafından onaylanmıştır.</p>` : ''}
       ${events.length ? `<h2 style="margin-top:28px">Yaklaşan etkinlikler</h2><ul class="list">${events.map((e) => `<li class="card" style="padding:14px"><div class="small" style="color:var(--b700);font-weight:600">${esc(fmtDate(e.startsAt))}</div><strong>${esc(e.title)}</strong>${e.location ? `<div class="small muted">${esc(e.location)}</div>` : ''}</li>`).join('')}</ul>` : ''}
     </div>
-    <aside class="card" style="height:fit-content"><h2>Topluluğa katıl</h2>${takeFlash()}
+    <div><aside class="card" style="height:fit-content"><h2>Topluluğa katıl</h2>${takeFlash()}
       <form data-form="join" data-cid="${c.id}" novalidate>
+        ${source ? `<input type="hidden" name="source" value="${esc(source)}"><p class="msg info xs">${source === 'qr' ? 'QR kod ile geldin' : 'Kaynak: ' + esc(source)}; başvurun bu etiketle kaydedilecek.</p>` : ''}
         <div aria-hidden="true" style="position:absolute;left:-9999px"><input name="website" tabindex="-1" autocomplete="off"></div>
         <label class="f"><span>Ad soyad</span><input class="in" name="name" required maxlength="120" autocomplete="name"></label>
         <label class="f"><span>E-posta</span><input class="in" name="email" type="email" required maxlength="254" autocomplete="email"></label>
-        <label class="check"><input type="checkbox" name="consent"> <span>Kişisel verilerimin ${esc(c.name)} topluluğu tarafından iletişim ve topluluk faaliyetleri amacıyla işlenmesine ilişkin aydınlatma metnini okudum ve açık rıza veriyorum.</span></label>
+        <label class="check"><input type="checkbox" name="consent"> <span>Kişisel verilerimin ${esc(c.name)} topluluğu tarafından iletişim ve topluluk faaliyetleri amacıyla işlenmesine ilişkin <a href="#/kvkk" style="color:var(--b700)">aydınlatma metnini</a> okudum ve açık rıza veriyorum.</span></label>
         <button class="btn btn-primary btn-block">Topluluğa katıl</button>
-      </form></aside></div>`;
+      </form></aside>
+      <div class="card row" style="margin-top:16px;align-items:center;padding:14px"><div class="qr-box" style="width:96px;flex:none" role="img" aria-label="Bu katılım sayfasının QR kodu">${qrSvg(joinUrl(c.slug, 'qr'))}</div>
+        <div class="small"><strong>Telefonla aç ya da paylaş</strong><br><button class="link-btn" style="color:var(--b700);font-size:13px" data-action="qr-png" data-slug="${esc(c.slug)}">QR kodunu indir (PNG)</button></div></div>
+    </div></div>`;
 }
 
 function viewDirectory(q) {
@@ -515,6 +616,127 @@ function viewGo(id) {
     <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="${esc(target)}" target="_blank" rel="noopener noreferrer nofollow">Yine de aç ↗</a><a class="btn btn-ghost" href="#/c/${esc(c.slug)}">Topluluğa dön</a></p></div>`;
 }
 
+
+// ------------------------------------------------------------------ QR (qrcode-generator from jsDelivr)
+function joinUrl(slug, source) { return location.origin + location.pathname + '#/c/' + encodeURIComponent(slug) + (source ? '?kaynak=' + source : ''); }
+function makeQr(text) { if (typeof qrcode !== 'function') return null; const qr = qrcode(0, 'M'); qr.addData(text, 'Byte'); qr.make(); return qr; }
+function qrSvg(text) {
+  const qr = makeQr(text); if (!qr) return '<p class="xs muted">QR kütüphanesi yüklenemedi.</p>';
+  return qr.createSvgTag({cellSize:4, margin:2, scalable:true});
+}
+function qrPngDataUrl(text, size = 1024) {
+  const qr = makeQr(text); if (!qr) return null;
+  const n = qr.getModuleCount(), margin = 2, cell = Math.floor(size / (n + margin * 2));
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = cell * (n + margin * 2);
+  const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#1c1917';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell, cell);
+  return canvas.toDataURL('image/png');
+}
+function download(href, filename) { const a = document.createElement('a'); a.href = href; a.download = filename; document.body.append(a); a.click(); a.remove(); }
+
+function tabShare(c) {
+  const plain = joinUrl(c.slug), qrUrl = joinUrl(c.slug, 'qr'), text = `${c.name} topluluğuna katıl: ${plain}`;
+  return `<div class="grid g-main-side">
+    <section>
+      <div class="card"><h2>Katılım linki</h2><p class="muted small">Bu linkten gelen başvurular Kişiler panosunda “Hedef kitle” sütununa KVKK onayıyla düşer.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="in mono" readonly value="${esc(plain)}" aria-label="Katılım linki" style="flex:1;min-width:220px"><button class="btn btn-ghost" data-action="copy" data-value="${esc(plain)}">Kopyala</button></div>
+        <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(text)}">WhatsApp’ta paylaş</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url=${encodeURIComponent(plain)}&text=${encodeURIComponent(c.name)}">Telegram’da paylaş</a>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(plain)}">LinkedIn’de paylaş</a></p></div>
+      <div class="card" style="margin-top:20px"><h2>QR nerede işe yarar?</h2><ul class="muted small"><li>Etkinlik afişleri, roll-up ve masa kartları</li><li>Sunumun son slaytı ve kartvizit arkası</li><li>Kafe, kütüphane ve kampüs panoları</li></ul>
+        <p class="small muted">QR ile gelenler <span class="tag t-form">QR</span> etiketiyle kaydedilir. Dene: QR’ı telefonla okut ya da <a href="#/c/${esc(c.slug)}?kaynak=qr" style="color:var(--b700)">QR linkini bu tarayıcıda aç</a> ve başvur.</p></div>
+    </section>
+    <aside class="card" style="text-align:center;height:fit-content"><h2>QR katılım kodu</h2>
+      <div class="qr-box" style="width:240px;margin:12px auto" role="img" aria-label="${esc(c.name)} katılım sayfası QR kodu">${qrSvg(qrUrl)}</div>
+      <p class="mono xs">${esc(qrUrl)}</p>
+      <p style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-primary btn-sm" data-action="qr-png" data-slug="${esc(c.slug)}">PNG indir</button><button class="btn btn-ghost btn-sm" data-action="qr-svg" data-slug="${esc(c.slug)}">SVG indir</button></p>
+    </aside></div>`;
+}
+
+// ------------------------------------------------------------------ Maps (Leaflet + OpenStreetMap tiles)
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları';
+let mapType = 'all'; const liveMaps = [];
+function destroyMaps() { while (liveMaps.length) { const m = liveMaps.pop(); try { m.stop(); m.off(); m.remove(); } catch {} } }
+function newMap(el, opts) { const m = L.map(el, opts).setView([39, 35], 5); L.tileLayer(TILE_URL, {attribution:TILE_ATTR, maxZoom:19}).addTo(m); liveMaps.push(m); return m; }
+const markerIcon = (text) => L.divIcon({className:'tk-marker', html:`<span><b>${esc(text)}</b></span>`, iconSize:[36,36], iconAnchor:[18,36], popupAnchor:[0,-34]});
+function mapPoints() {
+  return state.links.filter((l) => l.status === 'approved' && l.lat != null && state.communities.some((c) => c.id === l.communityId && c.isPublic));
+}
+function viewMap() {
+  const points = mapPoints(); const types = Object.keys(LINK_TYPES).filter((t) => points.some((p) => p.type === t));
+  if (mapType !== 'all' && !types.includes(mapType)) mapType = 'all';
+  const visible = points.filter((p) => mapType === 'all' || p.type === mapType);
+  return `<h1>Topluluk haritası</h1><p class="muted">Yerel toplulukların onaylı buluşma noktaları ve linkleri. Ulusal ve uluslararası linkler için <a href="#/linkler" style="color:var(--b700)">link dizinine</a> bak.</p>
+    <div class="chips" role="group" aria-label="Platform filtresi"><button class="chip" data-action="map-type" data-type="all" aria-pressed="${mapType === 'all'}">Tümü (${points.length})</button>
+      ${types.map((t) => `<button class="chip" data-action="map-type" data-type="${t}" aria-pressed="${mapType === t}">${LINK_TYPES[t].label}</button>`).join('')}</div>
+    <div class="map" id="explore-map" role="region" aria-label="Topluluk linkleri haritası"></div>
+    <details class="card" style="margin-top:14px"><summary>Haritadaki ${visible.length} noktayı liste olarak göster</summary>
+      <ul class="small">${visible.map((p) => { const c = state.communities.find((x) => x.id === p.communityId); return `<li><a href="#/go/${p.id}" style="font-weight:600">${esc(p.title)}</a> <span class="muted">· ${LINK_TYPES[p.type].label} · ${esc(p.city || '')} · ${esc(c?.name || '')}</span></li>`; }).join('')}</ul></details>
+    <p class="xs muted">Yeni nokta eklemek için: Panel → Linkler → kapsamı “Yerel” seç → haritaya tıkla → onaya gönder → admin olarak onayla.</p>`;
+}
+function initExploreMap(el) {
+  const m = newMap(el, {scrollWheelZoom:false});
+  const pts = mapPoints().filter((p) => mapType === 'all' || p.type === mapType); const bounds = [];
+  pts.forEach((p) => {
+    const c = state.communities.find((x) => x.id === p.communityId);
+    const root = document.createElement('div'); root.className = 'tk-popup';
+    const t = document.createElement('strong'); t.textContent = p.title; root.append(t);
+    const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = [LINK_TYPES[p.type].label, p.city].filter(Boolean).join(' · '); root.append(meta);
+    const open = document.createElement('a'); open.href = '#/go/' + p.id; open.textContent = 'Linki aç'; root.append(open);
+    if (c) { const ca = document.createElement('a'); ca.href = '#/c/' + encodeURIComponent(c.slug) + '?kaynak=harita'; ca.textContent = c.name; root.append(ca); }
+    L.marker([p.lat, p.lng], {icon:markerIcon(LINK_TYPES[p.type].badge), title:p.title, alt:p.title}).addTo(m).bindPopup(root);
+    bounds.push([p.lat, p.lng]);
+  });
+  if (bounds.length === 1) m.setView(bounds[0], 12); else if (bounds.length > 1) m.fitBounds(bounds, {padding:[40,40], maxZoom:13});
+}
+function initPicker(wrap) {
+  const el = wrap.querySelector('[data-picker]'); if (el.dataset.ready) { liveMaps.forEach((m) => m.invalidateSize()); return; }
+  el.dataset.ready = '1'; const m = newMap(el, {}); let marker = null;
+  m.on('click', (e) => {
+    const lat = Math.round(e.latlng.lat * 1e6) / 1e6, lng = Math.round(e.latlng.lng * 1e6) / 1e6;
+    if (marker) marker.setLatLng([lat, lng]); else marker = L.marker([lat, lng], {icon:markerIcon('●'), alt:'Seçilen konum'}).addTo(m);
+    wrap.querySelector('[name=lat]').value = lat; wrap.querySelector('[name=lng]').value = lng; wrap.querySelector('[data-picker-out]').textContent = lat + ', ' + lng;
+  });
+  wrap._clear = () => { if (marker) { marker.remove(); marker = null; } wrap.querySelector('[name=lat]').value = ''; wrap.querySelector('[name=lng]').value = ''; wrap.querySelector('[data-picker-out]').textContent = 'Konum seçilmedi'; };
+}
+
+// ------------------------------------------------------------------ Content pages
+const page = (title, lead, body) => `<div class="prose" style="max-width:760px"><h1>${title}</h1>${lead ? `<p class="muted" style="font-size:17px">${lead}</p>` : ''}${body}</div>`;
+const FAQ = [
+  ['Topluluk Kur nedir?','Topluluk kurmayı, kendi topluluğunu kurarak öğrendiğin bir ekosistem. Katıldığın gün kendi topluluğunu açar; kişilerini, etkinliklerini ve linklerini tek panelden yönetirsin.'],
+  ['Ücretli mi?','Başlangıç ücretsiz: 1 topluluk açabilirsin. Birden fazla topluluk, ekip rolleri ve gelişmiş raporlar için ücretli planlar pilot döneminden sonra açılacak.'],
+  ['Linklerim neden onay bekliyor?','Ziyaretçileri sahte veya zararlı adreslere yönlendirmemek için her link Topluluk Kur ekibinin onayından geçer. Onaylanmış bir linki değiştirirsen yeniden onaya düşer. Linkler yalnızca ilgili platformun resmi alan adlarıyla kabul edilir (ör. Telegram için t.me).'],
+  ['Hangi platformların linkini ekleyebilirim?','Telegram, WhatsApp (grup, kanal, wa.me), Slack, Facebook, Skool, YouTube, web sitesi, e-posta ve başvuru formu. Her link yerel (şehir), ulusal (ülke) veya uluslararası olarak işaretlenir.'],
+  ['QR kod nasıl çalışır?','Panelindeki “Paylaş & QR” sekmesinden katılım sayfanın QR kodunu PNG veya SVG olarak indirirsin. QR’ı okutup başvuranlar kişi panonda “QR” etiketiyle görünür.'],
+  ['Topluluğum haritada nasıl görünür?','Yerel bir link eklerken haritaya tıklayıp buluşma yerini işaretle. Link onaylanınca Topluluk haritasında görünür. Harita OpenStreetMap verilerini kullanır.'],
+  ['XP nasıl kazanılır?','Topluluk açmak (+50), kişi eklemek (+5), kişiyi bir sonraki aşamaya taşımak (+10), etkinlik (+20), yoklama (+2/kişi), onaylanan link (+15). Her eylemin günlük üst sınırı vardır.'],
+  ['Kişisel veriler nasıl korunuyor?','Kişi bilgilerini yalnızca topluluğun kurucusu, yöneticileri ve moderatörleri görebilir; topluluklar veritabanı düzeyinde birbirinden ayrıdır. Katılım formu açık rıza olmadan gönderilemez.']
+];
+const PAGES = {
+  hakkimizda: () => page('Hakkımızda','Topluluk Kur, topluluk kurmayı öğreten bir topluluktur. Her katılımcı ilk gün kendi topluluğunu açar ve öğrendiğini orada uygular.',
+    `<p>Birçok insan bir topluluk kurmak ister: bir meslek grubu, bir mahalle buluşması, bir öğrenme çevresi ya da müşterileriyle bağ kuran bir marka. Bilgi çok, ama uygulama yalnız yapılınca yarıda kalıyor. Topluluk Kur eğitimi, aracı ve mentorluğu tek bir yerde birleştirir.</p>
+    <h2>İlkelerimiz</h2><div class="grid g-2">${[['Öğrenirken kur','İçerik tüketimi değil, topluluğunda yaptığın gerçek iş ölçülür.'],['Tek kişi, tek kayıt','Hedef kitle, üye, müşteri, danışan ve ekip aynı kişinin aşamalarıdır.'],['Kurucu zinciri','Mezun olan kurucu mentor olur ve yeni kurucuları yetiştirir.'],['Güven önce gelir','Linkler insan onayından geçer, veriler KVKK’ya uygun işlenir.']].map(([t, d]) => `<div class="card"><strong>${t}</strong><p class="muted small" style="margin:4px 0 0">${d}</p></div>`).join('')}</div>
+    <h2>Nasıl çalışır? (Kurucu Kampı)</h2><ol><li>Kıvılcım: topluluğunu aç, katılım linkini ve QR kodunu al.</li><li>Çekirdek: ilk 10 kişiyi ekle, 3’ünü üyeye çevir.</li><li>Ritim: haftalık etkinliğini başlat, yoklama al.</li><li>Değer: ilk müşterini ya da danışanını kazan.</li><li>Ekip: ilk moderatörünü ya da ambassador’ını ata.</li><li>Mentor: 4 hafta ritmi sürdür, mezun ol, yeni kurucuları yetiştir.</li></ol>
+    <h2>Kim yapıyor?</h2><p>Topluluk Kur, Sakarya merkezli yazılım şirketi IZM Game Studios tarafından geliştiriliyor. Ayrıntılar <a href="#/emegi-gecenler" style="color:var(--b700)">Emeği geçenler</a> sayfasında.</p>`),
+  'emegi-gecenler': () => page('Emeği geçenler','Topluluk Kur birçok kişinin ve açık kaynak projenin emeği üzerine kurulu.',
+    `<h2>Ekip</h2><div class="card"><strong>Hüseyin Bayer</strong><div class="muted small">Kurucu, ürün ve geliştirme · IZM Game Studios</div></div>
+    <p class="small muted">Pilot kohortlardaki kurucular ve mentorlar katkı verdikçe burada yer alacak. Katkı için <a href="https://github.com/izmgamestudios/toplulukkur" style="color:var(--b700)">GitHub</a>.</p>
+    <h2>Açık kaynak teşekkürleri</h2><ul class="list">${[['OpenStreetMap','Harita verileri © OpenStreetMap katkıcıları, ODbL','https://www.openstreetmap.org/copyright'],['Leaflet','Etkileşimli harita kütüphanesi, BSD-2-Clause','https://leafletjs.com'],['Next.js ve React','Uygulama çatısı, MIT','https://nextjs.org'],['Supabase ve PostgreSQL','Veritabanı, kimlik doğrulama, satır bazlı güvenlik','https://supabase.com'],['Tailwind CSS','Arayüz stilleri, MIT','https://tailwindcss.com'],['node-qrcode ve qrcode-generator','QR kod üretimi, MIT','https://github.com/soldair/node-qrcode'],['Zod','Veri doğrulama, MIT','https://zod.dev'],['PGlite','Veritabanı testleri için gömülü Postgres','https://pglite.dev']].map(([n, d, h]) => `<li class="card" style="padding:14px"><a href="${h}" target="_blank" rel="noopener noreferrer" style="font-weight:700">${n}</a><div class="muted small">${d}</div></li>`).join('')}</ul>`),
+  sss: () => page('Sık sorulan sorular','Aradığını bulamazsan İletişim sayfasından bize yaz.', `<div class="faq">${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p class="muted">${a}</p></details>`).join('')}</div>`),
+  iletisim: () => page('İletişim','Sorun, önerin ya da pilot kohorta katılmak mı istiyorsun? Bize yaz.',
+    `<div class="grid g-2"><div class="card"><strong>E-posta</strong><p class="muted small">Pilot kohort başvurusu, iş birliği ve basın için.</p><a href="mailto:izmgamestudios@gmail.com?subject=Topluluk%20Kur" style="color:var(--b700);font-weight:700">izmgamestudios@gmail.com</a></div>
+    <div class="card"><strong>Hata bildirimi ve öneri</strong><p class="muted small">Bir hata mı buldun ya da bir özellik mi istiyorsun?</p><a href="https://github.com/izmgamestudios/toplulukkur/issues/new" target="_blank" rel="noopener noreferrer" style="color:var(--b700);font-weight:700">GitHub’da issue aç</a></div></div>
+    <p class="small muted">Genellikle 2 iş günü içinde dönüyoruz. Belki cevap <a href="#/sss" style="color:var(--b700)">SSS</a> sayfasındadır.</p>`),
+  kvkk: () => page('KVKK aydınlatma metni','6698 sayılı KVKK kapsamında, Topluluk Kur üzerinden işlenen kişisel veriler hakkında bilgilendirme.',
+    `<p class="msg info">Bu metin taslaktır ve yayın öncesinde hukuki olarak gözden geçirilecektir.</p>
+    <h2>Veri sorumlusu</h2><p>Katılım formlarıyla toplanan veriler bakımından veri sorumlusu ilgili topluluğun kurucusudur; Topluluk Kur (IZM Game Studios) platformu sağlayan veri işleyendir. Kurucu hesapları için veri sorumlusu Topluluk Kur’dur.</p>
+    <h2>İşlenen veriler</h2><ul><li>Kimlik ve iletişim: ad soyad, e-posta, isteğe bağlı telefon</li><li>Topluluk ilişkisi: aşama, etiketler, etkinlik katılımı, kayıt kaynağı (ör. QR)</li><li>Hesap: giriş için e-posta adresi; oturum çerezleri</li><li>Link tıklamaları: kişisel veri içermeyen günlük toplamlar</li></ul>
+    <h2>Haklarınız</h2><p>KVKK’nın 11. maddesi kapsamındaki haklarınız için <a href="mailto:izmgamestudios@gmail.com" style="color:var(--b700)">izmgamestudios@gmail.com</a> adresine yazabilirsiniz.</p>
+    <p class="xs muted">Bu demo verileri yalnızca tarayıcınızda (localStorage) saklar; sunucuya hiçbir veri gönderilmez.</p>`)
+};
+
 // ------------------------------------------------------------------ actions
 function formData(form) { const fd = new FormData(form); return (k) => String(fd.get(k) ?? '').trim(); }
 
@@ -559,7 +781,9 @@ const forms = {
     const country = scope === 'international' ? null : f('country'); const city = scope === 'local' ? f('city') : null;
     if (scope !== 'international' && !/^[A-Z]{2}$/.test(country || '')) return setFlash('err', 'Yerel ve ulusal linkler için ülke seç.');
     if (scope === 'local' && (!city || city.length < 2)) return setFlash('err', 'Yerel linkler için şehir yaz.');
-    state.links.unshift({id:uid(), communityId:cid, type, title:title.slice(0, 80), url:n.url, scope, country, city, status:'pending', note:null, createdAt:new Date().toISOString()});
+    const lat = scope === 'local' && f('lat') !== '' ? Number(f('lat')) : null; const lng = scope === 'local' && f('lng') !== '' ? Number(f('lng')) : null;
+    if ((lat === null) !== (lng === null) || (lat !== null && (Math.abs(lat) > 90 || Math.abs(lng) > 180))) return setFlash('err', 'Harita konumu geçersiz. Haritaya tekrar tıkla.');
+    state.links.unshift({id:uid(), communityId:cid, type, title:title.slice(0, 80), url:n.url, scope, country, city, lat, lng, status:'pending', note:null, createdAt:new Date().toISOString()});
     save(); setFlash('ok', 'Link onaya gönderildi. Platform admini onayladığında yayına girer (+15 XP).');
   },
   review(form, submitter) {
@@ -578,7 +802,8 @@ const forms = {
     if (new FormData(form).get('consent') !== 'on') return setFlash('err', 'Devam etmek için aydınlatma metnini onaylamalısın.');
     const email = f('email').toLowerCase();
     if (!state.contacts.some((x) => x.communityId === cid && x.email === email)) {
-      state.contacts.unshift({id:uid(), communityId:cid, name:f('name').slice(0, 120), email, stage:'lead', source:'join_form', consent:true, createdAt:new Date().toISOString()});
+      const src = SOURCES.includes(f('source')) ? f('source') : null;
+      state.contacts.unshift({id:uid(), communityId:cid, name:f('name').slice(0, 120), email, stage:'lead', source:'join_form', tags:src ? [src] : [], consent:true, createdAt:new Date().toISOString()});
       award(cid, 'contact_added', 5); save();
     }
     setFlash('ok', 'Başvurun alındı! Topluluk ekibi seninle iletişime geçecek. (Kurucu panelinde “Hedef kitle” sütununa düştü.)');
@@ -615,6 +840,8 @@ document.addEventListener('change', (event) => {
     t.closest('[data-scope-seg]').querySelectorAll('label').forEach((l) => l.classList.toggle('on', l.contains(t)));
     form.querySelector('[data-country-wrap]').hidden = t.value === 'international';
     form.querySelector('[data-city-wrap]').hidden = t.value !== 'local';
+    const pw = form.querySelector('[data-picker-wrap]'); pw.hidden = t.value !== 'local';
+    if (t.value === 'local' && typeof L !== 'undefined') initPicker(pw);
   }
 });
 
@@ -627,6 +854,13 @@ document.addEventListener('input', (event) => {
 document.addEventListener('click', (event) => {
   const b = event.target.closest('[data-action]'); if (!b || b.tagName === 'SELECT') return;
   const a = b.dataset.action;
+  if (a === 'mega') { megaOpen = megaOpen === b.dataset.key ? null : b.dataset.key; renderNav(currentActive()); document.getElementById('mega-trigger-' + b.dataset.key)?.focus(); return; }
+  if (a === 'sheet') { sheetOpen = !sheetOpen; renderNav(currentActive()); return; }
+  if (a === 'map-type') { mapType = b.dataset.type; render(); return; }
+  if (a === 'clear-pin') { b.closest('[data-picker-wrap]')?._clear?.(); return; }
+  if (a === 'copy') { navigator.clipboard?.writeText(b.dataset.value).then(() => toast('Link kopyalandı.'), () => toast('Kopyalanamadı; elle seç.')); return; }
+  if (a === 'qr-png') { const url = qrPngDataUrl(joinUrl(b.dataset.slug, 'qr')); if (url) download(url, `toplulukkur-${b.dataset.slug}-qr.png`); return; }
+  if (a === 'qr-svg') { const svg = qrSvg(joinUrl(b.dataset.slug, 'qr')); download(URL.createObjectURL(new Blob([svg], {type:'image/svg+xml'})), `toplulukkur-${b.dataset.slug}-qr.svg`); return; }
   if (a === 'reset-sample' || a === 'reset-empty') {
     if (!confirm('Demo verileri sıfırlansın mı?')) return;
     state = a === 'reset-sample' ? sampleState() : emptyState(); save(); go('#/'); toast('Demo sıfırlandı.');
@@ -641,9 +875,16 @@ document.addEventListener('click', (event) => {
   }
 });
 
-function bindDynamic() { /* event delegation handles everything; kept for future hooks */ }
+function bindDynamic() {
+  destroyMaps();
+  if (typeof L === 'undefined') { document.querySelectorAll('#explore-map,[data-picker]').forEach((el) => { el.innerHTML = '<p class="small muted" style="padding:16px">Harita kütüphanesi yüklenemedi (internet bağlantısını kontrol et).</p>'; }); return; }
+  const explore = document.getElementById('explore-map'); if (explore) initExploreMap(explore);
+}
 
-window.addEventListener('hashchange', () => { render(); document.getElementById('app').focus({preventScroll:true}); window.scrollTo(0, 0); });
+function currentActive() { const p = parseRoute().parts[0] || ''; return ['panel','linkler','harita','yonetim'].includes(p) ? p : ''; }
+document.addEventListener('mousedown', (e) => { if (megaOpen && !e.target.closest('header.top')) { megaOpen = null; renderNav(currentActive()); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (megaOpen || sheetOpen)) { const k = megaOpen; megaOpen = null; sheetOpen = false; renderNav(currentActive()); if (k) document.getElementById('mega-trigger-' + k)?.focus(); } });
+window.addEventListener('hashchange', () => { megaOpen = null; sheetOpen = false; render(); document.getElementById('app').focus({preventScroll:true}); window.scrollTo(0, 0); });
 save(); render();
 </script>
 </body>

@@ -4,9 +4,9 @@
 
 ### ▶ Canlı demo: **https://izmgamestudios.github.io/toplulukkur/**
 
-Kurulum gerektirmez; tarayıcıda çalışır, veriler yalnızca senin cihazında (localStorage) saklanır. Üst çubuktan rolünü **Kurucu**, **Platform admini** veya **Ziyaretçi** yaparak tüm akışları deneyebilirsin: topluluk kurma, kişi panosu, etkinlik + yoklama + haftalık seri, link ekleme → admin onayı → takipli yönlendirme, lokasyon filtreli link dizini, KVKK onaylı katılım formu.
+Kurulum gerektirmez; tarayıcıda çalışır, veriler yalnızca senin cihazında (localStorage) saklanır. Üst çubuktan rolünü **Kurucu**, **Platform admini** veya **Ziyaretçi** yaparak tüm akışları deneyebilirsin: topluluk kurma, kişi panosu, etkinlik + yoklama + haftalık seri, link ekleme → admin onayı → takipli yönlendirme, lokasyon filtreli link dizini, OpenStreetMap haritası ve konum seçme, QR katılım kodu (PNG/SVG indir, QR etiketi), KVKK onaylı katılım formu, mega menü, mobil alt menü, footer sayfaları.
 
-> Demo statiktir (GitHub Pages, `gh-pages` branch'i). Asıl uygulama Next.js + Supabase ile sunucu tarafında çalışır; demo kaynağı [`demo/index.html`](demo/index.html).
+> Demo statiktir (GitHub Pages, `gh-pages` branch'i). Asıl uygulama Next.js + Supabase ile sunucu tarafında çalışır; demo kaynağı [`demo/index.html`](demo/index.html). Leaflet ve qrcode-generator `demo/vendor/` altında; çalışırken üçüncü taraf CDN kullanılmaz (harita karoları hariç: OpenStreetMap).
 
 Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katılımcı ilk gün kendi topluluğunu açar; hedef kitlesini, üyelerini, müşterilerini, danışanlarını ve ekibini tek panelden yönetir. Mezun olan kurucu mentor olur ve yeni kurucuları yetiştirir.
 
