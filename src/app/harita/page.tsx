@@ -1,0 +1,71 @@
+// src/app/harita/page.tsx
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import type { MapPoint } from '@/components/map/link-map';
+import { MapExplorer } from '@/components/map/map-explorer';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+
+export const metadata: Metadata = {
+  title: 'Topluluk haritası',
+  description: 'Yakınındaki toplulukları OpenStreetMap haritasında keşfet: buluşma yerleri, gruplar ve başvuru formları.',
+};
+
+export default function MapPage() {
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-12">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Topluluk haritası</h1>
+          <p className="mt-2 max-w-2xl text-muted">
+            Yerel toplulukların onaylı buluşma noktaları ve linkleri. Ulusal ve uluslararası linkler için{' '}
+            <Link href="/linkler" className="text-brand-700 underline">
+              link dizinine
+            </Link>{' '}
+            bak.
+          </p>
+        </div>
+      </div>
+      <div className="mt-6">
+        <Suspense fallback={<div className="h-[60vh] animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
+          <MapData />
+        </Suspense>
+      </div>
+    </main>
+  );
+}
+
+async function MapData() {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from('community_links')
+    .select('id, type, title, city, lat, lng, communities(name, slug)')
+    .eq('status', 'approved')
+    .not('lat', 'is', null)
+    .limit(1000);
+
+  if (error) console.error('[MapData]', error.code, error.message);
+
+  const points: MapPoint[] = (data ?? [])
+    .filter((row): row is typeof row & { lat: number; lng: number } => row.lat !== null && row.lng !== null)
+    .map((row) => ({
+      id: row.id,
+      lat: row.lat,
+      lng: row.lng,
+      title: row.title,
+      type: row.type,
+      city: row.city,
+      communityName: row.communities?.name ?? null,
+      communitySlug: row.communities?.slug ?? null,
+    }));
+
+  if (points.length === 0) {
+    return (
+      <p className="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-muted">
+        Haritada henüz onaylı bir nokta yok. Kurucular yerel linklerine konum ekleyince burada görünür.
+      </p>
+    );
+  }
+
+  return <MapExplorer points={points} />;
+}

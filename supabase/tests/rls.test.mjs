@@ -132,4 +132,18 @@ check('C cannot attach own contact to A event', await as('authenticated',C,()=>e
 check('A cannot attach C contact to A event', await as('authenticated',A,()=>expectErr(()=>q(`insert into event_attendance(event_id,contact_id) values ($1,$2)`,[evId,cContact]),/cross_community/)));
 check('anon sees public events', (await as('anon',null,()=>q(`select count(*)::int n from events`))).rows[0].n===3);
 check('anon cannot see attendance', (await as('anon',null,()=>q(`select count(*)::int n from event_attendance`))).rows[0].n===0);
+
+// ---------------- Map pins + QR source ----------------
+check('coords rejected on national link', await as('authenticated',A,()=>expectErr(()=>q(`insert into community_links(community_id,type,title,url,scope,country_code,lat,lng) values ($1,'website','X','https://a.com/','national','TR',40.7,30.4)`,[cid]),/coords_local/)));
+check('lat without lng rejected', await as('authenticated',A,()=>expectErr(()=>q(`insert into community_links(community_id,type,title,url,scope,country_code,city,lat) values ($1,'website','X','https://a.com/','local','TR','Sakarya',40.7)`,[cid]),/coords_pair/)));
+check('lat out of range rejected', await as('authenticated',A,()=>expectErr(()=>q(`insert into community_links(community_id,type,title,url,scope,country_code,city,lat,lng) values ($1,'website','X','https://a.com/','local','TR','Sakarya',95,30)`,[cid]),/check constraint/)));
+const pin=(await as('authenticated',A,()=>q(`insert into community_links(community_id,type,title,url,scope,country_code,city,lat,lng) values ($1,'website','Pinli','https://pin.org/','local','TR','Sakarya',40.7569,30.3783) returning id`,[cid]))).rows[0].id;
+await as('authenticated',ADM,()=>q(`select review_link($1,'approved',null)`,[pin]));
+const moved=(await as('authenticated',A,()=>q(`update community_links set lat=41.0,lng=29.0 where id=$1 returning status`,[pin]))).rows[0].status;
+check('moving approved pin -> pending', moved==='pending');
+await as('anon',null,()=>q(`select submit_join_request('sakarya-yazilim','QR Kişi','qr@x.com',null,true,'qr')`));
+await as('anon',null,()=>q(`select submit_join_request('sakarya-yazilim','Hacker','hk@x.com',null,true,'vip-admin')`));
+const tags=(await as('authenticated',A,()=>q(`select email, tags from contacts where email in ('qr@x.com','hk@x.com') order by email`))).rows;
+check('qr source tag stored', tags.find(r=>r.email==='qr@x.com')?.tags.includes('qr'));
+check('unknown source tag ignored', JSON.stringify(tags.find(r=>r.email==='hk@x.com')?.tags)==='["katilim-formu"]');
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

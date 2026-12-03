@@ -169,6 +169,21 @@ export function normalizeLinkUrl(type: LinkType, raw: string): NormalizeResult {
   return { ok: true, url };
 }
 
+/** Empty string → null; otherwise a finite number within ±limit, rounded to ~10 cm. */
+const coordinateSchema = (limit: number) =>
+  z
+    .string()
+    .trim()
+    .transform((value, ctx) => {
+      if (value === '') return null;
+      const number = Number(value);
+      if (!Number.isFinite(number) || Math.abs(number) > limit) {
+        ctx.addIssue({ code: 'custom', message: 'Harita konumu geçersiz.' });
+        return z.NEVER;
+      }
+      return Math.round(number * 1e6) / 1e6;
+    });
+
 export const linkInputSchema = z
   .object({
     type: z.enum(LINK_TYPE_KEYS as [LinkType, ...LinkType[]]),
@@ -186,6 +201,8 @@ export const linkInputSchema = z
       .trim()
       .max(80, 'Şehir en fazla 80 karakter.')
       .transform((value) => (value === '' ? null : value)),
+    lat: coordinateSchema(90),
+    lng: coordinateSchema(180),
   })
   .superRefine((value, ctx) => {
     if (value.scope !== 'international' && !value.countryCode) {
@@ -193,6 +210,9 @@ export const linkInputSchema = z
     }
     if (value.scope === 'local' && (!value.city || value.city.length < 2)) {
       ctx.addIssue({ code: 'custom', message: 'Yerel linkler için şehir yaz.', path: ['city'] });
+    }
+    if ((value.lat === null) !== (value.lng === null)) {
+      ctx.addIssue({ code: 'custom', message: 'Harita konumu eksik. Haritaya tekrar tıkla.', path: ['lat'] });
     }
   })
   .transform((value, ctx) => {
@@ -209,6 +229,9 @@ export const linkInputSchema = z
       // International links carry no location; national links carry no city.
       country_code: value.scope === 'international' ? null : value.countryCode,
       city: value.scope === 'local' ? value.city : null,
+      // Map pins only for local links (DB constraint community_links_coords_local).
+      lat: value.scope === 'local' ? value.lat : null,
+      lng: value.scope === 'local' ? value.lng : null,
     };
   });
 

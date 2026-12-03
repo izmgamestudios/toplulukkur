@@ -35,7 +35,7 @@ export function PublicLinkList({ links, showCommunity = false }: { links: Public
               {showCommunity && link.community ? (
                 <>
                   {' · '}
-                  <Link href={`/c/${link.community.slug}`} className="underline">
+                  <Link href={`/c/${link.community.slug}?kaynak=link-dizini`} className="underline">
                     {link.community.name}
                   </Link>
                 </>

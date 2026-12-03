@@ -29,3 +29,44 @@ body {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
 }
+
+/* Leaflet markers and popups (map pins are divIcons: no external marker images) */
+.tk-marker {
+  background: transparent;
+  border: 0;
+}
+.tk-marker span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px 999px 999px 0;
+  transform: rotate(-45deg);
+  background: var(--color-brand-600);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  color: #fff;
+  font: 700 10px/1 var(--font-sans);
+}
+.tk-marker span::first-line {
+  line-height: 1;
+}
+.tk-popup strong {
+  display: block;
+  font-size: 14px;
+}
+.tk-popup-meta {
+  color: var(--color-muted);
+  font-size: 12px;
+  margin: 2px 0 8px;
+}
+.tk-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+.tk-popup-actions a {
+  color: var(--color-brand-700);
+  font-weight: 600;
+}

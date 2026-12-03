@@ -10,6 +10,8 @@ const joinSchema = z.object({
   email: z.string().trim().toLowerCase().max(254).pipe(z.email('Geçerli bir e-posta adresi gir.')),
   phone: optionalPhoneSchema,
   consent: z.literal(true, { error: 'Devam etmek için aydınlatma metnini onaylamalısın.' }),
+  // Unknown values are dropped rather than rejected: a tampered field must not block a real sign-up.
+  source: z.enum(['qr', 'link-dizini', 'harita']).nullable().catch(null),
 });
 
 const SUCCESS: FormState = {
@@ -33,6 +35,7 @@ export async function submitJoinRequest(
     email: formData.get('email'),
     phone: formData.get('phone') ?? '',
     consent: formData.get('consent') === 'on',
+    source: formData.get('source'),
   });
 
   if (!parsed.success) {
@@ -46,6 +49,7 @@ export async function submitJoinRequest(
     p_email: parsed.data.email,
     p_phone: parsed.data.phone,
     p_consent: parsed.data.consent,
+    p_source: parsed.data.source,
   });
 
   if (error) {

@@ -38,7 +38,7 @@ async function AdminLinks({ searchParams }: { searchParams: PageProps<'/yonetim/
 
   const { data: links, error } = await supabase
     .from('community_links')
-    .select('id, type, title, url, scope, country_code, city, status, review_note, created_at, updated_at, communities(name, slug)')
+    .select('id, type, title, url, scope, country_code, city, lat, lng, status, review_note, created_at, updated_at, communities(name, slug)')
     .eq('status', status)
     .order('updated_at', { ascending: true })
     .limit(200);
@@ -94,6 +94,16 @@ async function AdminLinks({ searchParams }: { searchParams: PageProps<'/yonetim/
                     ) : null}
                   </p>
                   <LocationLabel scope={link.scope} countryCode={link.country_code} city={link.city} />
+                  {link.lat !== null && link.lng !== null ? (
+                    <a
+                      href={`https://www.openstreetmap.org/?mlat=${link.lat}&mlon=${link.lng}#map=16/${link.lat}/${link.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 text-xs text-brand-700 underline"
+                    >
+                      Haritada konum ↗
+                    </a>
+                  ) : null}
                   {/* Raw URL shown as text for inspection; opened only deliberately, without referrer. */}
                   <p className="mt-2 break-all rounded-lg bg-canvas px-3 py-2 font-mono text-xs">{link.url}</p>
                   {link.type !== 'email' ? (

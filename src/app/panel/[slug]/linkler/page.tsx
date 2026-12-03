@@ -27,7 +27,7 @@ async function LinksTab({ params }: { params: PageProps<'/panel/[slug]/linkler'>
 
   const { data: links } = await supabase
     .from('community_links')
-    .select('id, type, title, url, scope, country_code, city, status, review_note, created_at')
+    .select('id, type, title, url, scope, country_code, city, lat, lng, status, review_note, created_at')
     .eq('community_id', community.id)
     .order('created_at', { ascending: false });
 
@@ -78,6 +78,16 @@ async function LinksTab({ params }: { params: PageProps<'/panel/[slug]/linkler'>
                       {LINK_TYPES[link.type].label} · {link.url.replace(/^mailto:/, '')}
                     </p>
                     <LocationLabel scope={link.scope} countryCode={link.country_code} city={link.city} />
+                  {link.lat !== null && link.lng !== null ? (
+                    <a
+                      href={`https://www.openstreetmap.org/?mlat=${link.lat}&mlon=${link.lng}#map=16/${link.lat}/${link.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 text-xs text-brand-700 underline"
+                    >
+                      Haritada konum ↗
+                    </a>
+                  ) : null}
                     {link.status === 'rejected' && link.review_note ? (
                       <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
                         Ret gerekçesi: {link.review_note}

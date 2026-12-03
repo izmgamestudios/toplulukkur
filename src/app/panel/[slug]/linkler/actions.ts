@@ -23,6 +23,8 @@ export async function addLink(slug: string, _prev: FormState, formData: FormData
     scope: formData.get('scope'),
     countryCode: formData.get('countryCode') ?? '',
     city: formData.get('city') ?? '',
+    lat: formData.get('lat') ?? '',
+    lng: formData.get('lng') ?? '',
   });
 
   if (!parsed.success) {

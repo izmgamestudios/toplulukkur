@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { levelFor, ROLE_LABELS } from '@/lib/domain';
 import type { CommunityContext } from './community-context';
 
-export type PanelTab = 'kisiler' | 'etkinlikler' | 'linkler';
+export type PanelTab = 'kisiler' | 'etkinlikler' | 'linkler' | 'paylas';
 
 const TABS: { key: PanelTab; label: string; href: (slug: string) => string }[] = [
   { key: 'kisiler', label: 'Kişiler', href: (slug) => `/panel/${slug}` },
   { key: 'etkinlikler', label: 'Etkinlikler', href: (slug) => `/panel/${slug}/etkinlikler` },
   { key: 'linkler', label: 'Linkler', href: (slug) => `/panel/${slug}/linkler` },
+  { key: 'paylas', label: 'Paylaş & QR', href: (slug) => `/panel/${slug}/paylas` },
 ];
 
 export async function CommunityHeader({ ctx, active }: { ctx: CommunityContext; active: PanelTab }) {
@@ -74,7 +75,7 @@ export async function CommunityHeader({ ctx, active }: { ctx: CommunityContext; 
         </div>
       </div>
 
-      <nav aria-label="Topluluk paneli" className="mt-6 flex gap-1 border-b border-line">
+      <nav aria-label="Topluluk paneli" className="mt-6 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map((tab) => {
           const isActive = tab.key === active;
           return (
@@ -82,7 +83,7 @@ export async function CommunityHeader({ ctx, active }: { ctx: CommunityContext; 
               key={tab.key}
               href={tab.href(community.slug)}
               aria-current={isActive ? 'page' : undefined}
-              className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium ${
+              className={`-mb-px shrink-0 border-b-2 px-4 py-2.5 text-sm font-medium ${
                 isActive ? 'border-brand-600 text-ink' : 'border-transparent text-muted hover:text-ink'
               }`}
             >

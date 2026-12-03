@@ -41,6 +41,8 @@ type CommunityLinkRow = {
   scope: LinkScope;
   country_code: string | null;
   city: string | null;
+  lat: number | null;
+  lng: number | null;
   status: LinkStatus;
   review_note: string | null;
   reviewed_by: string | null;
@@ -213,6 +215,8 @@ export type Database = {
           scope?: LinkScope;
           country_code?: string | null;
           city?: string | null;
+          lat?: number | null;
+          lng?: number | null;
         };
         Update: {
           type?: LinkType;
@@ -221,6 +225,8 @@ export type Database = {
           scope?: LinkScope;
           country_code?: string | null;
           city?: string | null;
+          lat?: number | null;
+          lng?: number | null;
         };
         Relationships: [
           {
@@ -325,6 +331,7 @@ export type Database = {
           p_email: string;
           p_phone: string | null;
           p_consent: boolean;
+          p_source?: string | null;
         };
         Returns: boolean;
       };

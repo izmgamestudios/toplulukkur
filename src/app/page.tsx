@@ -17,6 +17,15 @@ const PRINCIPLES = [
   },
 ];
 
+const FEATURES = [
+  { title: 'Kişi panosu', body: 'Hedef kitle, takipçi, üye, aktif üye, müşteri, danışan ve ekip: 7 aşamalı tek pano.', href: '/panel' },
+  { title: 'Etkinlik ve haftalık seri', body: 'Etkinlik ekle, yoklama al; her hafta bir etkinlik serini büyütür.', href: '/panel' },
+  { title: 'Onaylı linkler', body: 'Telegram, WhatsApp, Slack, Facebook, Skool, YouTube, web, e-posta ve başvuru formu.', href: '/linkler' },
+  { title: 'QR ile katılım', body: 'Afişe, sunuma, masaya koy; QR’dan gelenler ayrıca etiketlenir.', href: '/panel' },
+  { title: 'Topluluk haritası', body: 'Yerel buluşma noktaları OpenStreetMap üzerinde.', href: '/harita' },
+  { title: 'XP ve seviyeler', body: 'Gerçek topluluk işi XP kazandırır; içerik izlemek değil.', href: '/#seviyeler' },
+];
+
 const JOURNEY = [
   { step: 'Kıvılcım', task: 'Topluluğunu aç, hedef kitleni tanımla.' },
   { step: 'Çekirdek', task: 'İlk 10 kişiyi ekle, 3’ünü üyeye çevir.' },
@@ -90,7 +99,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="yolculuk" className="border-y border-line bg-white">
+      <section id="ozellikler" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16">
+        <h2 className="text-2xl font-bold tracking-tight">Platformda neler var?</h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((item) => (
+            <li key={item.title}>
+              <Link href={item.href} className="block h-full rounded-2xl border border-line bg-white p-5 hover:border-brand-500">
+                <h3 className="font-semibold">{item.title}</h3>
+                <p className="mt-1 text-sm text-muted">{item.body}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="yolculuk" className="scroll-mt-20 border-y border-line bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <h2 className="text-2xl font-bold tracking-tight">Kurucu Kampı: 8 haftada yaşayan bir topluluk</h2>
           <p className="mt-2 max-w-2xl text-muted">
@@ -109,7 +132,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="seviyeler" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
         <h2 className="text-2xl font-bold tracking-tight">Seviyeler</h2>
         <p className="mt-2 max-w-2xl text-muted">
           XP yalnızca topluluğunda ürettiğin sonuçlardan gelir: kişi eklemek, kişileri bir sonraki

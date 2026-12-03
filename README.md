@@ -25,6 +25,10 @@ Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katıl
 | Linklerde yerel / ulusal / uluslararası kapsam + ülke + şehir; `/linkler` dizininde filtre | ✅ |
 | Link onay akışı: platform admini onaylar; onaylı link düzenlenirse yeniden onaya düşer | ✅ |
 | `/go/[id]` takipli yönlendirme (yalnızca onaylı linkler, günlük tıklama sayımı, open redirect yok) | ✅ |
+| QR katılım linki (PNG/SVG indir), QR'dan gelenler `qr` etiketiyle; WhatsApp/Telegram/LinkedIn paylaşımı | ✅ |
+| OpenStreetMap haritası (`/harita`, Leaflet) + yerel link eklerken haritada konum seçme | ✅ |
+| Mega menü (masaüstü), alt menü + menü çekmecesi (mobil), footer | ✅ |
+| Hakkımızda, Emeği geçenler, SSS, İletişim, KVKK aydınlatma (taslak) sayfaları | ✅ |
 | Rozetler, kohort lig tablosu, mentor eşleştirme | ⏳ Sprint 4 |
 | Planlar, iyzico tahsilat, komisyon | ⏳ Sprint 5 |
 
@@ -92,6 +96,13 @@ supabase/
   migrations/               # schema, RLS, RPCs, XP triggers
   tests/rls.test.mjs        # 62 security/behaviour checks
 ```
+
+### Maps
+
+Maps use Leaflet with public OpenStreetMap tiles by default. That is fine for an MVP, but the
+[OSM Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/) requires attribution and a valid
+Referer and forbids heavy traffic. For production set `NEXT_PUBLIC_MAP_TILE_URL` (and
+`NEXT_PUBLIC_MAP_ATTRIBUTION`) to a tile provider or a self-hosted tile server.
 
 ### Security model (OWASP-oriented)
 

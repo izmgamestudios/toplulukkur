@@ -7,7 +7,15 @@ import { SubmitButton } from '@/components/submit-button';
 import { initialFormState } from '@/lib/domain';
 import { submitJoinRequest } from './actions';
 
-export function JoinForm({ slug, communityName }: { slug: string; communityName: string }) {
+export function JoinForm({
+  slug,
+  communityName,
+  source,
+}: {
+  slug: string;
+  communityName: string;
+  source?: string;
+}) {
   const [state, formAction] = useActionState(submitJoinRequest.bind(null, slug), initialFormState);
 
   if (state.status === 'success') {
@@ -16,6 +24,7 @@ export function JoinForm({ slug, communityName }: { slug: string; communityName:
 
   return (
     <form action={formAction} className="space-y-4">
+      {source ? <input type="hidden" name="source" value={source} /> : null}
       {/* Honeypot: hidden from humans and assistive tech */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
@@ -60,7 +69,11 @@ export function JoinForm({ slug, communityName }: { slug: string; communityName:
         <input type="checkbox" name="consent" required className="mt-1" />
         <span>
           Kişisel verilerimin {communityName} topluluğu tarafından iletişim ve topluluk faaliyetleri
-          amacıyla işlenmesine ilişkin aydınlatma metnini okudum ve açık rıza veriyorum.
+          amacıyla işlenmesine ilişkin{' '}
+          <a href="/kvkk" target="_blank" rel="noopener" className="text-brand-700 underline">
+            aydınlatma metnini
+          </a>{' '}
+          okudum ve açık rıza veriyorum.
         </span>
       </label>
       <FormMessage state={state} />

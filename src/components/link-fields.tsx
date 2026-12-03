@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import type { LinkScope, LinkType } from '@/lib/database.types';
+import { LocationPicker } from '@/components/map/location-picker';
 import { COUNTRY_CODES, countryName, LINK_SCOPES, LINK_TYPE_KEYS, LINK_TYPES, SCOPE_LABELS } from '@/lib/links';
 
 const inputClass = 'w-full rounded-xl border border-line bg-white px-3 py-2.5';
@@ -93,10 +94,13 @@ export function LinkFields() {
       ) : null}
 
       {scope === 'local' ? (
-        <label className="block">
-          <span className="text-sm font-medium">Şehir / ilçe</span>
-          <input name="city" required minLength={2} maxLength={80} placeholder="Sakarya" className={`mt-1 ${inputClass}`} />
-        </label>
+        <>
+          <label className="block">
+            <span className="text-sm font-medium">Şehir / ilçe</span>
+            <input name="city" required minLength={2} maxLength={80} placeholder="Sakarya" className={`mt-1 ${inputClass}`} />
+          </label>
+          <LocationPicker />
+        </>
       ) : null}
     </div>
   );
