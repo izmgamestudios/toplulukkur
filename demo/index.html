@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<!-- demo/index.html — Topluluk Kur interactive demo (static, runs in the browser, data in localStorage) -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topluluk Kur — Canlı Demo</title>
+<meta name="description" content="Topluluk Kur etkileşimli demo: topluluğunu kur, kişilerini yönet, etkinlik yap, linklerini onaya gönder.">
+<meta name="robots" content="index, follow">
+<style>
+:root{--b50:#fff4ec;--b100:#ffe3cf;--b500:#e8590c;--b600:#d9480f;--b700:#b8390b;--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--canvas:#fafaf9;--ok:#047857;--okbg:#ecfdf5;--warn:#b45309;--warnbg:#fffbeb;--err:#b91c1c;--errbg:#fef2f2}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--b500);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.demo-bar{background:var(--ink);color:#fff;font-size:13px}
+.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 16px}
+.demo-bar select{background:#292524;color:#fff;border:1px solid #57534e;border-radius:8px;padding:4px 8px}
+.demo-bar button{background:transparent;color:#fff;border:1px solid #57534e;border-radius:8px;padding:4px 10px;cursor:pointer}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--b600);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+nav.main a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+nav.main a:hover,nav.main a.on{background:var(--canvas)}
+main{padding:32px 0 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0}
+.muted{color:var(--muted)}.small{font-size:13px}.xs{font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:20px}
+@media(min-width:900px){.g-side{grid-template-columns:330px 1fr}.g-2{grid-template-columns:1fr 1fr}.g-3{grid-template-columns:repeat(3,1fr)}.g-main-side{grid-template-columns:1fr 340px}}
+.btn{display:inline-block;border:0;border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
+.btn-primary{background:var(--b600);color:#fff}.btn-primary:hover{background:var(--b700)}
+.btn-ghost{background:#fff;border:1px solid var(--line)}.btn-ghost:hover{background:var(--canvas)}
+.btn-ok{background:#059669;color:#fff}.btn-danger{background:#fff;border:1px solid #fecaca;color:var(--err)}
+.btn-block{width:100%}.btn-sm{padding:6px 10px;border-radius:10px;font-size:13px}
+.link-btn{background:none;border:0;padding:0;cursor:pointer;color:var(--err);font-size:12px}
+.link-btn:hover{text-decoration:underline}
+label.f{display:block;margin-bottom:12px}label.f>span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.in{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-bottom:12px}
+.msg{border-radius:12px;padding:10px 14px;font-size:14px;margin:10px 0}
+.msg.ok{background:var(--okbg);color:var(--ok)}.msg.err{background:var(--errbg);color:var(--err)}.msg.info{background:var(--b50);color:var(--b700)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:var(--canvas)}
+.tag{display:inline-block;border-radius:6px;padding:1px 6px;font-size:11px;margin-right:4px}
+.t-form{background:var(--b50);color:var(--b700)}.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-err{background:var(--errbg);color:var(--err)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0}
+.tabs a{text-decoration:none;padding:10px 16px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--ink);border-color:var(--b600)}
+.kanban{overflow-x:auto;padding-bottom:6px}
+.kanban-grid{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;min-width:1080px}
+.col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.col h3{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.cardlet{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.cardlet select{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:13px;background:#fff}
+.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat{display:flex;gap:12px;flex-wrap:wrap}
+.bar{height:8px;background:var(--canvas);border-radius:999px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--b500)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.badge{width:40px;height:40px;flex:none;border-radius:12px;background:var(--b50);color:var(--b700);display:grid;place-items:center;font-weight:800;font-size:12px}
+.list>li{list-style:none}.list{padding:0;margin:0;display:grid;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg label{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:13px;cursor:pointer;background:#fff}
+.seg input{position:absolute;opacity:0;pointer-events:none}.seg label.on{border-color:var(--b600);background:var(--b50);font-weight:700}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;background:var(--canvas);border-radius:8px;padding:8px 10px}
+.hero{background:#fff;border-bottom:1px solid var(--line);padding:56px 0}
+.hero h1{font-size:40px;max-width:720px}
+.kicker{display:inline-block;background:var(--b50);color:var(--b700);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:10}
+.filters{display:grid;gap:10px}@media(min-width:800px){.filters{grid-template-columns:repeat(4,1fr) auto}}
+details>summary{cursor:pointer;color:var(--b700);font-weight:600;font-size:14px}
+.att{display:grid;gap:4px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+@media(min-width:700px){.att{grid-template-columns:1fr 1fr}}
+footer{border-top:1px solid var(--line);background:#fff;font-size:13px;color:var(--muted)}
+footer .wrap{padding:20px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="region" aria-label="Demo kontrolleri">
+  <div class="wrap">
+    <span><strong>CANLI DEMO</strong> · Veriler yalnızca bu tarayıcıda saklanır. Gerçek uygulama: Next.js + Supabase.</span>
+    <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label for="role">Rolün:</label>
+      <select id="role" aria-label="Demo rolü">
+        <option value="founder">Kurucu (topluluk sahibi)</option>
+        <option value="admin">Platform admini (link onayı)</option>
+        <option value="visitor">Ziyaretçi</option>
+      </select>
+      <button type="button" data-action="reset-sample">Örnek verilerle sıfırla</button>
+      <button type="button" data-action="reset-empty">Boş başla</button>
+    </span>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">TK</span>Topluluk Kur</a>
+    <nav class="main" id="nav" aria-label="Ana menü"></nav>
+  </div>
+</header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer>
+  <div class="wrap">
+    <span>© Topluluk Kur · IZM Game Studios</span>
+    <span><a href="https://github.com/izmgamestudios/toplulukkur">Kaynak kod (GitHub)</a> · Öğren → Uygula → Paylaş → Mentor ol</span>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+'use strict';
+// ------------------------------------------------------------------ constants (mirror src/lib)
+const STAGES = ['lead','follower','member','active_member','customer','client','team'];
+const STAGE_LABELS = {lead:'Hedef kitle',follower:'Takipçi',member:'Üye',active_member:'Aktif üye',customer:'Müşteri',client:'Danışan',team:'Ekip'};
+const LEVELS = [{min:0,name:'Kıvılcım'},{min:100,name:'Ocak'},{min:300,name:'Oba'},{min:700,name:'Kervan'},{min:1500,name:'Kurucu Usta'}];
+const SCOPES = ['local','national','international'];
+const SCOPE_LABELS = {local:'Yerel',national:'Ulusal',international:'Uluslararası'};
+const STATUS_LABELS = {pending:'Onay bekliyor',approved:'Yayında',rejected:'Reddedildi'};
+const STATUS_TAG = {pending:'t-warn',approved:'t-ok',rejected:'t-err'};
+const MODE_LABELS = {online:'Çevrim içi',offline:'Yüz yüze',hybrid:'Hibrit'};
+const COUNTRIES = ['TR','AZ','KZ','UZ','KG','TM','CY','DE','NL','BE','FR','AT','CH','GB','SE','DK','NO','IT','ES','BG','GR','RO','BA','MK','XK','GE','US','CA','AU','AE','SA','QA','EG','JP'];
+const GENERIC = /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}(:[0-9]{2,5})?(\/\S*)?$/i;
+const LINK_TYPES = {
+  telegram:{label:'Telegram',badge:'TG',ph:'https://t.me/toplulugun',re:/^https:\/\/(t\.me|telegram\.me)\/[A-Za-z0-9_+/-]+$/i,strip:true},
+  whatsapp:{label:'WhatsApp',badge:'WA',ph:'https://chat.whatsapp.com/DAVETKODU',re:/^https:\/\/(chat\.whatsapp\.com|wa\.me|(www\.)?whatsapp\.com\/channel)\/[A-Za-z0-9_/-]+$/i,strip:true},
+  slack:{label:'Slack',badge:'SL',ph:'https://join.slack.com/t/toplulugun/shared_invite/...',re:/^https:\/\/([a-z0-9-]+\.)?slack\.com\/\S*$/i,strip:false},
+  facebook:{label:'Facebook',badge:'FB',ph:'https://www.facebook.com/groups/toplulugun',re:/^https:\/\/((www|m|web)\.)?(facebook\.com|fb\.com|fb\.me)\/\S+$/i,strip:false},
+  skool:{label:'Skool',badge:'SK',ph:'https://www.skool.com/toplulugun',re:/^https:\/\/(www\.)?skool\.com\/\S+$/i,strip:false},
+  youtube:{label:'YouTube',badge:'YT',ph:'https://www.youtube.com/@toplulugun',re:/^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\/\S+$/i,strip:false},
+  website:{label:'Web sitesi',badge:'WEB',ph:'https://toplulugun.org',re:GENERIC,strip:false},
+  email:{label:'E-posta',badge:'@',ph:'iletisim@toplulugun.org',re:/^mailto:[^@\s/?#]+@[^@\s/?#]+\.[a-z]{2,}$/i,strip:true},
+  form:{label:'Başvuru formu',badge:'FRM',ph:'https://forms.gle/...',re:GENERIC,strip:false}
+};
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+const ME = 'me';
+const STORE_KEY = 'toplulukkur-demo-v1';
+const DAY = 864e5;
+
+// ------------------------------------------------------------------ helpers
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+const regionNames = (() => { try { return new Intl.DisplayNames(['tr'], {type:'region'}); } catch { return null; } })();
+const countryName = (c) => { if (!c) return ''; try { return regionNames?.of(c) ?? c; } catch { return c; } };
+const fmt = new Intl.DateTimeFormat('tr-TR', {weekday:'short', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
+const fmtDate = (iso) => fmt.format(new Date(iso));
+const slugify = (s) => s.toLocaleLowerCase('tr-TR').replace(/[çğıöşü]/g, (c) => ({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c])).normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,'');
+const isEmail = (s) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
+
+function normalizeLinkUrl(type, raw) {
+  const meta = LINK_TYPES[type]; const input = String(raw || '').trim();
+  if (!input || input.length > 2048) return {ok:false, error:'Bağlantı boş ya da çok uzun.'};
+  if (type === 'email') {
+    const c = 'mailto:' + input.replace(/^mailto:/i,'').trim().toLowerCase();
+    return meta.re.test(c) ? {ok:true,url:c} : {ok:false,error:'Geçerli bir e-posta adresi gir (ör. iletisim@ornek.org).'};
+  }
+  let u; try { u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(input) ? input : 'https://' + input); } catch { return {ok:false,error:'Bağlantı biçimi geçersiz.'}; }
+  if (u.protocol === 'http:') u.protocol = 'https:';
+  if (u.protocol !== 'https:') return {ok:false,error:'Yalnızca https:// bağlantıları kabul edilir.'};
+  if (u.username || u.password) return {ok:false,error:'Kullanıcı adı veya şifre içeren bağlantılar kabul edilmez.'};
+  const url = 'https://' + u.hostname.toLowerCase() + (u.port ? ':' + u.port : '') + u.pathname + (meta.strip ? '' : u.search + u.hash);
+  return meta.re.test(url) ? {ok:true,url} : {ok:false,error:'Bu bağlantı bir ' + meta.label + ' adresi gibi görünmüyor. Örnek: ' + meta.ph};
+}
+
+function levelFor(xp) {
+  let i = 0; LEVELS.forEach((l, k) => { if (xp >= l.min) i = k; });
+  const cur = LEVELS[i], next = LEVELS[i + 1];
+  if (!next) return {name:cur.name, next:null, xp, progress:100, remaining:0};
+  return {name:cur.name, next:next.name, xp, progress:Math.min(100, Math.round((xp - cur.min) / (next.min - cur.min) * 100)), remaining:next.min - xp};
+}
+
+// ------------------------------------------------------------------ state
+let state = load();
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.v === 1) return s; } catch {}
+  return sampleState();
+}
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
+function emptyState() { return {v:1, role:'founder', communities:[], contacts:[], events:[], attendance:[], links:[], clicks:{}, xp:[]}; }
+
+function sampleState() {
+  const s = emptyState(); const now = Date.now();
+  const mk = (slug, name, description, owner) => { const c = {id:uid(), slug, name, description, owner, isPublic:true, createdAt:new Date(now - 30*DAY).toISOString()}; s.communities.push(c); return c; };
+  const mine = mk('sakarya-kurucular', 'Sakarya Kurucular Kulübü', 'Sakarya’da girişim kuran ve kurmak isteyenlerin buluştuğu topluluk. Her hafta bir buluşma, ayda bir demo günü.', ME);
+  const ist = mk('istanbul-oyun-gelistiricileri', 'İstanbul Oyun Geliştiricileri', 'Bağımsız oyun geliştiricileri için haftalık game jam ve oyun testi buluşmaları.', 'u2');
+  const ber = mk('berlin-turk-girisimciler', 'Berlin Türk Girişimciler', 'Almanya’daki Türk kurucular için ağ, mentorluk ve yatırımcı buluşmaları.', 'u3');
+  const people = [['Ayşe Demir','lead'],['Mehmet Kaya','lead'],['Elif Şahin','follower'],['Can Yıldız','member'],['Zeynep Arslan','member'],['Burak Çelik','active_member'],['Selin Koç','customer'],['Emre Aydın','client'],['Deniz Öztürk','team']];
+  people.forEach(([n, st], i) => s.contacts.push({id:uid(), communityId:mine.id, name:n, email:slugify(n).replace(/-/g,'.') + '@ornek.com', stage:st, source:i < 2 ? 'join_form' : 'manual', consent:i !== 3, createdAt:new Date(now - (20 - i)*DAY).toISOString()}));
+  const ev = (cid, title, daysAgo, mode, loc) => { const e = {id:uid(), communityId:cid, title, startsAt:new Date(now - daysAgo*DAY).toISOString(), mode, location:loc}; s.events.push(e); return e; };
+  const e1 = ev(mine.id, 'Kurucu kahvesi #3', 1, 'offline', 'Sakarya Kent Kütüphanesi');
+  const e2 = ev(mine.id, 'Kurucu kahvesi #2', 8, 'offline', 'Sakarya Kent Kütüphanesi');
+  ev(mine.id, 'Online pitch provası', 15, 'online', 'Google Meet');
+  ev(mine.id, 'Demo günü', -6, 'hybrid', 'Sakarya Teknokent + YouTube canlı');
+  ev(ist.id, 'Hafta sonu game jam', -3, 'offline', 'Kadıköy');
+  s.contacts.filter((c) => c.communityId === mine.id).slice(2, 7).forEach((c) => { s.attendance.push({eventId:e1.id, contactId:c.id}); s.attendance.push({eventId:e2.id, contactId:c.id}); });
+  const link = (cid, type, title, url, scope, country, city, status) => s.links.push({id:uid(), communityId:cid, type, title, url, scope, country:scope === 'international' ? null : country, city:scope === 'local' ? city : null, status, note:null, createdAt:new Date(now - 5*DAY).toISOString()});
+  link(mine.id, 'telegram', 'Sakarya kurucular Telegram grubu', 'https://t.me/sakaryakurucular', 'local', 'TR', 'Sakarya', 'approved');
+  link(mine.id, 'form', 'Demo günü başvuru formu', 'https://forms.gle/ornekBasvuru', 'local', 'TR', 'Sakarya', 'approved');
+  link(mine.id, 'youtube', 'Demo günü kayıtları', 'https://www.youtube.com/@sakarya-kurucular', 'national', 'TR', null, 'pending');
+  link(mine.id, 'whatsapp', 'Duyuru kanalı', 'https://whatsapp.com/channel/0029VaOrnek', 'local', 'TR', 'Sakarya', 'pending');
+  link(ist.id, 'skool', 'Oyun geliştirme sınıfı', 'https://www.skool.com/istanbul-gamedev', 'local', 'TR', 'İstanbul', 'approved');
+  link(ist.id, 'slack', 'Geliştirici Slack', 'https://join.slack.com/t/istgamedev/shared_invite/zt-ornek', 'national', 'TR', null, 'approved');
+  link(ber.id, 'facebook', 'Berlin Türk girişimciler grubu', 'https://www.facebook.com/groups/berlinturkgirisim', 'local', 'DE', 'Berlin', 'approved');
+  link(ber.id, 'email', 'Mentorluk başvurusu', 'mailto:mentor@ornek.org', 'international', null, null, 'pending');
+  link(ber.id, 'website', 'Topluluk web sitesi', 'https://ornek.org/berlin', 'international', null, null, 'approved');
+  const xp = (cid, action, points, daysAgo) => s.xp.push({communityId:cid, user:ME, action, points, at:new Date(now - daysAgo*DAY).toISOString()});
+  xp(mine.id, 'community_created', 50, 30);
+  for (let i = 0; i < 9; i++) xp(mine.id, 'contact_added', 5, 20 - i);
+  for (let i = 0; i < 12; i++) xp(mine.id, 'stage_advanced', 10, 18 - i);
+  [15, 8, 1].forEach((d) => xp(mine.id, 'event_created', 20, d));
+  for (let i = 0; i < 10; i++) xp(mine.id, 'attendance_recorded', 2, 1);
+  xp(mine.id, 'link_approved', 15, 4); xp(mine.id, 'link_approved', 15, 4);
+  return s;
+}
+
+// XP with rolling 24h cap per action (mirrors award_xp)
+function award(cid, action, points, cap = 20) {
+  const since = Date.now() - DAY;
+  const n = state.xp.filter((x) => x.communityId === cid && x.action === action && new Date(x.at).getTime() > since).length;
+  if (n >= cap) return 0;
+  state.xp.push({communityId:cid, user:ME, action, points, at:new Date().toISOString()});
+  return points;
+}
+const communityXp = (cid) => state.xp.filter((x) => x.communityId === cid).reduce((a, x) => a + x.points, 0);
+
+function weekStart(ms) { const d = new Date(ms); d.setHours(0,0,0,0); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); return d.getTime(); }
+function streak(cid) {
+  const now = Date.now();
+  const weeks = new Set(state.events.filter((e) => e.communityId === cid && new Date(e.startsAt).getTime() <= now).map((e) => weekStart(new Date(e.startsAt).getTime())));
+  let w = weekStart(now); if (!weeks.has(w)) w -= 7 * DAY;
+  let n = 0; while (weeks.has(w) && n < 520) { n++; w = weekStart(w - 3 * DAY); }
+  return n;
+}
+
+// ------------------------------------------------------------------ toast + routing
+let toastTimer;
+function toast(text) { const t = document.getElementById('toast'); t.textContent = text; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3200); }
+let flash = null;
+function setFlash(kind, text) { flash = {kind, text}; }
+function takeFlash() { const f = flash; flash = null; return f ? `<p class="msg ${f.kind}" role="${f.kind === 'err' ? 'alert' : 'status'}">${esc(f.text)}</p>` : ''; }
+
+function parseRoute() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const [path, qs] = raw.split('?');
+  return {parts:path.split('/').filter(Boolean).map(decodeURIComponent), query:new URLSearchParams(qs || '')};
+}
+function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+
+function renderNav(active) {
+  const items = [['#/linkler','Linkler','linkler'],['#/panel','Panel','panel']];
+  if (state.role === 'admin') items.push(['#/yonetim','Link onayları','yonetim']);
+  document.getElementById('nav').innerHTML = items.map(([h, l, k]) => `<a href="${h}" class="${k === active ? 'on' : ''}">${l}</a>`).join('');
+  document.getElementById('role').value = state.role;
+}
+
+function render() {
+  const {parts, query} = parseRoute();
+  const app = document.getElementById('app');
+  let html = '', active = '';
+  try {
+    if (parts.length === 0) html = viewHome();
+    else if (parts[0] === 'panel' && parts.length === 1) { active = 'panel'; html = viewPanel(); }
+    else if (parts[0] === 'panel') { active = 'panel'; html = viewCommunity(parts[1], parts[2] || 'kisiler'); }
+    else if (parts[0] === 'c') html = viewPublic(parts[1]);
+    else if (parts[0] === 'linkler') { active = 'linkler'; html = viewDirectory(query); }
+    else if (parts[0] === 'yonetim') { active = 'yonetim'; html = viewAdmin(query); }
+    else if (parts[0] === 'go') html = viewGo(parts[1]);
+    else html = notFound();
+  } catch (err) { console.error(err); html = `<p class="msg err">Bir hata oluştu. “Örnek verilerle sıfırla” ile demoyu yenileyebilirsin.</p>`; }
+  renderNav(active);
+  app.innerHTML = html;
+  bindDynamic();
+}
+const notFound = () => `<div class="card"><h1>Sayfa bulunamadı</h1><p class="muted">Bu adreste bir şey yok ya da bu sayfayı görmeye yetkin yok.</p><a class="btn btn-ghost" href="#/">Ana sayfa</a></div>`;
+const needRole = (role, text) => `<div class="card"><h1>${esc(text)}</h1><p class="muted">Bu sayfa demo rolü <strong>${role === 'admin' ? 'Platform admini' : 'Kurucu'}</strong> iken açılır.</p><button class="btn btn-primary" data-action="set-role" data-role="${role}">Rolümü değiştir</button></div>`;
+
+// ------------------------------------------------------------------ views
+function viewHome() {
+  const mine = state.communities.find((c) => c.owner === ME);
+  return `
+  <section class="hero" style="margin:-32px -16px 32px;padding-left:16px;padding-right:16px">
+    <span class="kicker">Topluluk kurmayı öğreten topluluk</span>
+    <h1>Topluluk kurmayı, kendi topluluğunu kurarak öğren.</h1>
+    <p class="muted" style="max-width:640px;font-size:17px">Katıldığın gün kendi topluluğunu açarsın. Hedef kitleni, üyelerini, müşterilerini, danışanlarını ve ekibini tek panelden yönetir; her gerçek adımda XP kazanıp seviye atlarsın.</p>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
+      <a class="btn btn-primary" href="${mine ? '#/panel/' + esc(mine.slug) : '#/panel'}">${mine ? 'Topluluk panelime git' : 'Topluluğunu kur'}</a>
+      <a class="btn btn-ghost" href="#/linkler">Topluluk linklerini keşfet</a>
+    </p>
+  </section>
+  <h2>Demoda neler deneyebilirsin?</h2>
+  <div class="grid g-3">
+    ${[
+      ['1. Kişi panosu','Kişileri hedef kitleden ekibe 7 aşamada taşı. İleri her adım +10 XP (günde en fazla 20 kez).', mine ? '#/panel/' + mine.slug : '#/panel'],
+      ['2. Etkinlik ve seri','Etkinlik ekle, yoklama al, haftalık serini büyüt. Mezuniyet için 4 haftalık seri gerekir.', mine ? '#/panel/' + mine.slug + '/etkinlikler' : '#/panel'],
+      ['3. Link ekle → admin onayı','Telegram, WhatsApp, Slack, Facebook, Skool, YouTube, web, e-posta, form. Sonra rolünü “Platform admini” yapıp onayla.', mine ? '#/panel/' + mine.slug + '/linkler' : '#/panel'],
+      ['4. Katılım sayfası','Herkese açık sayfa, onaylı linkler, yaklaşan etkinlikler ve KVKK onaylı katılım formu.', mine ? '#/c/' + mine.slug : '#/linkler'],
+      ['5. Lokasyonlu link dizini','Yerel, ulusal, uluslararası; ülke, şehir ve platforma göre filtrele.', '#/linkler'],
+      ['6. Takipli yönlendirme','Her link /go/… üzerinden açılır: sadece onaylı linkler çalışır ve tıklamalar sayılır.', '#/linkler']
+    ].map(([t, d, h]) => `<a class="card" style="text-decoration:none" href="${esc(h)}"><h3>${t}</h3><p class="muted small" style="margin:6px 0 0">${d}</p></a>`).join('')}
+  </div>`;
+}
+
+function viewPanel() {
+  if (state.role !== 'founder') return needRole('founder', 'Kurucu paneli');
+  const mine = state.communities.filter((c) => c.owner === ME);
+  const form = mine.length ? `<h2>Ücretsiz plan</h2><p class="muted small">Ücretsiz planda 1 topluluk açabilirsin. Yeni bir topluluk denemek için üstteki “Boş başla” butonunu kullan.</p>` : `
+    <h2>Yeni topluluk kur</h2>${takeFlash()}
+    <form data-form="create-community" novalidate>
+      <label class="f"><span>Topluluk adı</span><input class="in" name="name" required maxlength="80" placeholder="Sakarya Yazılım Topluluğu" data-slug-source></label>
+      <label class="f"><span>Adres (/c/…)</span><input class="in" name="slug" required maxlength="40" placeholder="sakarya-yazilim" data-slug-target></label>
+      <label class="f"><span>Kısa açıklama</span><textarea class="in" name="description" rows="3" maxlength="500"></textarea></label>
+      <button class="btn btn-primary btn-block">Topluluğumu kur (+50 XP)</button>
+    </form>`;
+  return `<h1>Kurucu paneli</h1><p class="muted">demo@toplulukkur.app</p>
+  <div class="grid g-main-side" style="margin-top:20px">
+    <section><h2>Toplulukların</h2>
+      ${mine.length ? `<ul class="list">${mine.map((c) => `<li><a class="card" style="display:block;text-decoration:none" href="#/panel/${esc(c.slug)}"><span class="xs" style="color:var(--b700);font-weight:700">KURUCU</span><h3 style="font-size:18px;margin-top:2px">${esc(c.name)}</h3><p class="muted small" style="margin:4px 0">${esc(c.description || '')}</p><span class="muted small">/c/${esc(c.slug)}</span></a></li>`).join('')}</ul>`
+        : `<div class="card" style="text-align:center;border-style:dashed"><p><strong>Henüz bir topluluğun yok.</strong></p><p class="muted">Kıvılcım adımı: sağdaki formla ilk topluluğunu aç.</p></div>`}
+    </section>
+    <aside class="card">${form}</aside>
+  </div>`;
+}
+
+function communityHeader(c, tab) {
+  const lv = levelFor(communityXp(c.id)); const st = streak(c.id);
+  const tabs = [['kisiler','Kişiler',''],['etkinlikler','Etkinlikler','/etkinlikler'],['linkler','Linkler','/linkler']];
+  return `<a class="muted small" href="#/panel">← Panel</a>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start">
+    <div><h1>${esc(c.name)}</h1><p class="muted small">Rolün: Kurucu · <a href="#/c/${esc(c.slug)}" style="color:var(--b700)">/c/${esc(c.slug)}</a></p></div>
+    <div class="stat" style="max-width:460px;width:100%">
+      <div class="card" style="padding:14px;text-align:center;width:120px"><strong style="font-size:24px">${st}</strong><div class="xs muted">haftalık seri</div></div>
+      <div class="card" style="padding:14px;flex:1"><div style="display:flex;justify-content:space-between"><strong style="font-size:18px">${lv.name}</strong><span class="muted small">${lv.xp} XP</span></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${lv.progress}" aria-label="Sonraki seviyeye ilerleme"><i style="width:${lv.progress}%"></i></div>
+        <div class="xs muted" style="margin-top:6px">${lv.next ? `${lv.next} seviyesine ${lv.remaining} XP kaldı.` : 'En üst seviyedesin.'}</div></div>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Topluluk paneli">${tabs.map(([k, l, p]) => `<a href="#/panel/${esc(c.slug)}${p}" class="${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+}
+
+function viewCommunity(slug, tab) {
+  if (state.role !== 'founder') return needRole('founder', 'Topluluk paneli');
+  const c = state.communities.find((x) => x.slug === slug && x.owner === ME);
+  if (!c) return notFound();
+  if (tab === 'etkinlikler') return communityHeader(c, tab) + tabEvents(c);
+  if (tab === 'linkler') return communityHeader(c, tab) + tabLinks(c);
+  return communityHeader(c, 'kisiler') + tabContacts(c);
+}
+
+function tabContacts(c) {
+  const contacts = state.contacts.filter((x) => x.communityId === c.id);
+  return `<div class="grid g-side">
+    <aside class="card" style="height:fit-content"><h2>Kişi ekle</h2>${takeFlash()}
+      <form data-form="add-contact" data-cid="${c.id}" novalidate>
+        <label class="f"><span>Ad soyad</span><input class="in" name="name" required maxlength="120"></label>
+        <label class="f"><span>E-posta (isteğe bağlı)</span><input class="in" name="email" type="email" maxlength="254"></label>
+        <label class="f"><span>Aşama</span><select class="in" name="stage">${STAGES.map((s) => `<option value="${s}">${STAGE_LABELS[s]}</option>`).join('')}</select></label>
+        <label class="check"><input type="checkbox" name="consent"> Bu kişiden iletişim izni (KVKK açık rıza) aldım.</label>
+        <button class="btn btn-primary btn-block">Kişi ekle (+5 XP)</button>
+      </form></aside>
+    <section class="kanban" aria-label="Yaşam döngüsü panosu"><div class="kanban-grid">
+      ${STAGES.map((s) => { const items = contacts.filter((x) => x.stage === s); return `<div class="col"><h3>${STAGE_LABELS[s]} <span class="pill">${items.length}</span></h3>
+        ${items.map((x) => `<div class="cardlet"><div class="trunc small" style="font-weight:600" title="${esc(x.name)}">${esc(x.name)}</div>${x.email ? `<div class="trunc xs muted">${esc(x.email)}</div>` : ''}
+          <div style="margin-top:4px">${x.source === 'join_form' ? '<span class="tag t-form">Form</span>' : ''}${x.consent ? '<span class="tag t-ok">Onaylı</span>' : '<span class="tag t-warn">Onay yok</span>'}</div>
+          <select data-action="move-stage" data-id="${x.id}" aria-label="Aşamayı değiştir">${STAGES.map((v) => `<option value="${v}" ${v === x.stage ? 'selected' : ''}>${STAGE_LABELS[v]}</option>`).join('')}</select></div>`).join('') || '<p class="xs muted" style="text-align:center">Boş</p>'}</div>`; }).join('')}
+    </div></section></div>`;
+}
+
+function tabEvents(c) {
+  const now = Date.now();
+  const evs = state.events.filter((e) => e.communityId === c.id);
+  const up = evs.filter((e) => new Date(e.startsAt).getTime() > now).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  const past = evs.filter((e) => new Date(e.startsAt).getTime() <= now).sort((a, b) => b.startsAt.localeCompare(a.startsAt));
+  const contacts = state.contacts.filter((x) => x.communityId === c.id).sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+  return `<div class="grid g-side">
+    <aside class="card" style="height:fit-content"><h2>Etkinlik ekle</h2><p class="muted small">Her hafta en az bir etkinlik haftalık serini büyütür.</p>${takeFlash()}
+      <form data-form="add-event" data-cid="${c.id}" novalidate>
+        <label class="f"><span>Başlık</span><input class="in" name="title" required maxlength="120" placeholder="Haftalık sohbet buluşması"></label>
+        <label class="f"><span>Tarih ve saat</span><input class="in" name="startsAt" type="datetime-local" required></label>
+        <label class="f"><span>Biçim</span><select class="in" name="mode"><option value="online">Çevrim içi</option><option value="offline">Yüz yüze</option><option value="hybrid">Hibrit</option></select></label>
+        <label class="f"><span>Konum / bağlantı notu</span><input class="in" name="location" maxlength="200"></label>
+        <button class="btn btn-primary btn-block">Etkinlik ekle (+20 XP)</button>
+      </form>
+      <p class="xs muted" style="margin-top:10px">İpucu: seriyi hemen görmek için bugünden önceki bir saat seç.</p></aside>
+    <div>
+      <h2>Yaklaşan</h2>
+      ${up.length ? `<ul class="list">${up.map((e) => `<li class="card" style="padding:14px"><div class="small" style="color:var(--b700);font-weight:600">${esc(fmtDate(e.startsAt))}</div><strong>${esc(e.title)}</strong><div class="muted small">${MODE_LABELS[e.mode]}${e.location ? ' · ' + esc(e.location) : ''}</div><button class="link-btn" data-action="del-event" data-id="${e.id}">Sil</button></li>`).join('')}</ul>` : '<p class="muted small">Planlanmış etkinlik yok.</p>'}
+      <h2 style="margin-top:28px">Geçmiş etkinlikler ve yoklama</h2>
+      ${past.length ? `<ul class="list">${past.map((e) => { const att = new Set(state.attendance.filter((a) => a.eventId === e.id).map((a) => a.contactId)); return `<li class="card" style="padding:14px">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div class="muted small">${esc(fmtDate(e.startsAt))}</div><strong>${esc(e.title)}</strong></div><span class="pill">${att.size} katılımcı</span></div>
+        <details style="margin-top:10px"><summary>Yoklamayı düzenle</summary>
+          ${contacts.length ? `<form data-form="attendance" data-eid="${e.id}" data-cid="${c.id}"><fieldset class="att"><legend class="sr">Katılanlar</legend>${contacts.map((x) => `<label class="small" style="display:flex;gap:6px"><input type="checkbox" name="contactId" value="${x.id}" ${att.has(x.id) ? 'checked' : ''}> <span class="trunc">${esc(x.name)}</span></label>`).join('')}</fieldset>
+          <button class="btn btn-primary btn-sm" style="margin-top:10px">Yoklamayı kaydet (+2 XP / kişi)</button></form>` : '<p class="small muted">Önce Kişiler sekmesinden kişi ekle.</p>'}
+        </details></li>`; }).join('')}</ul>` : '<p class="muted small">Henüz geçmiş etkinlik yok.</p>'}
+    </div></div>`;
+}
+
+function linkFieldsHtml() {
+  return `<label class="f"><span>Platform</span><select class="in" name="type" data-link-type>${Object.entries(LINK_TYPES).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join('')}</select></label>
+    <label class="f"><span>Başlık</span><input class="in" name="title" required maxlength="80" placeholder="Telegram grubumuz"></label>
+    <label class="f"><span data-url-label>Bağlantı</span><input class="in" name="url" required maxlength="2048" placeholder="${LINK_TYPES.telegram.ph}" data-url-input></label>
+    <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="small" style="font-weight:600;margin-bottom:4px">Kapsam</legend>
+      <div class="seg" data-scope-seg>${SCOPES.map((s) => `<label class="${s === 'national' ? 'on' : ''}"><input type="radio" name="scope" value="${s}" ${s === 'national' ? 'checked' : ''}>${SCOPE_LABELS[s]}</label>`).join('')}</div></fieldset>
+    <label class="f" data-country-wrap><span>Ülke</span><select class="in" name="country">${COUNTRIES.map((c) => `<option value="${c}" ${c === 'TR' ? 'selected' : ''}>${esc(countryName(c))}</option>`).join('')}</select></label>
+    <label class="f" data-city-wrap hidden><span>Şehir / ilçe</span><input class="in" name="city" maxlength="80" placeholder="Sakarya"></label>`;
+}
+
+const locationLabel = (l) => SCOPE_LABELS[l.scope] + (l.scope === 'national' ? ' · ' + countryName(l.country) : l.scope === 'local' ? ` · ${l.city}, ${countryName(l.country)}` : '');
+const clicksOf = (id) => state.clicks[id] || 0;
+
+function tabLinks(c) {
+  const links = state.links.filter((l) => l.communityId === c.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return `<div class="grid g-side">
+    <aside class="card" style="height:fit-content"><h2>Link ekle</h2>
+      <p class="muted small">Linkler Topluluk Kur ekibinin onayından sonra yayına girer; onaylı bir linki düzenlemek onu yeniden onaya gönderir.</p>${takeFlash()}
+      <form data-form="add-link" data-cid="${c.id}" novalidate>${linkFieldsHtml()}<button class="btn btn-primary btn-block">Onaya gönder</button></form>
+      <p class="xs muted" style="margin-top:10px">Dene: <code>https://t.me.evil.com/x</code> Telegram olarak reddedilir.</p></aside>
+    <section>${links.length ? `<ul class="list">${links.map((l) => `<li class="card row" style="padding:14px">
+        <span class="badge" aria-hidden="true">${LINK_TYPES[l.type].badge}</span>
+        <div style="flex:1;min-width:0"><strong>${esc(l.title)}</strong> <span class="tag ${STATUS_TAG[l.status]}">${STATUS_LABELS[l.status]}</span>
+          <div class="trunc small muted" title="${esc(l.url)}">${LINK_TYPES[l.type].label} · ${esc(l.url.replace(/^mailto:/, ''))}</div>
+          <div class="xs muted">${esc(locationLabel(l))}</div>
+          ${l.status === 'rejected' && l.note ? `<p class="msg err small">Ret gerekçesi: ${esc(l.note)}</p>` : ''}
+          ${l.status === 'approved' ? `<button class="link-btn" style="color:var(--b700)" data-action="edit-link" data-id="${l.id}">Başlığı düzenle (yeniden onaya düşer)</button>` : ''}</div>
+        <div style="text-align:right"><div class="small" style="font-weight:600">${clicksOf(l.id)} tıklama</div><button class="link-btn" data-action="del-link" data-id="${l.id}">Sil</button></div></li>`).join('')}</ul>`
+      : '<div class="card" style="text-align:center;border-style:dashed"><p class="muted">Henüz link yok. Telegram grubunu ya da başvuru formunu ekleyerek başla.</p></div>'}
+      ${links.some((l) => l.status === 'pending') ? `<p class="msg info small">Onay bekleyen linklerin var. Üstten rolünü <strong>Platform admini</strong> yapıp <a href="#/yonetim">Link onayları</a> sayfasından onaylayabilirsin.</p>` : ''}
+    </section></div>`;
+}
+
+function publicLinkList(links, showCommunity) {
+  return `<ul class="list">${links.map((l) => { const c = state.communities.find((x) => x.id === l.communityId); return `<li class="card row" style="padding:14px;align-items:center">
+    <span class="badge" aria-hidden="true">${LINK_TYPES[l.type].badge}</span>
+    <div style="flex:1;min-width:0"><a href="#/go/${l.id}" style="font-weight:700">${esc(l.title)}</a>
+      <div class="small muted">${LINK_TYPES[l.type].label}${showCommunity && c ? ` · <a href="#/c/${esc(c.slug)}">${esc(c.name)}</a>` : ''}</div>
+      <div class="xs muted">${esc(locationLabel(l))}</div></div>
+    <a class="btn btn-ghost btn-sm" href="#/go/${l.id}" aria-label="${esc(l.title)} bağlantısını aç">Aç ↗</a></li>`; }).join('')}</ul>`;
+}
+
+function viewPublic(slug) {
+  const c = state.communities.find((x) => x.slug === slug && x.isPublic);
+  if (!c) return notFound();
+  const links = state.links.filter((l) => l.communityId === c.id && l.status === 'approved');
+  const now = Date.now();
+  const events = state.events.filter((e) => e.communityId === c.id && new Date(e.startsAt).getTime() >= now).sort((a, b) => a.startsAt.localeCompare(b.startsAt)).slice(0, 5);
+  return `<div class="grid g-main-side">
+    <div>
+      <p class="small" style="color:var(--b700);font-weight:700;margin:0">Topluluk Kur ile kuruldu</p>
+      <h1 style="font-size:36px">${esc(c.name)}</h1>
+      ${c.description ? `<p class="muted" style="font-size:17px;white-space:pre-line">${esc(c.description)}</p>` : ''}
+      ${links.length ? `<h2 style="margin-top:28px">Bize buradan ulaş</h2>${publicLinkList(links, false)}<p class="xs muted">Linkler Topluluk Kur ekibi tarafından onaylanmıştır.</p>` : ''}
+      ${events.length ? `<h2 style="margin-top:28px">Yaklaşan etkinlikler</h2><ul class="list">${events.map((e) => `<li class="card" style="padding:14px"><div class="small" style="color:var(--b700);font-weight:600">${esc(fmtDate(e.startsAt))}</div><strong>${esc(e.title)}</strong>${e.location ? `<div class="small muted">${esc(e.location)}</div>` : ''}</li>`).join('')}</ul>` : ''}
+    </div>
+    <aside class="card" style="height:fit-content"><h2>Topluluğa katıl</h2>${takeFlash()}
+      <form data-form="join" data-cid="${c.id}" novalidate>
+        <div aria-hidden="true" style="position:absolute;left:-9999px"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="f"><span>Ad soyad</span><input class="in" name="name" required maxlength="120" autocomplete="name"></label>
+        <label class="f"><span>E-posta</span><input class="in" name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label class="check"><input type="checkbox" name="consent"> <span>Kişisel verilerimin ${esc(c.name)} topluluğu tarafından iletişim ve topluluk faaliyetleri amacıyla işlenmesine ilişkin aydınlatma metnini okudum ve açık rıza veriyorum.</span></label>
+        <button class="btn btn-primary btn-block">Topluluğa katıl</button>
+      </form></aside></div>`;
+}
+
+function viewDirectory(q) {
+  const scope = SCOPES.includes(q.get('kapsam')) ? q.get('kapsam') : '';
+  const country = /^[A-Z]{2}$/.test(q.get('ulke') || '') ? q.get('ulke') : '';
+  const city = (q.get('sehir') || '').trim().slice(0, 80);
+  const type = LINK_TYPES[q.get('tur')] ? q.get('tur') : '';
+  const lc = (s) => (s || '').toLocaleLowerCase('tr-TR');
+  const links = state.links.filter((l) => l.status === 'approved' && state.communities.some((c) => c.id === l.communityId && c.isPublic))
+    .filter((l) => (!scope || l.scope === scope) && (!country || l.country === country) && (!type || l.type === type) && (!city || lc(l.city).includes(lc(city))));
+  return `<h1>Topluluk linkleri</h1><p class="muted">Topluluk Kur ekibinin onayladığı gruplar, kanallar ve başvuru formları. Konuma ve platforma göre filtrele.</p>
+    ${q.get('hata') === 'bulunamadi' ? '<p class="msg err">Bu link artık yayında değil ya da onay bekliyor.</p>' : ''}
+    <form data-form="filter" class="card filters" style="margin:20px 0">
+      <select class="in" name="kapsam" aria-label="Kapsam"><option value="">Tüm kapsamlar</option>${SCOPES.map((s) => `<option value="${s}" ${s === scope ? 'selected' : ''}>${SCOPE_LABELS[s]}</option>`).join('')}</select>
+      <select class="in" name="ulke" aria-label="Ülke"><option value="">Tüm ülkeler</option>${COUNTRIES.map((c) => `<option value="${c}" ${c === country ? 'selected' : ''}>${esc(countryName(c))}</option>`).join('')}</select>
+      <input class="in" name="sehir" value="${esc(city)}" placeholder="Şehir" aria-label="Şehir" maxlength="80">
+      <select class="in" name="tur" aria-label="Platform"><option value="">Tüm platformlar</option>${Object.entries(LINK_TYPES).map(([k, m]) => `<option value="${k}" ${k === type ? 'selected' : ''}>${m.label}</option>`).join('')}</select>
+      <div style="display:flex;gap:8px"><button class="btn btn-primary" style="flex:1">Filtrele</button><a class="btn btn-ghost" href="#/linkler">Sıfırla</a></div>
+    </form>
+    ${links.length ? publicLinkList(links, true) : '<div class="card" style="text-align:center;border-style:dashed"><p class="muted">Bu filtrelere uygun onaylı link yok.</p></div>'}`;
+}
+
+function viewAdmin(q) {
+  if (state.role !== 'admin') return needRole('admin', 'Link onayları');
+  const status = ['pending','approved','rejected'].includes(q.get('durum')) ? q.get('durum') : 'pending';
+  const links = state.links.filter((l) => l.status === status);
+  return `<h1>Link onayları</h1><p class="muted">Her linki kontrol et: platform doğru mu, davet geçerli mi, içerik topluluk kurallarına uygun mu?</p>
+    <nav class="tabs" aria-label="Durum">${['pending','approved','rejected'].map((s) => `<a href="#/yonetim?durum=${s}" class="${s === status ? 'on' : ''}">${STATUS_LABELS[s]} (${state.links.filter((l) => l.status === s).length})</a>`).join('')}</nav>
+    ${links.length ? `<ul class="list">${links.map((l) => { const c = state.communities.find((x) => x.id === l.communityId); return `<li class="card">
+      <div class="row"><span class="badge" aria-hidden="true">${LINK_TYPES[l.type].badge}</span>
+        <div style="flex:1;min-width:0"><strong>${esc(l.title)}</strong> <span class="tag ${STATUS_TAG[l.status]}">${STATUS_LABELS[l.status]}</span>
+          <div class="small muted">${LINK_TYPES[l.type].label}${c ? ` · <a href="#/c/${esc(c.slug)}">${esc(c.name)}</a>` : ''}</div>
+          <div class="xs muted">${esc(locationLabel(l))}</div>
+          <div class="mono" style="margin-top:8px">${esc(l.url)}</div>
+          ${l.note ? `<p class="small muted">Not: ${esc(l.note)}</p>` : ''}</div></div>
+      <form data-form="review" data-id="${l.id}" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <input class="in" name="note" maxlength="300" placeholder="Not (reddederken gerekçe yaz)" aria-label="Not" style="flex:1;min-width:200px">
+        ${l.status !== 'approved' ? '<button class="btn btn-ok btn-sm" name="decision" value="approved">Onayla</button>' : ''}
+        ${l.status !== 'rejected' ? `<button class="btn btn-danger btn-sm" name="decision" value="rejected">${l.status === 'approved' ? 'Yayından kaldır' : 'Reddet'}</button>` : ''}
+      </form></li>`; }).join('')}</ul>` : '<div class="card" style="text-align:center;border-style:dashed"><p class="muted">Bu durumda link yok.</p></div>'}`;
+}
+
+function viewGo(id) {
+  const l = state.links.find((x) => x.id === id);
+  const c = l && state.communities.find((x) => x.id === l.communityId && x.isPublic);
+  if (!l || !c || l.status !== 'approved') { setTimeout(() => go('#/linkler?hata=bulunamadi'), 0); return ''; }
+  state.clicks[id] = clicksOf(id) + 1; save();
+  const target = l.url;
+  return `<div class="card" style="max-width:560px;margin:0 auto;text-align:center">
+    <span class="badge" style="margin:0 auto 12px" aria-hidden="true">${LINK_TYPES[l.type].badge}</span>
+    <h1>Yönlendiriliyorsun</h1>
+    <p class="muted">Gerçek uygulamada <code>/go/…</code> adresi onaylı linki doğrular, tıklamayı sayar ve seni doğrudan şu adrese götürür:</p>
+    <p class="mono">${esc(target)}</p>
+    <p class="small muted">Demo verileri örnektir; bu adres gerçek bir gruba açılmayabilir. Tıklama sayısı: <strong>${clicksOf(id)}</strong></p>
+    <p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="${esc(target)}" target="_blank" rel="noopener noreferrer nofollow">Yine de aç ↗</a><a class="btn btn-ghost" href="#/c/${esc(c.slug)}">Topluluğa dön</a></p></div>`;
+}
+
+// ------------------------------------------------------------------ actions
+function formData(form) { const fd = new FormData(form); return (k) => String(fd.get(k) ?? '').trim(); }
+
+const forms = {
+  'create-community'(form) {
+    const f = formData(form); const name = f('name'); const slug = f('slug').toLowerCase();
+    if (name.length < 3) return setFlash('err', 'Topluluk adı en az 3 karakter olmalı.');
+    if (!SLUG_RE.test(slug)) return setFlash('err', 'Adres 3–40 karakter olmalı; küçük harf, rakam ve tire kullan.');
+    if (state.communities.some((c) => c.slug === slug)) return setFlash('err', 'Bu adres alınmış. Başka bir adres dene.');
+    if (state.communities.some((c) => c.owner === ME)) return setFlash('err', 'Ücretsiz planda 1 topluluk açabilirsin.');
+    const c = {id:uid(), slug, name, description:f('description').slice(0, 500), owner:ME, isPublic:true, createdAt:new Date().toISOString()};
+    state.communities.push(c); award(c.id, 'community_created', 50, 1); save(); toast('Topluluğun kuruldu! +50 XP'); go('#/panel/' + slug); return true;
+  },
+  'add-contact'(form) {
+    const f = formData(form); const cid = form.dataset.cid; const name = f('name'); const email = f('email').toLowerCase();
+    if (name.length < 2) return setFlash('err', 'Ad soyad en az 2 karakter olmalı.');
+    if (email && !isEmail(email)) return setFlash('err', 'Geçerli bir e-posta adresi gir.');
+    if (email && state.contacts.some((x) => x.communityId === cid && x.email === email)) return setFlash('err', 'Bu e-posta bu toplulukta zaten kayıtlı.');
+    state.contacts.unshift({id:uid(), communityId:cid, name, email, stage:STAGES.includes(f('stage')) ? f('stage') : 'lead', source:'manual', consent:new FormData(form).get('consent') === 'on', createdAt:new Date().toISOString()});
+    const p = award(cid, 'contact_added', 5); save(); setFlash('ok', `${name} eklendi${p ? ' (+5 XP)' : ' (günlük XP tavanına ulaştın)'}.`);
+  },
+  'add-event'(form) {
+    const f = formData(form); const cid = form.dataset.cid; const title = f('title'); const startsAt = f('startsAt');
+    if (title.length < 3) return setFlash('err', 'Başlık en az 3 karakter olmalı.');
+    const d = new Date(startsAt); if (!startsAt || Number.isNaN(d.getTime())) return setFlash('err', 'Tarih ve saat seç.');
+    state.events.push({id:uid(), communityId:cid, title, startsAt:d.toISOString(), mode:['online','offline','hybrid'].includes(f('mode')) ? f('mode') : 'online', location:f('location').slice(0, 200)});
+    const p = award(cid, 'event_created', 20, 3); save(); setFlash('ok', `Etkinlik eklendi${p ? ' (+20 XP)' : ' (günde en fazla 3 etkinlik XP verir)'}. Haftalık serini sürdür!`);
+  },
+  attendance(form) {
+    const eid = form.dataset.eid; const cid = form.dataset.cid;
+    const wanted = new Set(new FormData(form).getAll('contactId').map(String).filter((id) => state.contacts.some((x) => x.id === id && x.communityId === cid)));
+    const current = new Set(state.attendance.filter((a) => a.eventId === eid).map((a) => a.contactId));
+    state.attendance = state.attendance.filter((a) => a.eventId !== eid || wanted.has(a.contactId));
+    let gained = 0; wanted.forEach((id) => { if (!current.has(id)) { state.attendance.push({eventId:eid, contactId:id}); gained += award(cid, 'attendance_recorded', 2, 100); } });
+    save(); toast(`Yoklama kaydedildi${gained ? ` (+${gained} XP)` : ''}.`);
+  },
+  'add-link'(form) {
+    const f = formData(form); const cid = form.dataset.cid; const type = LINK_TYPES[f('type')] ? f('type') : 'website';
+    const scope = SCOPES.includes(f('scope')) ? f('scope') : 'national'; const title = f('title');
+    if (title.length < 2) return setFlash('err', 'Başlık en az 2 karakter olmalı.');
+    const n = normalizeLinkUrl(type, f('url')); if (!n.ok) return setFlash('err', n.error);
+    const country = scope === 'international' ? null : f('country'); const city = scope === 'local' ? f('city') : null;
+    if (scope !== 'international' && !/^[A-Z]{2}$/.test(country || '')) return setFlash('err', 'Yerel ve ulusal linkler için ülke seç.');
+    if (scope === 'local' && (!city || city.length < 2)) return setFlash('err', 'Yerel linkler için şehir yaz.');
+    state.links.unshift({id:uid(), communityId:cid, type, title:title.slice(0, 80), url:n.url, scope, country, city, status:'pending', note:null, createdAt:new Date().toISOString()});
+    save(); setFlash('ok', 'Link onaya gönderildi. Platform admini onayladığında yayına girer (+15 XP).');
+  },
+  review(form, submitter) {
+    const l = state.links.find((x) => x.id === form.dataset.id); if (!l || state.role !== 'admin') return;
+    const decision = submitter?.value === 'approved' ? 'approved' : 'rejected';
+    const wasApproved = l.status === 'approved';
+    l.status = decision; l.note = formData(form)('note').slice(0, 300) || null;
+    if (decision === 'approved' && !wasApproved) award(l.communityId, 'link_approved', 15, 5);
+    save(); toast(decision === 'approved' ? 'Link onaylandı ve yayında. Kurucuya +15 XP.' : 'Link reddedildi / yayından kaldırıldı.');
+  },
+  join(form) {
+    const f = formData(form); const cid = form.dataset.cid;
+    if (f('website')) { setFlash('ok', 'Başvurun alındı!'); return; }
+    if (f('name').length < 2) return setFlash('err', 'Ad soyad en az 2 karakter olmalı.');
+    if (!isEmail(f('email'))) return setFlash('err', 'Geçerli bir e-posta adresi gir.');
+    if (new FormData(form).get('consent') !== 'on') return setFlash('err', 'Devam etmek için aydınlatma metnini onaylamalısın.');
+    const email = f('email').toLowerCase();
+    if (!state.contacts.some((x) => x.communityId === cid && x.email === email)) {
+      state.contacts.unshift({id:uid(), communityId:cid, name:f('name').slice(0, 120), email, stage:'lead', source:'join_form', consent:true, createdAt:new Date().toISOString()});
+      award(cid, 'contact_added', 5); save();
+    }
+    setFlash('ok', 'Başvurun alındı! Topluluk ekibi seninle iletişime geçecek. (Kurucu panelinde “Hedef kitle” sütununa düştü.)');
+  },
+  filter(form) {
+    const p = new URLSearchParams(); new FormData(form).forEach((v, k) => { if (String(v).trim()) p.set(k, String(v).trim()); });
+    go('#/linkler' + (p.toString() ? '?' + p : '')); return true;
+  }
+};
+
+document.addEventListener('submit', (event) => {
+  const form = event.target.closest('form[data-form]'); if (!form) return;
+  event.preventDefault();
+  const handled = forms[form.dataset.form]?.(form, event.submitter);
+  if (handled !== true) render();
+});
+
+document.addEventListener('change', (event) => {
+  const t = event.target;
+  if (t.matches('[data-action="move-stage"]')) {
+    const x = state.contacts.find((c) => c.id === t.dataset.id); if (!x || !STAGES.includes(t.value)) return;
+    const forward = STAGES.indexOf(t.value) > STAGES.indexOf(x.stage); x.stage = t.value;
+    const p = forward ? award(x.communityId, 'stage_advanced', 10) : 0; save();
+    toast(`${x.name} → ${STAGE_LABELS[x.stage]}${p ? ' (+10 XP)' : forward ? ' (günlük XP tavanı)' : ''}`); render();
+  } else if (t.id === 'role') {
+    state.role = t.value; save(); render(); toast('Demo rolün: ' + t.options[t.selectedIndex].text);
+  } else if (t.matches('[data-link-type]')) {
+    const form = t.form; const m = LINK_TYPES[t.value];
+    form.querySelector('[data-url-input]').placeholder = m.ph;
+    form.querySelector('[data-url-label]').textContent = t.value === 'email' ? 'E-posta adresi' : 'Bağlantı';
+    form.querySelector('[name="title"]').placeholder = m.label + ' grubumuz';
+  } else if (t.name === 'scope' && t.closest('[data-scope-seg]')) {
+    const form = t.form;
+    t.closest('[data-scope-seg]').querySelectorAll('label').forEach((l) => l.classList.toggle('on', l.contains(t)));
+    form.querySelector('[data-country-wrap]').hidden = t.value === 'international';
+    form.querySelector('[data-city-wrap]').hidden = t.value !== 'local';
+  }
+});
+
+document.addEventListener('input', (event) => {
+  const t = event.target;
+  if (t.matches('[data-slug-source]')) { const target = t.form.querySelector('[data-slug-target]'); if (!target.dataset.touched) target.value = slugify(t.value); }
+  if (t.matches('[data-slug-target]')) t.dataset.touched = '1';
+});
+
+document.addEventListener('click', (event) => {
+  const b = event.target.closest('[data-action]'); if (!b || b.tagName === 'SELECT') return;
+  const a = b.dataset.action;
+  if (a === 'reset-sample' || a === 'reset-empty') {
+    if (!confirm('Demo verileri sıfırlansın mı?')) return;
+    state = a === 'reset-sample' ? sampleState() : emptyState(); save(); go('#/'); toast('Demo sıfırlandı.');
+  } else if (a === 'set-role') { state.role = b.dataset.role; save(); render(); }
+  else if (a === 'del-event') { state.events = state.events.filter((e) => e.id !== b.dataset.id); state.attendance = state.attendance.filter((x) => x.eventId !== b.dataset.id); save(); render(); }
+  else if (a === 'del-link') { state.links = state.links.filter((l) => l.id !== b.dataset.id); save(); render(); }
+  else if (a === 'edit-link') {
+    const l = state.links.find((x) => x.id === b.dataset.id); if (!l) return;
+    const title = prompt('Yeni başlık', l.title); if (title === null) return;
+    if (title.trim().length < 2) { toast('Başlık en az 2 karakter olmalı.'); return; }
+    l.title = title.trim().slice(0, 80); l.status = 'pending'; l.note = null; save(); render(); toast('Başlık güncellendi; link yeniden onaya düştü.');
+  }
+});
+
+function bindDynamic() { /* event delegation handles everything; kept for future hooks */ }
+
+window.addEventListener('hashchange', () => { render(); document.getElementById('app').focus({preventScroll:true}); window.scrollTo(0, 0); });
+save(); render();
+</script>
+</body>
+</html>

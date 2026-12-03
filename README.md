@@ -2,9 +2,15 @@
 
 **Topluluk kurmayı, kendi topluluğunu kurarak öğren.**
 
+### ▶ Canlı demo: **https://izmgamestudios.github.io/toplulukkur/**
+
+Kurulum gerektirmez; tarayıcıda çalışır, veriler yalnızca senin cihazında (localStorage) saklanır. Üst çubuktan rolünü **Kurucu**, **Platform admini** veya **Ziyaretçi** yaparak tüm akışları deneyebilirsin: topluluk kurma, kişi panosu, etkinlik + yoklama + haftalık seri, link ekleme → admin onayı → takipli yönlendirme, lokasyon filtreli link dizini, KVKK onaylı katılım formu.
+
+> Demo statiktir (GitHub Pages, `gh-pages` branch'i). Asıl uygulama Next.js + Supabase ile sunucu tarafında çalışır; demo kaynağı [`demo/index.html`](demo/index.html).
+
 Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katılımcı ilk gün kendi topluluğunu açar; hedef kitlesini, üyelerini, müşterilerini, danışanlarını ve ekibini tek panelden yönetir. Mezun olan kurucu mentor olur ve yeni kurucuları yetiştirir.
 
-## Şu an neler çalışıyor (MVP — Sprint 1 + 2)
+## Şu an neler çalışıyor (MVP — Sprint 1–3)
 
 | Özellik | Durum |
 | --- | --- |
@@ -14,7 +20,11 @@ Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katıl
 | Tek `contacts` kaydı + 7 aşamalı yaşam döngüsü panosu (kanban) | ✅ |
 | Herkese açık katılım sayfası + KVKK onaylı form + honeypot | ✅ |
 | XP + seviye (Kıvılcım → Ocak → Oba → Kervan → Kurucu Usta), sunucu taraflı, günlük tavanlı | ✅ |
-| Etkinlik, yoklama, haftalık seri | ⏳ Sprint 3 |
+| Etkinlik, yoklama, haftalık seri (Europe/Istanbul haftaları) | ✅ |
+| Dış linkler: Telegram, WhatsApp, Slack, Facebook, Skool, YouTube, web sitesi, e-posta, başvuru formu | ✅ |
+| Linklerde yerel / ulusal / uluslararası kapsam + ülke + şehir; `/linkler` dizininde filtre | ✅ |
+| Link onay akışı: platform admini onaylar; onaylı link düzenlenirse yeniden onaya düşer | ✅ |
+| `/go/[id]` takipli yönlendirme (yalnızca onaylı linkler, günlük tıklama sayımı, open redirect yok) | ✅ |
 | Rozetler, kohort lig tablosu, mentor eşleştirme | ⏳ Sprint 4 |
 | Planlar, iyzico tahsilat, komisyon | ⏳ Sprint 5 |
 
@@ -40,6 +50,10 @@ cp .env.example .env.local   # fill in Supabase URL + key
 2. Apply the migration: `supabase db push` (Supabase CLI) or paste `supabase/migrations/20261203000000_core.sql` into the SQL editor.
 3. Supabase → Auth → URL Configuration: add `http://localhost:3000/auth/callback` (and your production URL) to **Redirect URLs**.
 4. Optional: create the root community with slug `topluluk-kur` (via SQL as its owner). New founder communities are linked to it through `parent_id`.
+5. Make yourself a platform admin (link approvals at `/yonetim/linkler`):
+   ```sql
+   insert into public.platform_admins (user_id) values ('<your auth.users.id>');
+   ```
 
 ```bash
 npm run dev        # http://localhost:3000
@@ -67,10 +81,16 @@ src/
     auth/callback/route.ts  # PKCE code exchange
     panel/                  # founder dashboard + create community
     panel/[slug]/           # lifecycle board, add contact, stage moves, XP/level
-    c/[slug]/               # public community page + join form
+    panel/[slug]/etkinlikler/ # events, attendance, weekly streak
+    panel/[slug]/linkler/   # submit external links for approval, click counts
+    c/[slug]/               # public community page: approved links, upcoming events, join form
+    linkler/                # public link directory (scope / country / city / platform filters)
+    yonetim/linkler/        # platform admin review queue
+    go/[id]/route.ts        # tracked outbound redirect (approved links only)
+demo/index.html             # static GitHub Pages demo (browser-only, localStorage)
 supabase/
   migrations/               # schema, RLS, RPCs, XP triggers
-  tests/rls.test.mjs        # 24 security/behaviour checks
+  tests/rls.test.mjs        # 62 security/behaviour checks
 ```
 
 ### Security model (OWASP-oriented)
@@ -79,7 +99,8 @@ supabase/
 - **No client-side writes to sensitive paths**: communities are created only via `create_community()`; XP is written only by `award_xp()` (not executable by clients), with a rolling 24h cap per action.
 - **Personal data (KVKK)**: contacts are readable only by owner/admin/moderator; public sign-ups require explicit consent (`consent_at`) and go through `submit_join_request()`, which never reveals whether an email already exists.
 - **Every Server Action re-validates** the session and input (zod); errors from Supabase are logged, never echoed.
-- **Open-redirect protection** on `next` parameters (`safeNextPath`).
+- **Open-redirect protection** on `next` parameters (`safeNextPath`) and on outbound links: `/go/[id]` only resolves approved links via `resolve_link()`.
+- **External links**: per-platform host allowlist enforced in Postgres (`link_url_valid`) and mirrored in TS (`normalizeLinkUrl`) — https only, no credentials in URLs, no look-alike hosts (`t.me.evil.com`). Community staff cannot self-approve; any content edit sends an approved link back to review.
 - Planned: Cloudflare Turnstile on the public join form, rate limiting at the edge.
 
 ## Lisans

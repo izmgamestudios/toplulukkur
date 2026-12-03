@@ -7,16 +7,24 @@ North Star: **Yaşayan Topluluk Sayısı** — son 4 haftanın her birinde en az
 | S0 – Concierge pilot | 2 hafta | Landing + form + WhatsApp ile ilk kohort (kodsuz) | 10+ başvuru, en az 5 ödeme taahhüdü | ⏳ |
 | S1 – Temel | 2 hafta | Auth, `communities`, `community_members`, roller, RLS, public sayfa | Başka topluluğun verisini görememe testi geçer | ✅ |
 | S2 – Kişiler | 2 hafta | `contacts`, aşama panosu, katılım formu + KVKK onayı | Form → kontak → aşama taşıma uçtan uca çalışır | ✅ (CSV import hariç) |
-| S3 – Ritim | 2 hafta | Etkinlik, yoklama, haftalık seri, danışan seans kaydı | Pilot kurucuların %70'i haftalık etkinliği sistemden girer | ⏳ |
+| S3 – Ritim | 2 hafta | Etkinlik, yoklama, haftalık seri, danışan seans kaydı | Pilot kurucuların %70'i haftalık etkinliği sistemden girer | 🟡 Danışan seansları hariç |
 | S4 – Oyun | 2 hafta | Rozetler, kohort lig tablosu, mentor eşleştirme | XP yalnızca sunucudan yazılır; tavan kuralı test edilir | 🟡 XP çekirdeği hazır |
 | S5 – Gelir | 2 hafta | Planlar, plan limitleri, iyzico, komisyon kaydı | İlk ücretli abonelik sistemden alınır | ⏳ |
 
-## Sıradaki işler (S2 tamamlama + S3)
+## Eklenenler (Aralık 2026)
+
+- [x] Admin onaylı dış linkler (Telegram, WhatsApp, Slack, Facebook, Skool, YouTube, web, e-posta, form), yerel/ulusal/uluslararası kapsam, `/linkler` dizini, `/go/[id]` takipli yönlendirme
+- [x] Etkinlik + yoklama + haftalık seri
+- [x] GitHub Pages canlı demo: https://izmgamestudios.github.io/toplulukkur/
+
+## Sıradaki işler
 
 - [ ] CSV import (`contacts`, `source = 'import'`)
 - [ ] Kişi detay sayfası: notlar, etiketler, danışan seansları
 - [ ] Üye davet linki (`community_members` için davet tokenı)
-- [ ] `events` + `event_attendance` tabloları, haftalık seri hesaplama
+- [ ] Danışan seans kaydı ve notlar
+- [ ] Link düzenleme ekranı (şu an sil + yeniden ekle)
+- [ ] Link tıklama grafiği (günlük `link_clicks_daily`)
 - [ ] Cloudflare Turnstile ile katılım formu koruması
 - [ ] Aydınlatma metni sayfası (KVKK Uyum Kiti şablonundan)
 
