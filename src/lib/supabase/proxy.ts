@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import type { Database } from '@/lib/database.types';
 import { getPublicEnv } from '@/lib/env';
 
-const PROTECTED_PREFIXES = ['/panel'];
+const PROTECTED_PREFIXES = ['/panel', '/yonetim'];
 
 /**
  * Refreshes the Supabase session cookie on every matched request and performs an

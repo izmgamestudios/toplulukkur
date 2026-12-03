@@ -2,7 +2,7 @@
 // Runs the migration in an in-memory Postgres (PGlite) with Supabase auth stubs and checks
 // RLS isolation, RPC validation and the XP anti-cheat cap. Run: npm run test:db
 import { PGlite } from '@electric-sql/pglite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 const db = new PGlite();
 const q = (s, p) => db.query(s, p);
 const ex = (s) => db.exec(s);
@@ -15,7 +15,10 @@ create function auth.uid() returns uuid language sql stable as $$ select nullif(
 grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 `);
-await ex(readFileSync(new URL('../migrations/20261203000000_core.sql', import.meta.url),'utf8'));
+const migrationsDir = new URL('../migrations/', import.meta.url);
+for (const file of readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()) {
+  await ex(readFileSync(new URL(file, migrationsDir), 'utf8'));
+}
 await ex(`grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on all tables in schema public to anon, authenticated;
 grant usage, select on all sequences in schema public to anon, authenticated;`);
@@ -78,4 +81,55 @@ await as('authenticated',A,()=>q(`insert into community_members(community_id,use
 const bSeesComm = await as('authenticated',B,()=>q(`select count(*)::int n from contacts`));
 check('plain member still cannot read contacts', bSeesComm.rows[0].n===0);
 check('cannot insert second owner', await as('authenticated',A,()=>expectErr(()=>q(`insert into community_members(community_id,user_id,role) values ($1,'${B}','owner') on conflict do nothing`,[cid]),/row-level security/)));
+
+// ---------------- Links ----------------
+const ADM='33333333-3333-3333-3333-333333333333';
+await ex(`insert into auth.users values ('${ADM}','admin@x.com'); insert into platform_admins(user_id) values ('${ADM}');`);
+const addLink=(type,url,extra='')=>as('authenticated',A,()=>q(`insert into community_links(community_id,type,title,url,scope,country_code,city${extra?',status':''}) values ($1,'${type}','Link','${url}','local','TR','Sakarya'${extra?`,'${extra}'`:''}) returning id,status`,[cid]));
+for (const [t,u] of [['telegram','https://t.me.evil.com/x'],['telegram','https://t.me@evil.com/x'],['whatsapp','http://chat.whatsapp.com/abc'],['youtube','https://youtube.com.evil.io/watch'],['website','javascript:alert(1)'],['website','https://user:pass@evil.com/'],['email','mailto:a@b.com?bcc=x@y.com'],['skool','https://evilskool.com/x']]) {
+  check(`rejects ${t} ${u}`, await expectErr(()=>addLink(t,u),/check constraint/));
+}
+for (const [t,u] of [['telegram','https://t.me/sakaryayazilim'],['whatsapp','https://chat.whatsapp.com/AbC123'],['slack','https://join.slack.com/t/sakarya/shared_invite/zt-1'],['facebook','https://www.facebook.com/groups/123'],['skool','https://www.skool.com/sakarya'],['youtube','https://youtu.be/dQw4w9WgXcQ'],['email','mailto:info@sakarya.org'],['form','https://forms.gle/abc123'],['website','https://sakarya.org/hakkimizda']]) {
+  check(`accepts ${t}`, (await addLink(t,u)).rows[0].status==='pending');
+}
+const forced = await addLink('website','https://ornek.com/','approved');
+check('staff cannot self-approve on insert', forced.rows[0].status==='pending');
+check('scope local requires city', await as('authenticated',A,()=>expectErr(()=>q(`insert into community_links(community_id,type,title,url,scope,country_code) values ($1,'website','X','https://a.com/','local','TR')`,[cid]),/scope_location/)));
+const tg = (await as('authenticated',A,()=>q(`select id from community_links where type='telegram'`))).rows[0].id;
+check('pending link hidden from anon', (await as('anon',null,()=>q(`select count(*)::int n from community_links`))).rows[0].n===0);
+check('resolve pending link -> null', (await as('anon',null,()=>q(`select resolve_link($1) u`,[tg]))).rows[0].u===null);
+check('staff cannot approve via update', (await as('authenticated',A,()=>q(`update community_links set status='approved' where id=$1 returning status`,[tg]))).rows[0].status==='pending');
+check('non-admin review_link denied', await as('authenticated',A,()=>expectErr(()=>q(`select review_link($1,'approved',null)`,[tg]),/not_platform_admin/)));
+const xpBefore=(await as('authenticated',A,()=>q(`select community_xp($1) x`,[cid]))).rows[0].x;
+await as('authenticated',ADM,()=>q(`select review_link($1,'approved','ok')`,[tg]));
+const xpAfter=(await as('authenticated',A,()=>q(`select community_xp($1) x`,[cid]))).rows[0].x;
+check('approval awards +15 XP', xpAfter-xpBefore===15);
+check('approved link visible to anon', (await as('anon',null,()=>q(`select count(*)::int n from community_links`))).rows[0].n===1);
+check('resolve approved link -> url', (await as('anon',null,()=>q(`select resolve_link($1) u`,[tg]))).rows[0].u==='https://t.me/sakaryayazilim');
+await as('anon',null,()=>q(`select resolve_link($1)`,[tg]));
+check('clicks counted', (await as('authenticated',A,()=>q(`select clicks from link_clicks_daily where link_id=$1`,[tg]))).rows[0].clicks===2);
+check('anon cannot read click stats', (await as('anon',null,()=>q(`select count(*)::int n from link_clicks_daily`))).rows[0].n===0);
+const edited = await as('authenticated',A,()=>q(`update community_links set url='https://t.me/baskagrup' where id=$1 returning status, reviewed_at`,[tg]));
+check('edit after approval -> back to pending', edited.rows[0].status==='pending' && edited.rows[0].reviewed_at===null);
+check('edited link hidden again', (await as('anon',null,()=>q(`select count(*)::int n from community_links`))).rows[0].n===0);
+check('other community staff cannot add link', await as('authenticated',B,()=>expectErr(()=>q(`insert into community_links(community_id,type,title,url,scope) values ($1,'website','X','https://a.com/','international')`,[cid]),/row-level security/)));
+check('admin sees pending links', (await as('authenticated',ADM,()=>q(`select count(*)::int n from community_links where status='pending'`))).rows[0].n>=9);
+
+// ---------------- Events ----------------
+const ev = await as('authenticated',A,()=>q(`insert into events(community_id,title,starts_at) values ($1,'Haftalık buluşma', now() - interval '1 hour') returning id`,[cid]));
+const evId=ev.rows[0].id;
+await as('authenticated',A,()=>q(`insert into events(community_id,title,starts_at) values ($1,'Geçen hafta', now() - interval '7 days')`,[cid]));
+await as('authenticated',A,()=>q(`insert into events(community_id,title,starts_at) values ($1,'İki hafta önce', now() - interval '14 days')`,[cid]));
+check('streak = 3 weeks', (await as('authenticated',A,()=>q(`select community_streak($1) s`,[cid]))).rows[0].s===3);
+await as('authenticated',A,()=>q(`insert into event_attendance(event_id,contact_id) values ($1,$2)`,[evId,contactId]));
+check('attendance recorded', (await as('authenticated',A,()=>q(`select count(*)::int n from event_attendance`))).rows[0].n===1);
+// B creates own community + contact, tries cross-community attendance
+await ex(`insert into auth.users values ('44444444-4444-4444-4444-444444444444','c@x.com')`);
+const C='44444444-4444-4444-4444-444444444444';
+const cc=(await as('authenticated',C,()=>q(`select id from create_community('Diğer Topluluk','diger-topluluk',null)`))).rows[0].id;
+const cContact=(await as('authenticated',C,()=>q(`insert into contacts(community_id,full_name) values ($1,'Veli') returning id`,[cc]))).rows[0].id;
+check('C cannot attach own contact to A event', await as('authenticated',C,()=>expectErr(()=>q(`insert into event_attendance(event_id,contact_id) values ($1,$2)`,[evId,cContact]),/row-level security|cross_community/)));
+check('A cannot attach C contact to A event', await as('authenticated',A,()=>expectErr(()=>q(`insert into event_attendance(event_id,contact_id) values ($1,$2)`,[evId,cContact]),/cross_community/)));
+check('anon sees public events', (await as('anon',null,()=>q(`select count(*)::int n from events`))).rows[0].n===3);
+check('anon cannot see attendance', (await as('anon',null,()=>q(`select count(*)::int n from event_attendance`))).rows[0].n===0);
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

@@ -28,6 +28,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               Topluluk Kur
             </Link>
             <div className="flex items-center gap-2 text-sm">
+              <Link href="/linkler" className="rounded-lg px-3 py-2 hover:bg-canvas">
+                Linkler
+              </Link>
               <Link href="/panel" className="rounded-lg px-3 py-2 hover:bg-canvas">
                 Panel
               </Link>
