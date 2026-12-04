@@ -2,15 +2,14 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { LinkType } from '@/lib/database.types';
-import { LINK_TYPE_KEYS, LINK_TYPES } from '@/lib/links';
-import { LinkMap, type MapPoint } from './link-map';
+import { LINK_TYPE_KEYS } from '@/lib/links';
+import { LinkMap, pointHref, pointLabel, type MapPoint, type MapPointKind } from './link-map';
 
 /** Map + platform filter chips + an accessible list of the same pins. */
 export function MapExplorer({ points }: { points: MapPoint[] }) {
-  const [type, setType] = useState<LinkType | 'all'>('all');
+  const [type, setType] = useState<MapPointKind | 'all'>('all');
   const visible = useMemo(() => (type === 'all' ? points : points.filter((p) => p.type === type)), [points, type]);
-  const available = LINK_TYPE_KEYS.filter((key) => points.some((p) => p.type === key));
+  const available = (['community', ...LINK_TYPE_KEYS] as MapPointKind[]).filter((key) => points.some((p) => p.type === key));
 
   const chip = (active: boolean) =>
     `rounded-full border px-3 py-1.5 text-sm ${active ? 'border-brand-600 bg-brand-50 font-semibold' : 'border-line bg-white'}`;
@@ -23,7 +22,7 @@ export function MapExplorer({ points }: { points: MapPoint[] }) {
         </button>
         {available.map((key) => (
           <button key={key} type="button" className={chip(type === key)} aria-pressed={type === key} onClick={() => setType(key)}>
-            {LINK_TYPES[key].label}
+            {key === 'community' ? 'Topluluklar' : pointLabel(key)}
           </button>
         ))}
       </div>
@@ -35,11 +34,15 @@ export function MapExplorer({ points }: { points: MapPoint[] }) {
         <ul className="mt-3 space-y-2 text-sm">
           {visible.map((p) => (
             <li key={p.id}>
-              <a href={`/go/${p.id}`} target="_blank" rel="noopener noreferrer nofollow" className="font-medium underline">
+              <a
+                href={pointHref(p)}
+                {...(p.type === 'community' ? {} : { target: '_blank', rel: 'noopener noreferrer nofollow' })}
+                className="font-medium underline"
+              >
                 {p.title}
               </a>{' '}
               <span className="text-muted">
-                · {LINK_TYPES[p.type].label}
+                · {pointLabel(p.type)}
                 {p.city ? ` · ${p.city}` : ''}
                 {p.communityName ? ` · ${p.communityName}` : ''}
               </span>

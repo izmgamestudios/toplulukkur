@@ -26,6 +26,8 @@ const PATHS: Record<IconName, string> = {
   download: 'M12 4v12m0 0-4-4m4 4 4-4M4 20h16',
   eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
   image: 'M4 5h16v14H4zm0 11 5-5 4 4 3-3 4 4M15 9h.01',
+  bell: 'M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16zm-8 4a2 2 0 0 0 4 0',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0',
 };
 
 export function Icon({ name, className = 'size-5' }: { name: IconName; className?: string }) {

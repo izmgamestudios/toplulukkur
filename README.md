@@ -39,6 +39,11 @@ Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katıl
 | Turuncu **Onaylı** rozet (yalnızca platform admini verir, trigger ile kilitli), resmi kurum kaydı ekleme | ✅ |
 | Katılımcı ölçeği 2–1024, ölçeğe göre feragatname şablonu + açık rıza metni; katılımda zorunlu onay | ✅ |
 | `/kurallar` (aracı platform beyanı, yasaklar, resmi destek kanalları) + `/sikayet` formu + `/yonetim/sikayetler` | ✅ |
+| Topluluk onayı: üyelerin açtığı topluluk admin onayına kadar gizli, ziyaretçiye bulanık "Pek yakında" önizlemesi | ✅ |
+| Bildirimler (zil): yeni başvuru, yeni üye, onay/ret, link onayı, etkinlik, şikayet; rol bazlı | ✅ |
+| Header profil menüsü (Panel, Yönetim, Bildirimler, Hesap ayarları, Çıkış) | ✅ |
+| Topluluk konumu → haritada tüm topluluklar; "Topluluğa katıl"da resmi toplulukların kanalları ikonlu | ✅ |
+| Türkçe e-posta şablonları (`public/email/*.html`, `npm run email:build`), cihazdan bağımsız `/auth/confirm` | ✅ |
 | Rozetler, kohort lig tablosu, mentor eşleştirme | ⏳ Sprint 4 |
 | Planlar, iyzico tahsilat, komisyon | ⏳ Sprint 5 |
 

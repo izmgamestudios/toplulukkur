@@ -29,7 +29,7 @@ async function PanelContent() {
   const [{ data: memberships, error }, { data: isAdmin }] = await Promise.all([
     supabase
       .from('community_members')
-      .select('role, joined_at, communities(id, slug, name, description, verified)')
+      .select('role, joined_at, communities(id, slug, name, description, verified, approval_status)')
       .eq('user_id', user.id)
       .order('joined_at', { ascending: false }),
     supabase.rpc('is_platform_admin'),
@@ -102,7 +102,12 @@ async function PanelContent() {
                 {managed.map((m) => (
                   <li key={m.communities!.id}>
                     <Link href={`/panel/${m.communities!.slug}`} className="block h-full rounded-2xl border border-line bg-white p-5 hover:border-brand-500">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-brand-700">{ROLE_LABELS[m.role]}</span>
+                      <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-brand-700">
+                        {ROLE_LABELS[m.role]}
+                        {m.communities!.approval_status === 'pending' ? (
+                          <span className="rounded bg-amber-100 px-1.5 normal-case tracking-normal text-amber-800">İncelemede</span>
+                        ) : null}
+                      </span>
                       <span className="mt-1 flex items-center gap-1.5 text-lg font-semibold">
                         {m.communities!.name}
                         {m.communities!.verified ? <VerifiedBadge size="sm" /> : null}

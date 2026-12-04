@@ -1,6 +1,7 @@
 // src/app/(site)/layout.tsx
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { AccountArea, GuestActions } from '@/components/nav/account-area';
 import { BottomNav, BottomNavFallback } from '@/components/nav/bottom-nav';
 import { MegaMenu } from '@/components/nav/mega-menu';
 import { MegaMenuData } from '@/components/nav/mega-menu-data';
@@ -33,9 +34,9 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
               <TopNav />
             </Suspense>
           </nav>
-          <Link href="/panel" className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
-            Topluluğunu kur
-          </Link>
+          <Suspense fallback={<GuestActions />}>
+            <AccountArea />
+          </Suspense>
         </div>
       </header>
       <div id="icerik" className="flex-1">

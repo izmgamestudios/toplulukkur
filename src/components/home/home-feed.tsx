@@ -3,7 +3,8 @@ import type { MapPoint } from '@/components/map/link-map';
 import type { LinkScope, LinkType } from '@/lib/database.types';
 import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { FeedExplorer, placeLabel, type FeedCard } from './feed-explorer';
+import { placeLabel } from '@/lib/place';
+import { FeedExplorer, type FeedCard } from './feed-explorer';
 
 const SCOPE_ORDER: LinkScope[] = ['local', 'national', 'international'];
 
@@ -13,7 +14,7 @@ export async function HomeFeed() {
 
   const supabase = await createSupabaseServerClient();
   const [communitiesResult, linksResult] = await Promise.all([
-    supabase.from('communities').select('id, slug, name, description, cover_url, verified, created_at').eq('is_public', true).order('created_at', { ascending: false }).limit(60),
+    supabase.from('communities').select('id, slug, name, description, cover_url, verified, city, country_code, lat, lng, created_at').eq('is_public', true).order('created_at', { ascending: false }).limit(60),
     supabase.from('community_links').select('id, community_id, type, title, scope, country_code, city, lat, lng').eq('status', 'approved').limit(500),
   ]);
 
@@ -25,7 +26,9 @@ export async function HomeFeed() {
 
   const cards: FeedCard[] = communities.map((c) => {
     const own = links.filter((l) => l.community_id === c.id);
-    const scopes = SCOPE_ORDER.filter((s) => own.some((l) => l.scope === s));
+    const linkScopes = SCOPE_ORDER.filter((s) => own.some((l) => l.scope === s));
+    // A community with its own city/pin but no links yet still belongs under "Yerel".
+    const scopes: LinkScope[] = linkScopes.length === 0 && (c.city || c.lat !== null) ? ['local'] : linkScopes;
     const first = own.find((l) => l.scope === scopes[0]);
     return {
       slug: c.slug,
@@ -34,7 +37,7 @@ export async function HomeFeed() {
       coverUrl: c.cover_url,
       verified: c.verified,
       scopes,
-      place: first ? placeLabel(first.scope, first.country_code, first.city) : null,
+      place: c.city ?? (first ? placeLabel(first.scope, first.country_code, first.city) : null),
       platforms: [...new Set(own.map((l) => l.type))] as LinkType[],
     };
   });
@@ -56,5 +59,20 @@ export async function HomeFeed() {
       communitySlug: byCommunity.get(l.community_id)?.slug ?? null,
     }));
 
-  return <FeedExplorer cards={cards} points={points} />;
+  // Communities with their own location: scope follows their links (local if none) so the filter still works.
+  const communityPoints: (MapPoint & { scope: LinkScope })[] = communities
+    .filter((c): c is typeof c & { lat: number; lng: number } => c.lat !== null && c.lng !== null)
+    .map((c) => ({
+      id: c.id,
+      lat: c.lat,
+      lng: c.lng,
+      title: c.name,
+      type: 'community' as const,
+      city: c.city,
+      scope: SCOPE_ORDER.find((s) => links.some((l) => l.community_id === c.id && l.scope === s)) ?? 'local',
+      communityName: c.name,
+      communitySlug: c.slug,
+    }));
+
+  return <FeedExplorer cards={cards} points={[...communityPoints, ...points]} />;
 }

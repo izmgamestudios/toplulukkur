@@ -48,6 +48,10 @@ body {
   color: #fff;
   font: 700 10px/1 var(--font-sans);
 }
+.tk-marker-community span {
+  background: var(--color-ink);
+  border-color: var(--color-brand-500);
+}
 .tk-marker span::first-line {
   line-height: 1;
 }

@@ -27,7 +27,7 @@ export async function sendMagicLink(_prev: FormState, formData: FormData): Promi
 
   const { siteUrl } = getPublicEnv();
   const next = safeNextPath(parsed.data.next);
-  const redirectTo = new URL('/auth/callback', siteUrl);
+  const redirectTo = new URL('/auth/confirm', siteUrl);
   redirectTo.searchParams.set('next', next);
 
   const supabase = await createSupabaseServerClient();

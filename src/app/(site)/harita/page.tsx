@@ -20,7 +20,7 @@ export default function MapPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Topluluk haritası</h1>
           <p className="mt-2 max-w-2xl text-muted">
-            Yerel toplulukların onaylı buluşma noktaları ve linkleri. Ulusal ve uluslararası linkler için{' '}
+            Onaylı tüm topluluklar ve yerel buluşma noktaları. Ulusal ve uluslararası kanallar için{' '}
             <Link href="/linkler" className="text-brand-700 underline">
               link dizinine
             </Link>{' '}
@@ -40,16 +40,34 @@ export default function MapPage() {
 async function MapData() {
   if (!hasSupabaseEnv()) return <SetupPending what="Topluluk haritası" />;
   const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from('community_links')
-    .select('id, type, title, city, lat, lng, communities(name, slug)')
-    .eq('status', 'approved')
-    .not('lat', 'is', null)
-    .limit(1000);
+  const [{ data, error }, { data: communities, error: cError }] = await Promise.all([
+    supabase
+      .from('community_links')
+      .select('id, type, title, city, lat, lng, communities(name, slug)')
+      .eq('status', 'approved')
+      .not('lat', 'is', null)
+      .limit(1000),
+    // RLS returns only listed (approved + public) communities to visitors.
+    supabase.from('communities').select('id, slug, name, city, lat, lng').eq('is_public', true).not('lat', 'is', null).limit(2000),
+  ]);
 
   if (error) console.error('[MapData]', error.code, error.message);
+  if (cError) console.error('[MapData:communities]', cError.code, cError.message);
 
-  const points: MapPoint[] = (data ?? [])
+  const communityPoints: MapPoint[] = (communities ?? [])
+    .filter((c): c is typeof c & { lat: number; lng: number } => c.lat !== null && c.lng !== null)
+    .map((c) => ({
+      id: c.id,
+      lat: c.lat,
+      lng: c.lng,
+      title: c.name,
+      type: 'community',
+      city: c.city,
+      communityName: c.name,
+      communitySlug: c.slug,
+    }));
+
+  const linkPoints: MapPoint[] = (data ?? [])
     .filter((row): row is typeof row & { lat: number; lng: number } => row.lat !== null && row.lng !== null)
     .map((row) => ({
       id: row.id,
@@ -62,10 +80,12 @@ async function MapData() {
       communitySlug: row.communities?.slug ?? null,
     }));
 
+  const points = [...communityPoints, ...linkPoints];
+
   if (points.length === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-muted">
-        Haritada henüz onaylı bir nokta yok. Kurucular yerel linklerine konum ekleyince burada görünür.
+        Haritada henüz konumlu bir topluluk yok. Kurucular profil sekmesinden konum ekleyince burada görünür.
       </p>
     );
   }

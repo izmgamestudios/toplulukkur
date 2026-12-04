@@ -11,11 +11,20 @@ type Point = { lat: number; lng: number };
 const round = (value: number) => Math.round(value * 1e6) / 1e6;
 
 /** Click the map to drop a pin; values are submitted as hidden `lat` / `lng` inputs. */
-export function LocationPicker() {
+export function LocationPicker({
+  initial = null,
+  label = 'Haritada konum (isteğe bağlı)',
+  hint = 'Buluşma yerini işaretlemek için haritaya tıkla. Link onaylanınca /harita’da görünür.',
+}: {
+  initial?: Point | null;
+  label?: string;
+  hint?: string;
+} = {}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
-  const [point, setPoint] = useState<Point | null>(null);
+  const [point, setPoint] = useState<Point | null>(initial);
+  const initialRef = useRef(initial);
 
   useEffect(() => {
     let cancelled = false;
@@ -29,6 +38,11 @@ export function LocationPicker() {
       L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: 19 }).addTo(map);
 
       const icon = L.divIcon({ className: 'tk-marker', html: '<span>●</span>', iconSize: [36, 36], iconAnchor: [18, 36] });
+      const start = initialRef.current;
+      if (start) {
+        markerRef.current = L.marker(start, { icon, alt: 'Seçilen konum' }).addTo(map);
+        map.setView(start, 12);
+      }
 
       map.on('click', (event) => {
         const next = { lat: round(event.latlng.lat), lng: round(event.latlng.lng) };
@@ -48,8 +62,8 @@ export function LocationPicker() {
 
   return (
     <div>
-      <span className="text-sm font-medium">Haritada konum (isteğe bağlı)</span>
-      <p className="text-xs text-muted">Buluşma yerini işaretlemek için haritaya tıkla. Link onaylanınca /harita’da görünür.</p>
+      <span className="text-sm font-medium">{label}</span>
+      <p className="text-xs text-muted">{hint}</p>
       <div
         ref={containerRef}
         className="z-0 mt-2 h-56 w-full overflow-hidden rounded-xl border border-line"

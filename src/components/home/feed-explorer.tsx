@@ -6,7 +6,7 @@ import { VerifiedBadge } from '@/components/verified-badge';
 import { useMemo, useState } from 'react';
 import { LinkMap, type MapPoint } from '@/components/map/link-map';
 import type { LinkScope, LinkType } from '@/lib/database.types';
-import { countryName, LINK_TYPES, SCOPE_LABELS } from '@/lib/links';
+import { LINK_TYPES, SCOPE_LABELS } from '@/lib/links';
 
 export type FeedCard = {
   slug: string;
@@ -121,8 +121,3 @@ export function FeedExplorer({ cards, points }: { cards: FeedCard[]; points: (Ma
   );
 }
 
-export function placeLabel(scope: LinkScope, countryCode: string | null, city: string | null): string | null {
-  if (scope === 'local') return city;
-  if (scope === 'national') return countryName(countryCode) || null;
-  return null;
-}

@@ -42,6 +42,30 @@ export async function setCommunityVerified(formData: FormData): Promise<void> {
   refresh();
 }
 
+const approvalSchema = z.object({
+  communityId: z.uuid(),
+  status: z.enum(['approved', 'rejected', 'pending']),
+  reason: z.string().trim().max(500),
+});
+
+/** Approve / reject a member-created community. Authorization: admin_set_community_approval(). */
+export async function setCommunityApproval(formData: FormData): Promise<void> {
+  const parsed = approvalSchema.safeParse({
+    communityId: formData.get('communityId'),
+    status: formData.get('status'),
+    reason: formData.get('reason') ?? '',
+  });
+  if (!parsed.success) return;
+  const supabase = await adminClient('/yonetim/topluluklar');
+  const { error } = await supabase.rpc('admin_set_community_approval', {
+    p_community: parsed.data.communityId,
+    p_status: parsed.data.status,
+    p_reason: parsed.data.reason || null,
+  });
+  if (error) console.error('[setCommunityApproval]', error.code, error.message);
+  refresh();
+}
+
 const listingSchema = z.object({
   name: z.string().trim().min(3, 'Ad en az 3 karakter olmalı.').max(80),
   slug: slugSchema,

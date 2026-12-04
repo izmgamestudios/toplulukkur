@@ -3,6 +3,7 @@
 
 import { useActionState, useState } from 'react';
 import { FormMessage } from '@/components/form-message';
+import { LocationPicker } from '@/components/map/location-picker';
 import { SubmitButton } from '@/components/submit-button';
 import { initialFormState } from '@/lib/domain';
 import { consentTemplate, waiverTemplate } from '@/lib/safety';
@@ -19,6 +20,10 @@ type Profile = {
   size_tier: number | null;
   waiver_text: string | null;
   consent_text: string | null;
+  city: string | null;
+  country_code: string | null;
+  lat: number | null;
+  lng: number | null;
 };
 
 export function ProfileForm({ profile, canEdit }: { profile: Profile; canEdit: boolean }) {
@@ -51,6 +56,28 @@ export function ProfileForm({ profile, canEdit }: { profile: Profile; canEdit: b
               Hakkımızda
               <textarea name="about" defaultValue={profile.about ?? ''} maxLength={5000} rows={6} className={`${input} mt-1`} />
             </label>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-line bg-white p-5">
+          <h2 className="font-semibold">Konum</h2>
+          <p className="mt-1 text-sm text-muted">Topluluğun haritada ve ana sayfada bu konumla görünür.</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_120px]">
+            <label className="block text-sm">
+              Şehir
+              <input name="city" defaultValue={profile.city ?? ''} maxLength={80} placeholder="Sakarya" className={`${input} mt-1`} />
+            </label>
+            <label className="block text-sm">
+              Ülke kodu
+              <input name="country_code" defaultValue={profile.country_code ?? 'TR'} maxLength={2} placeholder="TR" className={`${input} mt-1 uppercase`} />
+            </label>
+          </div>
+          <div className="mt-3">
+            <LocationPicker
+              initial={profile.lat !== null && profile.lng !== null ? { lat: profile.lat, lng: profile.lng } : null}
+              label="Haritada topluluğun yeri"
+              hint="Haritaya tıklayarak işaretle. Çevrim içi bir topluluksa boş bırakabilirsin."
+            />
           </div>
         </section>
 

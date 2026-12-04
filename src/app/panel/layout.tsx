@@ -20,13 +20,14 @@ export default function PanelLayout({ children }: LayoutProps<'/panel'>) {
 async function PanelShell({ children }: { children: React.ReactNode }) {
   const user = await requireUser('/panel');
   const supabase = await createSupabaseServerClient();
-  const [{ data: memberships }, { data: isAdmin }] = await Promise.all([
+  const [{ data: memberships }, { data: isAdmin }, { count: unread }] = await Promise.all([
     supabase
       .from('community_members')
       .select('role, communities(slug, name)')
       .eq('user_id', user.id)
       .order('joined_at', { ascending: false }),
     supabase.rpc('is_platform_admin'),
+    supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null),
   ]);
 
   const rows = (memberships ?? []).filter((m) => m.communities !== null);
@@ -40,7 +41,14 @@ async function PanelShell({ children }: { children: React.ReactNode }) {
   const roleLabel = isAdmin ? 'Platform admini' : rows.some((m) => m.role === 'owner') ? 'Topluluk kurucusu' : 'Üye';
 
   const groups: ShellGroup[] = [
-    { label: 'Genel', items: [{ href: '/panel', label: 'Özet', icon: 'grid', exact: true }] },
+    {
+      label: 'Genel',
+      items: [
+        { href: '/panel', label: 'Özet', icon: 'grid', exact: true },
+        { href: '/panel/bildirimler', label: 'Bildirimler', icon: 'bell', badge: unread || null },
+        { href: '/panel/hesap', label: 'Hesap ayarları', icon: 'settings' },
+      ],
+    },
     ...(managed.length ? [{ label: 'Yönettiğim topluluklar', items: managed }] : []),
     ...(joined.length ? [{ label: 'Üye olduklarım', items: joined }] : []),
     {

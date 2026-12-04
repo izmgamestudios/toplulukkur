@@ -8,12 +8,19 @@ import type { LinkType } from '@/lib/database.types';
 import { LINK_TYPES } from '@/lib/links';
 import { DEFAULT_CENTER, DEFAULT_ZOOM, TILE_ATTRIBUTION, TILE_URL } from './map-config';
 
+/** A pin is either an approved community link or a community's own location ('community'). */
+export type MapPointKind = LinkType | 'community';
+
+export const pointLabel = (type: MapPointKind) => (type === 'community' ? 'Topluluk' : LINK_TYPES[type].label);
+export const pointHref = (p: Pick<MapPoint, 'id' | 'type' | 'communitySlug'>) =>
+  p.type === 'community' ? `/c/${encodeURIComponent(p.communitySlug ?? '')}?kaynak=harita` : `/go/${encodeURIComponent(p.id)}`;
+
 export type MapPoint = {
   id: string;
   lat: number;
   lng: number;
   title: string;
-  type: LinkType;
+  type: MapPointKind;
   city: string | null;
   communityName: string | null;
   communitySlug: string | null;
@@ -30,20 +37,24 @@ function popupElement(point: MapPoint): HTMLElement {
 
   const meta = document.createElement('div');
   meta.className = 'tk-popup-meta';
-  meta.textContent = [LINK_TYPES[point.type].label, point.city].filter(Boolean).join(' · ');
+  meta.textContent = [pointLabel(point.type), point.city].filter(Boolean).join(' · ');
   root.append(meta);
 
   const actions = document.createElement('div');
   actions.className = 'tk-popup-actions';
 
   const open = document.createElement('a');
-  open.href = `/go/${encodeURIComponent(point.id)}`;
-  open.target = '_blank';
-  open.rel = 'noopener noreferrer nofollow';
-  open.textContent = 'Linki aç ↗';
+  open.href = pointHref(point);
+  if (point.type === 'community') {
+    open.textContent = 'Topluluk sayfası →';
+  } else {
+    open.target = '_blank';
+    open.rel = 'noopener noreferrer nofollow';
+    open.textContent = 'Linki aç ↗';
+  }
   actions.append(open);
 
-  if (point.communitySlug && point.communityName) {
+  if (point.type !== 'community' && point.communitySlug && point.communityName) {
     const community = document.createElement('a');
     community.href = `/c/${encodeURIComponent(point.communitySlug)}?kaynak=harita`;
     community.textContent = point.communityName;
@@ -73,8 +84,8 @@ export function LinkMap({ points, className = 'h-[60vh] min-h-[360px]' }: { poin
       const bounds: [number, number][] = [];
       for (const point of points) {
         const icon = L.divIcon({
-          className: 'tk-marker',
-          html: `<span>${LINK_TYPES[point.type].badge}</span>`,
+          className: point.type === 'community' ? 'tk-marker tk-marker-community' : 'tk-marker',
+          html: `<span>${point.type === 'community' ? 'TK' : LINK_TYPES[point.type].badge}</span>`,
           iconSize: [36, 36],
           iconAnchor: [18, 36],
           popupAnchor: [0, -34],
@@ -101,7 +112,7 @@ export function LinkMap({ points, className = 'h-[60vh] min-h-[360px]' }: { poin
       ref={containerRef}
       className={`z-0 w-full overflow-hidden rounded-2xl border border-line ${className}`}
       role="region"
-      aria-label="Topluluk linkleri haritası"
+      aria-label="Topluluklar ve linkleri haritası"
     />
   );
 }

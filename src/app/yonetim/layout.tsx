@@ -14,10 +14,12 @@ export default function AdminLayout({ children }: LayoutProps<'/yonetim'>) {
 async function AdminShell({ children }: { children: React.ReactNode }) {
   const { user, supabase } = await requireAdmin('/yonetim');
 
-  const [links, reports, hidden] = await Promise.all([
+  const [links, reports, hidden, pending, unread] = await Promise.all([
     supabase.from('community_links').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
     supabase.from('reports').select('id', { count: 'exact', head: true }).in('status', ['open', 'reviewing']),
     supabase.from('community_posts').select('id', { count: 'exact', head: true }).eq('status', 'hidden'),
+    supabase.from('communities').select('id', { count: 'exact', head: true }).eq('approval_status', 'pending'),
+    supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null),
   ]);
 
   const groups: ShellGroup[] = [
@@ -32,7 +34,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
     {
       label: 'Topluluk',
       items: [
-        { href: '/yonetim/topluluklar', label: 'Topluluklar', icon: 'users' },
+        { href: '/yonetim/topluluklar', label: 'Topluluklar', icon: 'users', badge: pending.count ? `${pending.count} onay` : null },
         { href: '/yonetim/icerik', label: 'İçerik ve galeri', icon: 'image', badge: hidden.count ? `${hidden.count} gizli` : null },
         { href: '/yonetim/linkler', label: 'Link onayları', icon: 'link', badge: links.count || null },
       ],
@@ -47,7 +49,11 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
     },
     {
       label: 'Hesap',
-      items: [{ href: '/panel', label: 'Kendi panelim', icon: 'home' }],
+      items: [
+        { href: '/panel', label: 'Kendi panelim', icon: 'home' },
+        { href: '/panel/bildirimler', label: 'Bildirimler', icon: 'bell', badge: unread.count || null },
+        { href: '/panel/hesap', label: 'Hesap ayarları', icon: 'settings' },
+      ],
     },
   ];
 

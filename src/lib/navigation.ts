@@ -3,7 +3,7 @@
 export const ICON_NAMES = [
   'compass', 'map', 'chart', 'grid', 'users', 'calendar', 'link', 'qr', 'book', 'star', 'globe', 'pin', 'heart', 'home',
   // dashboard-only icons (not selectable for menu items)
-  'shield', 'settings', 'logout', 'search', 'menu', 'close', 'chevron', 'download', 'eye', 'image',
+  'shield', 'settings', 'logout', 'search', 'menu', 'close', 'chevron', 'download', 'eye', 'image', 'bell', 'user',
 ] as const;
 export type IconName = (typeof ICON_NAMES)[number];
 

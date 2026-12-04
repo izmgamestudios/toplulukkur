@@ -10,6 +10,7 @@
     "test:db": "node supabase/tests/rls.test.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "db:bundle": "node scripts/bundle-migrations.mjs",
+    "email:build": "python3 scripts/build-email-templates.py",
     "report:import": "python3 scripts/import-stk-report.py data/stk-raporu-2026-12.md src/data/stk-report.json"
   },
   "dependencies": {

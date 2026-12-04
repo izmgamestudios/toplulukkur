@@ -50,7 +50,11 @@ async function PublicCommunity({
     .eq('slug', slug)
     .eq('is_public', true)
     .maybeSingle();
-  if (!community) notFound();
+  if (!community) {
+    const { data: teaser } = await supabase.rpc('community_teaser', { p_slug: slug });
+    if (teaser?.[0]) return <ComingSoon name={teaser[0].name} description={teaser[0].description} coverUrl={teaser[0].cover_url} />;
+    notFound();
+  }
 
   const user = await getCurrentUser();
   const nowIso = new Date().toISOString();
@@ -304,6 +308,45 @@ async function PublicCommunity({
             Bu topluluğu bildir
           </Link>
         </aside>
+      </div>
+    </article>
+  );
+}
+
+/** Shown while a member-created community waits for admin approval. */
+function ComingSoon({ name, description, coverUrl }: { name: string; description: string | null; coverUrl: string | null }) {
+  return (
+    <article className="relative overflow-hidden rounded-3xl border border-line bg-white">
+      <div aria-hidden="true" className="pointer-events-none select-none blur-md">
+        {coverUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- founder-provided https cover, shown blurred
+          <img src={coverUrl} alt="" referrerPolicy="no-referrer" className="aspect-[3/1] w-full object-cover" />
+        ) : (
+          <div className="aspect-[3/1] w-full bg-gradient-to-br from-brand-500 to-brand-700" />
+        )}
+        <div className="space-y-3 p-6">
+          <div className="h-8 w-2/3 rounded-lg bg-line" />
+          <div className="h-4 w-full rounded bg-canvas" />
+          <div className="h-4 w-5/6 rounded bg-canvas" />
+          <div className="grid grid-cols-3 gap-2 pt-2">
+            <div className="aspect-square rounded-xl bg-canvas" />
+            <div className="aspect-square rounded-xl bg-canvas" />
+            <div className="aspect-square rounded-xl bg-canvas" />
+          </div>
+        </div>
+      </div>
+      <div className="absolute inset-0 grid place-items-center bg-white/40 p-6 text-center">
+        <div className="max-w-md rounded-2xl border border-line bg-white/95 p-6 shadow-lg">
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Pek yakında</span>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight">{name}</h1>
+          {description ? <p className="mt-2 text-sm text-muted">{description}</p> : null}
+          <p className="mt-3 text-sm text-muted">
+            Bu topluluk Topluluk Kur ekibinin onayını bekliyor. Onaylandığında sayfası ve katılım formu burada açılacak.
+          </p>
+          <Link href="/" className="mt-4 inline-block rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white">
+            Diğer toplulukları keşfet
+          </Link>
+        </div>
       </div>
     </article>
   );

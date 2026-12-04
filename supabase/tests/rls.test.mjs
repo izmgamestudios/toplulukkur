@@ -29,6 +29,8 @@ const check=(name, cond)=>{ if(cond){pass++;console.log('PASS',name)} else {fail
 async function as(role, uid, fn){ await ex(`reset role; select set_config('request.jwt.claim.sub','${uid??''}',false); set role ${role};`); try { return await fn(); } finally { await ex('reset role'); } }
 async function expectErr(fn, re){ try{ await fn(); return false;}catch(e){ return re.test(e.message);} }
 
+const ROOT='99999999-9999-9999-9999-999999999999';
+await ex(`insert into auth.users (id,email,email_confirmed_at) values ('${ROOT}','root@x.com',now()) ; insert into platform_admins(user_id) values ('${ROOT}') on conflict do nothing`);
 // A creates community
 const c = await as('authenticated', A, ()=>q(`select * from create_community('Sakarya Yazılım','sakarya-yazilim','desc')`));
 check('A creates community', c.rows[0].slug==='sakarya-yazilim');
@@ -42,6 +44,22 @@ const mem = await as('authenticated',A,()=>q(`select role from community_members
 check('owner membership', mem.rows[0]?.role==='owner');
 // direct insert into communities blocked
 check('direct community insert blocked', await as('authenticated',B,()=>expectErr(()=>q(`insert into communities(owner_id,slug,name) values ('${B}','bbb-c','Bbb')`),/row-level security/)));
+// ---------------- Approval (migration 7) ----------------
+check('new community is pending', (await as('authenticated',A,()=>q(`select approval_status, is_public from communities where id=$1`,[cid]))).rows[0].approval_status==='pending');
+check('pending hidden from anon', (await as('anon',null,()=>q(`select count(*)::int n from communities where id=$1`,[cid]))).rows[0].n===0);
+check('admin reads pending community', (await as('authenticated',ROOT,()=>q(`select count(*)::int n from communities where id=$1`,[cid]))).rows[0].n===1);
+check('other user cannot read pending', (await as('authenticated',B,()=>q(`select count(*)::int n from communities where id=$1`,[cid]))).rows[0].n===0);
+check('pending teaser visible', (await as('anon',null,()=>q(`select name from community_teaser('sakarya-yazilim')`))).rows[0]?.name==='Sakarya Yazılım');
+check('anon cannot join pending', await as('anon',null,()=>expectErr(()=>q(`select submit_join_request('sakarya-yazilim','Ali','ali@x.com',null,true)`),/community_not_found/)));
+const selfApprove=(await as('authenticated',A,()=>q(`update communities set approval_status='approved', is_public=true where id=$1 returning approval_status, is_public`,[cid]))).rows[0];
+check('owner cannot self-approve or publish', selfApprove.approval_status==='pending' && selfApprove.is_public===false);
+check('non-admin approval RPC denied', await as('authenticated',A,()=>expectErr(()=>q(`select admin_set_community_approval($1,'approved')`,[cid]),/not_platform_admin/)));
+check('admin notified of pending community', (await as('authenticated',ROOT,()=>q(`select count(*)::int n from notifications where kind='community_pending'`))).rows[0].n===1);
+check('owner notified of submission', (await as('authenticated',A,()=>q(`select count(*)::int n from notifications where kind='community_submitted'`))).rows[0].n===1);
+await as('authenticated',ROOT,()=>q(`select admin_set_community_approval($1,'approved')`,[cid]));
+check('approved community public', (await as('anon',null,()=>q(`select is_public from communities where id=$1`,[cid]))).rows[0]?.is_public===true);
+check('owner notified of approval', (await as('authenticated',A,()=>q(`select count(*)::int n from notifications where kind='community_approved'`))).rows[0].n===1);
+check('teaser gone after approval', (await as('anon',null,()=>q(`select count(*)::int n from community_teaser('sakarya-yazilim')`))).rows[0].n===0);
 // anon join
 const j = await as('anon',null,()=>q(`select submit_join_request('sakarya-yazilim','Ayşe Kaya','Ayse@x.com',null,true) r`));
 check('anon join ok', j.rows[0].r===true);
@@ -247,4 +265,20 @@ check('anon cannot read reports', (await as('anon',null,()=>q(`select count(*)::
 check('founder cannot read reports', (await as('authenticated',A,()=>q(`select count(*)::int n from reports`))).rows[0].n===0);
 check('admin reads reports', (await as('authenticated',BOSS,()=>q(`select count(*)::int n from reports`))).rows[0].n===1);
 check('admin updates report status', (await as('authenticated',BOSS,()=>q(`update reports set status='reviewing' returning status`))).rows[0].status==='reviewing');
+// ---------------- Notifications ----------------
+check('staff notified of join request', (await as('authenticated',A,()=>q(`select count(*)::int n from notifications where kind='join_request'`))).rows[0].n>=1);
+check('B cannot read A notifications', (await as('authenticated',B,()=>q(`select count(*)::int n from notifications where user_id='${A}'`))).rows[0].n===0);
+check('anon reads no notifications', await as('anon',null,()=>expectErr(()=>q(`select count(*) from notifications`),/permission denied/)) || (await as('anon',null,()=>q(`select count(*)::int n from notifications`))).rows[0].n===0);
+check('user cannot forge notification', await as('authenticated',A,()=>expectErr(()=>q(`insert into notifications(user_id,kind,title) values ('${B}','spam','Hacked')`),/permission denied|row-level security/)));
+check('user cannot rewrite title', await as('authenticated',A,()=>expectErr(()=>q(`update notifications set title='x'`),/permission denied|notification_immutable/)));
+check('notify_admins not callable', await as('authenticated',A,()=>expectErr(()=>q(`select notify_admins('x','x',null,null,null)`),/permission denied/)));
+const marked=(await as('authenticated',A,()=>q(`select mark_notifications_read() n`))).rows[0].n;
+check('mark all read', marked>=1 && (await as('authenticated',A,()=>q(`select count(*)::int n from notifications where read_at is null`))).rows[0].n===0);
+await as('authenticated',A,()=>q(`insert into events(community_id,title,starts_at) values ($1,'Buluşma',now()+interval '2 days')`,[cid]));
+check('member notified of new event', (await as('authenticated',MEM,()=>q(`select count(*)::int n from notifications where kind='event_created'`))).rows[0].n===1);
+check('event creator not self-notified', (await as('authenticated',A,()=>q(`select count(*)::int n from notifications where kind='event_created'`))).rows[0].n===0);
+check('admin notified of report', (await as('authenticated',BOSS,()=>q(`select count(*)::int n from notifications where kind='report_open'`))).rows[0].n>=1);
+check('community coords must be paired', await as('authenticated',A,()=>expectErr(()=>q(`update communities set lat=40.7 where id=$1`,[cid]),/check constraint/)));
+check('owner sets location', (await as('authenticated',A,()=>q(`update communities set city='Sakarya', country_code='TR', lat=40.78, lng=30.40 where id=$1 returning city`,[cid]))).rows[0].city==='Sakarya');
+check('admin_communities exposes approval', (await as('authenticated',ROOT,()=>q(`select approval_status from admin_communities() where slug='sakarya-yazilim'`))).rows[0]?.approval_status==='approved');
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

@@ -91,6 +91,27 @@ type CommunityRow = {
   size_tier: SizeTier | null;
   waiver_text: string | null;
   consent_text: string | null;
+  approval_status: ApprovalStatus;
+  approved_at: string | null;
+  rejection_reason: string | null;
+  country_code: string | null;
+  city: string | null;
+  lat: number | null;
+  lng: number | null;
+};
+
+export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
+
+export type NotificationRow = {
+  id: string;
+  user_id: string;
+  kind: string;
+  title: string;
+  body: string | null;
+  href: string | null;
+  community_id: string | null;
+  read_at: string | null;
+  created_at: string;
 };
 
 type CommunityPostRow = {
@@ -160,6 +181,10 @@ export type Database = {
           size_tier?: SizeTier | null;
           waiver_text?: string | null;
           consent_text?: string | null;
+          country_code?: string | null;
+          city?: string | null;
+          lat?: number | null;
+          lng?: number | null;
         };
         Relationships: [
           {
@@ -409,6 +434,12 @@ export type Database = {
           },
         ];
       };
+      notifications: {
+        Row: NotificationRow;
+        Insert: never;
+        Update: { read_at?: string | null };
+        Relationships: [];
+      };
       nav_items: {
         Row: NavItemRow;
         Insert: {
@@ -500,6 +531,8 @@ export type Database = {
           verified: boolean;
           is_official: boolean;
           size_tier: number | null;
+          approval_status: ApprovalStatus;
+          city: string | null;
           created_at: string;
           owner_email: string | null;
           members: number;
@@ -511,6 +544,18 @@ export type Database = {
           open_reports: number;
           xp: number;
         }[];
+      };
+      admin_set_community_approval: {
+        Args: { p_community: string; p_status: ApprovalStatus; p_reason?: string | null };
+        Returns: undefined;
+      };
+      community_teaser: {
+        Args: { p_slug: string };
+        Returns: { name: string; description: string | null; cover_url: string | null }[];
+      };
+      mark_notifications_read: {
+        Args: { p_ids?: string[] | null };
+        Returns: number;
       };
       admin_set_community_verified: {
         Args: { p_community: string; p_verified: boolean };

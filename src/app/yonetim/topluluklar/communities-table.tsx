@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { VerifiedBadge } from '@/components/verified-badge';
 import { levelFor } from '@/lib/domain';
-import { setCommunityVerified, setCommunityVisibility } from './actions';
+import { setCommunityApproval, setCommunityVerified, setCommunityVisibility } from './actions';
 
 export type AdminCommunityRow = {
   id: string;
@@ -15,6 +15,8 @@ export type AdminCommunityRow = {
   verified: boolean;
   is_official: boolean;
   size_tier: number | null;
+  approval_status: 'pending' | 'approved' | 'rejected';
+  city: string | null;
   created_at: string;
   owner_email: string | null;
   members: number;
@@ -27,10 +29,11 @@ export type AdminCommunityRow = {
   xp: number;
 };
 
-type Filter = 'all' | 'public' | 'hidden' | 'verified' | 'official' | 'reported';
+type Filter = 'all' | 'pending' | 'public' | 'hidden' | 'verified' | 'official' | 'reported';
 
 const FILTERS: { key: Filter; label: string }[] = [
   { key: 'all', label: 'Tüm topluluklar' },
+  { key: 'pending', label: 'Onay bekleyen' },
   { key: 'public', label: 'Herkese açık' },
   { key: 'hidden', label: 'Gizli' },
   { key: 'verified', label: 'Onaylı' },
@@ -74,6 +77,7 @@ export function CommunitiesTable({ rows }: { rows: AdminCommunityRow[] }) {
     return rows.filter((r) => {
       const matchesFilter =
         filter === 'all' ||
+        (filter === 'pending' && r.approval_status === 'pending') ||
         (filter === 'public' && r.is_public) ||
         (filter === 'hidden' && !r.is_public) ||
         (filter === 'verified' && r.verified) ||
@@ -168,9 +172,15 @@ export function CommunitiesTable({ rows }: { rows: AdminCommunityRow[] }) {
                     </span>
                     <span className="block text-xs text-muted">
                       /c/{r.slug} · {dateFormat.format(new Date(r.created_at))}
+                      {r.city ? ` · ${r.city}` : ''}
                       {r.size_tier ? ` · ${r.size_tier} kişilik` : ''}
                       {r.is_official ? ' · Resmi kayıt' : ''}
                     </span>
+                    {r.approval_status === 'pending' ? (
+                      <span className="mt-1 inline-block rounded bg-amber-100 px-1.5 text-xs font-semibold text-amber-800">Onay bekliyor</span>
+                    ) : r.approval_status === 'rejected' ? (
+                      <span className="mt-1 inline-block rounded bg-stone-100 px-1.5 text-xs font-semibold text-muted">Reddedildi</span>
+                    ) : null}
                     {Number(r.open_reports) > 0 ? (
                       <Link href="/yonetim/sikayetler" className="mt-1 inline-block rounded bg-red-50 px-1.5 text-xs font-semibold text-red-700">
                         {r.open_reports} açık şikayet
@@ -191,6 +201,31 @@ export function CommunitiesTable({ rows }: { rows: AdminCommunityRow[] }) {
                   </td>
                   <td className="px-3 py-3">{levelFor(Number(r.xp)).name}</td>
                   <td className="space-y-1 px-4 py-3">
+                    {r.approval_status !== 'approved' ? (
+                      <div className="space-y-1 rounded-lg bg-amber-50 p-2">
+                        <form action={setCommunityApproval}>
+                          <input type="hidden" name="communityId" value={r.id} />
+                          <input type="hidden" name="status" value="approved" />
+                          <button type="submit" className="w-full rounded-md bg-emerald-600 px-2 py-1 text-xs font-semibold text-white">
+                            Onayla ve yayınla
+                          </button>
+                        </form>
+                        {r.approval_status === 'pending' ? (
+                          <details>
+                            <summary className="cursor-pointer text-xs text-red-700">Reddet</summary>
+                            <form action={setCommunityApproval} className="mt-1 space-y-1">
+                              <input type="hidden" name="communityId" value={r.id} />
+                              <input type="hidden" name="status" value="rejected" />
+                              <input name="reason" maxLength={500} placeholder="Gerekçe (kurucu görür)" aria-label="Ret gerekçesi" className="w-full rounded border border-line px-2 py-1 text-xs" />
+                              <button type="submit" className="w-full rounded-md border border-red-200 px-2 py-1 text-xs font-semibold text-red-700">
+                                Reddet
+                              </button>
+                            </form>
+                          </details>
+                        ) : null}
+                      </div>
+                    ) : null}
+                    {r.approval_status === 'approved' ? (
                     <form action={setCommunityVisibility} className="flex items-center gap-2">
                       <input type="hidden" name="communityId" value={r.id} />
                       <input type="hidden" name="value" value={r.is_public ? 'false' : 'true'} />
@@ -201,6 +236,7 @@ export function CommunitiesTable({ rows }: { rows: AdminCommunityRow[] }) {
                         {r.is_public ? 'Gizle' : 'Yayınla'}
                       </button>
                     </form>
+                    ) : null}
                     <form action={setCommunityVerified} className="flex items-center gap-2">
                       <input type="hidden" name="communityId" value={r.id} />
                       <input type="hidden" name="value" value={r.verified ? 'false' : 'true'} />

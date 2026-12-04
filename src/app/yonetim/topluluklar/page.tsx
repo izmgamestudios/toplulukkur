@@ -30,8 +30,8 @@ async function Communities() {
       <StatRow
         stats={[
           { label: 'Toplam topluluk', value: rows.length },
+          { label: 'Onay bekleyen', value: count((r) => r.approval_status === 'pending'), tone: 'warn' },
           { label: 'Herkese açık', value: count((r) => r.is_public) },
-          { label: 'Gizli', value: count((r) => !r.is_public) },
           { label: 'Onaylı rozet', value: count((r) => r.verified) },
           { label: 'Resmi kayıt', value: count((r) => r.is_official) },
           { label: 'Açık şikayet', value: rows.reduce((s, r) => s + Number(r.open_reports), 0), href: '/yonetim/sikayetler', tone: 'warn' },

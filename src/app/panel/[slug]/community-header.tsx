@@ -15,7 +15,7 @@ const TABS: { key: PanelTab; label: string; href: (slug: string) => string }[] =
 ];
 
 export async function CommunityHeader({ ctx, active }: { ctx: CommunityContext; active: PanelTab }) {
-  const { supabase, community, role } = ctx;
+  const { supabase, community, role, isPlatformAdmin, isMember } = ctx;
 
   const [xpResult, streakResult, membersResult] = await Promise.all([
     supabase.rpc('community_xp', { p_community: community.id }),
@@ -36,7 +36,7 @@ export async function CommunityHeader({ ctx, active }: { ctx: CommunityContext; 
         <div>
           <h1 className="mt-1 text-3xl font-bold tracking-tight">{community.name}</h1>
           <p className="mt-1 text-sm text-muted">
-            Rolün: {ROLE_LABELS[role]} · {memberCount} ekip/üye hesabı ·{' '}
+            Rolün: {isPlatformAdmin && !isMember ? 'Platform admini' : ROLE_LABELS[role]} · {memberCount} ekip/üye hesabı ·{' '}
             {community.is_public ? (
               <Link href={`/c/${community.slug}`} className="text-brand-700 underline">
                 /c/{community.slug}
@@ -73,6 +73,17 @@ export async function CommunityHeader({ ctx, active }: { ctx: CommunityContext; 
           </section>
         </div>
       </div>
+
+      {community.approval_status === 'pending' ? (
+        <p role="status" className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <strong>İncelemede.</strong> Topluluğun Topluluk Kur ekibinin onayını bekliyor. Bu sürede profilini, kurallarını ve
+          linklerini hazırlayabilirsin; onaylanınca herkese açık olur. Ziyaretçiler şimdilik &quot;Pek yakında&quot; önizlemesini görür.
+        </p>
+      ) : community.approval_status === 'rejected' ? (
+        <p role="alert" className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <strong>Onaylanmadı.</strong> {community.rejection_reason ?? 'Ayrıntı için bizimle iletişime geç.'}
+        </p>
+      ) : null}
 
       <nav aria-label="Topluluk paneli" className="mt-6 flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map((tab) => {
