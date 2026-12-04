@@ -316,4 +316,41 @@ await ex(`update user_accounts set suspended_at=now() where user_id='${U1}'`);
 check('suspended account does not resolve', (await as('anon',null,()=>q(`select resolve_login_email('ayse.k','s3cret-test') e`))).rows[0].e===null);
 check('suspended flag visible to the member', (await as('authenticated',U1,()=>q(`select my_account_suspended() s`))).rows[0].s===true);
 
+
+// ---- admin member management (20261205020000) ----
+check('member cannot list members', await as('authenticated',U2,()=>expectErr(()=>q(`select * from admin_members()`),/not_authorized/)));
+check('anon cannot list members', await as('anon',null,()=>expectErr(()=>q(`select * from admin_members()`),/not_authorized|permission denied/)));
+const lm=(await as('authenticated',ROOT,()=>q(`select * from admin_members('ayse')`))).rows;
+check('admin searches members', lm.length===1 && lm[0].email==='ayse@x.com' && lm[0].suspended_at!==null);
+check('admin sees owner counts', (await as('authenticated',ROOT,()=>q(`select owned_communities from admin_members('a@x.com')`))).rows.some(r=>r.owned_communities>=1));
+await as('authenticated',ROOT,()=>q(`select admin_set_member_suspended('${U1}', false)`));
+check('admin unsuspends', (await q(`select suspended_at from user_accounts where user_id='${U1}'`)).rows[0].suspended_at===null);
+await as('authenticated',ROOT,()=>q(`select admin_set_member_suspended('${U2}', true, 'spam')`));
+check('admin suspends with reason', (await q(`select suspended_reason from user_accounts where user_id='${U2}'`)).rows[0].suspended_reason==='spam');
+check('admin cannot suspend self', await as('authenticated',ROOT,()=>expectErr(()=>q(`select admin_set_member_suspended('${ROOT}', true)`),/cannot_suspend_self/)));
+check('member cannot suspend', await as('authenticated',U1,()=>expectErr(()=>q(`select admin_set_member_suspended('${U2}', false)`),/not_authorized/)));
+await as('authenticated',ROOT,()=>q(`select admin_update_member('${U1}', 'Ayşe Kaya', 'Ayse_Kaya')`));
+check('admin edits member', (await acc(U1)).username==='ayse_kaya' && (await acc(U1)).display_name==='Ayşe Kaya');
+check('admin edit rejects taken username', await as('authenticated',ROOT,()=>expectErr(()=>q(`select admin_update_member('${U1}', null, 'dup_uye')`),/username_taken/)));
+check('cannot promote suspended member', await as('authenticated',ROOT,()=>expectErr(()=>q(`select admin_set_platform_admin('${U2}', true)`),/member_suspended/)));
+await as('authenticated',ROOT,()=>q(`select admin_set_platform_admin('${U1}', true)`));
+check('admin grants admin role', (await as('authenticated',U1,()=>q(`select is_platform_admin() a`))).rows[0].a===true);
+check('admin account cannot be suspended', await as('authenticated',ROOT,()=>expectErr(()=>q(`select admin_set_member_suspended('${U1}', true)`),/cannot_suspend_admin/)));
+check('cannot demote self', await as('authenticated',ROOT,()=>expectErr(()=>q(`select admin_set_platform_admin('${ROOT}', false)`),/cannot_demote_self/)));
+await as('authenticated',ROOT,()=>q(`select admin_set_platform_admin('${U1}', false)`));
+check('admin revokes admin role', (await as('authenticated',U1,()=>q(`select is_platform_admin() a`))).rows[0].a===false);
+check('member cannot grant admin', await as('authenticated',U1,()=>expectErr(()=>q(`select admin_set_platform_admin('${U1}', true)`),/not_authorized/)));
+check('owner role is locked', await as('authenticated',ROOT,()=>expectErr(()=>q(`select admin_set_community_role('${cid}','${A}','member')`),/owner_role_locked/)));
+check('owner not assignable', await as('authenticated',ROOT,()=>expectErr(()=>q(`select admin_set_community_role('${cid}','${A}','owner')`),/owner_not_assignable/)));
+await ex(`insert into community_members(community_id,user_id,role) values ('${cid}','${U1}','member') on conflict do nothing`);
+await as('authenticated',ROOT,()=>q(`select admin_set_community_role('${cid}','${U1}','moderator')`));
+check('admin sets community role', (await q(`select role from community_members where community_id='${cid}' and user_id='${U1}'`)).rows[0].role==='moderator');
+check('admin lists member communities', (await as('authenticated',ROOT,()=>q(`select * from admin_member_communities('${U1}')`))).rows.length===1);
+check('audit log written', (await as('authenticated',ROOT,()=>q(`select count(*)::int n from admin_audit_log`))).rows[0].n>=6);
+check('member cannot read audit log', (await as('authenticated',U1,()=>q(`select count(*)::int n from admin_audit_log`))).rows[0].n===0);
+check('nobody forges audit rows', await as('authenticated',ROOT,()=>expectErr(()=>q(`insert into admin_audit_log(action) values ('x')`),/permission denied/)));
+
+
+check('admin loads one member', (await as('authenticated',ROOT,()=>q(`select email from admin_member('${U1}')`))).rows[0].email==='ayse@x.com');
+check('member cannot load member detail', await as('authenticated',U1,()=>expectErr(()=>q(`select * from admin_member('${U2}')`),/not_authorized/)));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

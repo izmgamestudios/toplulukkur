@@ -35,6 +35,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
       label: 'Topluluk',
       items: [
         { href: '/yonetim/topluluklar', label: 'Topluluklar', icon: 'users', badge: pending.count ? `${pending.count} onay` : null },
+        { href: '/yonetim/uyeler', label: 'Üyeler ve roller', icon: 'user' },
         { href: '/yonetim/icerik', label: 'İçerik ve galeri', icon: 'image', badge: hidden.count ? `${hidden.count} gizli` : null },
         { href: '/yonetim/linkler', label: 'Link onayları', icon: 'link', badge: links.count || null },
       ],

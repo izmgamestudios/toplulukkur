@@ -29,5 +29,9 @@ export async function requireUser(nextPath = '/panel'): Promise<CurrentUser> {
   if (!user) {
     redirect(`/giris?next=${encodeURIComponent(nextPath)}`);
   }
+  // Suspended members keep a valid token until it expires; block the protected areas right away.
+  const supabase = await createSupabaseServerClient();
+  const { data: suspended } = await supabase.rpc('my_account_suspended');
+  if (suspended === true) redirect('/giris?hata=aski');
   return user;
 }

@@ -40,6 +40,11 @@ async function LoginFormWithParams({
           Bağlantının süresi dolmuş ya da geçersiz. Yeniden giriş yap ya da yeni bir bağlantı iste.
         </p>
       ) : null}
+      {params.hata === 'aski' ? (
+        <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+          Hesabın askıya alınmış. Bilgi için iletişim sayfasından bize yazabilirsin.
+        </p>
+      ) : null}
       <LoginForm next={safeNextPath(rawNext)} initialMode={initialMode} />
     </>
   );

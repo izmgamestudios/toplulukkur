@@ -487,6 +487,25 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      admin_members: {
+        Args: { p_search?: string | null; p_limit?: number; p_offset?: number };
+        Returns: AdminMemberRow[];
+      };
+      admin_member: { Args: { p_user: string }; Returns: AdminMemberRow[] };
+      admin_member_communities: { Args: { p_user: string }; Returns: AdminMemberCommunityRow[] };
+      admin_update_member: {
+        Args: { p_user: string; p_display_name: string | null; p_username: string | null };
+        Returns: undefined;
+      };
+      admin_set_member_suspended: {
+        Args: { p_user: string; p_suspended: boolean; p_reason?: string | null };
+        Returns: undefined;
+      };
+      admin_set_platform_admin: { Args: { p_user: string; p_is_admin: boolean }; Returns: undefined };
+      admin_set_community_role: {
+        Args: { p_community: string; p_user: string; p_role: MemberRole };
+        Returns: undefined;
+      };
       username_available: { Args: { p_username: string }; Returns: boolean };
       set_username: { Args: { p_username: string }; Returns: string };
       resolve_login_email: { Args: { p_identifier: string; p_secret: string }; Returns: string | null };
@@ -626,4 +645,26 @@ export type UserAccountRow = {
   suspended_reason: string | null;
   created_at: string;
   updated_at: string;
+};
+
+export type AdminMemberRow = {
+  user_id: string;
+  email: string;
+  username: string | null;
+  display_name: string | null;
+  created_at: string;
+  suspended_at: string | null;
+  suspended_reason: string | null;
+  is_admin: boolean;
+  owned_communities: number;
+  memberships: number;
+  total_count: number;
+};
+
+export type AdminMemberCommunityRow = {
+  community_id: string;
+  slug: string;
+  name: string;
+  role: MemberRole;
+  joined_at: string;
 };
