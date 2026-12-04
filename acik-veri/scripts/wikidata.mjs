@@ -8,21 +8,33 @@ import { csvCell as esc, slugify } from './lib.mjs';
 const UA = 'acik-stk-envanteri/1.0 (https://github.com/izmgamestudios/acik-stk-envanteri)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function sparql(query) {
+async function sparql(query, { attempts = 3, timeoutMs = 70_000 } = {}) {
   const url = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' } });
-    if (res.ok) return (await res.json()).results.bindings;
-    await sleep(2000 * (attempt + 1));
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (res.ok) return (await res.json()).results.bindings;
+      console.warn(`SPARQL ${res.status}, deneme ${attempt + 1}`);
+    } catch (err) {
+      console.warn(`SPARQL hata: ${err.name}, deneme ${attempt + 1}`);
+    }
+    await sleep(3000 * (attempt + 1));
   }
-  throw new Error('SPARQL failed');
+  return null;
 }
 
 async function search(name) {
   const url = `https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=tr&uselang=tr&limit=5&search=${encodeURIComponent(name)}`;
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!res.ok) return [];
-  return (await res.json()).search?.map((s) => s.id) ?? [];
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) return [];
+    return (await res.json()).search?.map((s) => s.id) ?? [];
+  } catch {
+    return [];
+  }
 }
 
 const v = (b, k) => b[k]?.value ?? '';
@@ -43,7 +55,8 @@ for (const name of names) {
       OPTIONAL { ?item wdt:P856 ?website . }
       OPTIONAL { ?item wdt:P159 ?city . }
       SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en". }
-    }`);
+    }`, { attempts: 2, timeoutMs: 30_000 });
+  if (!rows) continue;
   const hit = ids.map((id) => rows.find((r) => v(r, 'item').endsWith(`/${id}`))).find(Boolean);
   if (hit) {
     matches[slugify(name)] = {
@@ -57,19 +70,23 @@ for (const name of names) {
 writeFileSync(new URL('../data/wikidata-eslesmeler.json', import.meta.url), JSON.stringify(matches, null, 2) + '\n');
 console.log(`eşleşen: ${Object.keys(matches).length}/${names.length}`);
 
-// 2) Wider open list: non-profits headquartered/located in Türkiye that have an official website.
-const wide = await sparql(`
-  SELECT DISTINCT ?item ?itemLabel ?typeLabel ?website ?cityLabel ?inception WHERE {
-    VALUES ?type { wd:Q48204 wd:Q157031 wd:Q163740 wd:Q79913 wd:Q2101564 }
-    ?item wdt:P31/wdt:P279* ?type ;
-          wdt:P17 wd:Q43 ;
-          wdt:P856 ?website .
-    OPTIONAL { ?item wdt:P159 ?city . }
-    OPTIONAL { ?item wdt:P571 ?inception . }
-    FILTER NOT EXISTS { ?item wdt:P576 ?dissolved . }
-    SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en". }
-  } LIMIT 5000`);
-
+// 2) Wider open list: non-profits in Türkiye with an official website. One light query per type
+//    (direct P31, no subclass traversal) so each stays well under the 60 s Wikidata limit.
+const TYPES = { Q48204: 'Dernek', Q157031: 'Vakıf', Q163740: 'Kâr amacı gütmeyen kuruluş', Q79913: 'Sivil toplum kuruluşu', Q2101564: 'Hayır kurumu' };
+const wide = [];
+for (const [qid, typeLabel] of Object.entries(TYPES)) {
+  const rows = await sparql(`
+    SELECT ?item ?itemLabel ?website ?cityLabel ?inception WHERE {
+      ?item wdt:P31 wd:${qid} ; wdt:P17 wd:Q43 ; wdt:P856 ?website .
+      OPTIONAL { ?item wdt:P159 ?city . }
+      OPTIONAL { ?item wdt:P571 ?inception . }
+      FILTER NOT EXISTS { ?item wdt:P576 ?dissolved . }
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en". }
+    } LIMIT 3000`);
+  console.log(`${typeLabel}: ${rows ? rows.length : 'zaman aşımı'}`);
+  for (const r of rows ?? []) wide.push({ ...r, typeLabel: { value: typeLabel } });
+  await sleep(1000);
+}
 const byId = new Map();
 for (const b of wide) {
   const qid = v(b, 'item').split('/').pop();
