@@ -2,18 +2,16 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { requireAdmin, type AdminOverview } from './admin-context';
-import { AdminHeader } from './admin-nav';
+import { PageHeader } from '@/components/dashboard/shell';
 import { DashboardView } from './dashboard-view';
 
 export const metadata: Metadata = { title: 'Yönetim paneli', robots: { index: false } };
 
 export default function AdminDashboardPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
-        <Dashboard />
-      </Suspense>
-    </main>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
+      <Dashboard />
+    </Suspense>
   );
 }
 
@@ -26,7 +24,7 @@ async function Dashboard() {
   if (!o) {
     return (
       <>
-        <AdminHeader active="genel" email={user.email} />
+        <PageHeader title="Genel bakış" />
         <p className="mt-6 rounded-2xl bg-red-50 p-5 text-red-700">Göstergeler yüklenemedi. Migration’ların uygulandığını kontrol et.</p>
       </>
     );

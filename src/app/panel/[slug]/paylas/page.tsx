@@ -10,11 +10,11 @@ export const metadata: Metadata = { title: 'Paylaş ve QR' };
 
 export default function SharePage({ params }: PageProps<'/panel/[slug]/paylas'>) {
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-10">
+    <div className="max-w-[1400px]">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <ShareTab params={params} />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

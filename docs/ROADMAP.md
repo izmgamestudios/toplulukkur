@@ -16,8 +16,15 @@ North Star: **Yaşayan Topluluk Sayısı** — son 4 haftanın her birinde en az
 - [x] Admin onaylı dış linkler (Telegram, WhatsApp, Slack, Facebook, Skool, YouTube, web, e-posta, form), yerel/ulusal/uluslararası kapsam, `/linkler` dizini, `/go/[id]` takipli yönlendirme
 - [x] Etkinlik + yoklama + haftalık seri
 - [x] GitHub Pages canlı demo: https://izmgamestudios.github.io/toplulukkur/
+- [x] Mega menü yönetimi (ikon / mini görsel), topluluk detay sayfası (galeri, video, yazı), kurucu İçerik ve Profil sekmeleri
+- [x] Rol bazlı paneller + admin dashboard kabuğu (sidebar, Ctrl+K, KPI, CSV/JSON export)
+- [x] Güven ve güvenlik: onaylı rozet, resmi kurum kaydı, feragatname/açık rıza, şikayet akışı, `/kurallar`
 
 ## Sıradaki işler
+
+- [ ] Şikayet geldiğinde admin'e e-posta bildirimi (SMTP kurulunca)
+- [ ] Görsel yükleme (Supabase Storage) — şu an yalnızca https URL
+- [ ] XLSX dışa aktarma (şu an CSV/JSON)
 
 - [ ] CSV import (`contacts`, `source = 'import'`)
 - [ ] Kişi detay sayfası: notlar, etiketler, danışan seansları

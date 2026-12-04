@@ -1,4 +1,4 @@
-// src/app/raporlar/charts.tsx
+// src/components/charts/bars.tsx
 import { formatNumber, formatPercent } from '@/lib/stk-report';
 
 /** Horizontal bars, scaled to the largest value. Pure server-rendered HTML (no chart library). */

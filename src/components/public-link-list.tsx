@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { LinkScope, LinkType } from '@/lib/database.types';
 import { LINK_TYPES } from '@/lib/links';
 import { LinkTypeBadge, LocationLabel } from './link-badge';
+import { VerifiedBadge } from './verified-badge';
 
 export type PublicLink = {
   id: string;
@@ -11,7 +12,7 @@ export type PublicLink = {
   scope: LinkScope;
   country_code: string | null;
   city: string | null;
-  community?: { name: string; slug: string } | null;
+  community?: { name: string; slug: string; verified?: boolean } | null;
 };
 
 /** Outbound links always go through /go/[id] (approval check + click count). Plain <a>: no prefetch. */
@@ -38,6 +39,7 @@ export function PublicLinkList({ links, showCommunity = false }: { links: Public
                   <Link href={`/c/${link.community.slug}?kaynak=link-dizini`} className="underline">
                     {link.community.name}
                   </Link>
+                  {link.community.verified ? <> <VerifiedBadge size="sm" /></> : null}
                 </>
               ) : null}
             </p>

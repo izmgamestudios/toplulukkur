@@ -50,7 +50,7 @@ export function LinkFields() {
           name="url"
           required
           maxLength={2048}
-          inputMode={type === 'email' ? 'email' : 'url'}
+          inputMode={type === 'email' ? 'email' : type === 'phone' ? 'tel' : 'url'}
           placeholder={meta.placeholder}
           className={`mt-1 ${inputClass}`}
         />

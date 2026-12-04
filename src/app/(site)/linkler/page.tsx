@@ -10,17 +10,17 @@ import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
-  title: 'Topluluk linkleri',
-  description: 'Yerel, ulusal ve uluslararası toplulukların onaylı Telegram, WhatsApp, Slack, Skool, YouTube ve başvuru linkleri.',
+  title: 'Topluluğa katıl',
+  description: 'Yerel, ulusal ve uluslararası toplulukların onaylı kayıt formları, web siteleri, iletişim bilgileri ve sosyal medya kanalları.',
 };
 
 export default function LinksDirectoryPage({ searchParams }: PageProps<'/linkler'>) {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Topluluk linkleri</h1>
+      <h1 className="text-3xl font-bold tracking-tight">Topluluğa katıl</h1>
       <p className="mt-2 max-w-2xl text-muted">
-        Topluluk Kur ekibinin onayladığı topluluk grupları, kanallar ve başvuru formları. Konuma ve platforma
-        göre filtrele.
+        Resmi, yerel, ulusal ve uluslararası toplulukların onaylı kayıt formları, web siteleri, e-posta, telefon ve sosyal
+        medya kanalları. Konuma ve platforma göre filtrele.
       </p>
       <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <Directory searchParams={searchParams} />
@@ -55,7 +55,7 @@ async function Directory({ searchParams }: { searchParams: PageProps<'/linkler'>
   const supabase = await createSupabaseServerClient();
   let query = supabase
     .from('community_links')
-    .select('id, type, title, scope, country_code, city, communities(name, slug)')
+    .select('id, type, title, scope, country_code, city, communities(name, slug, verified)')
     .eq('status', 'approved')
     .order('scope')
     .order('created_at', { ascending: false })

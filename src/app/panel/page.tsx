@@ -2,21 +2,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { signOut } from '@/app/actions';
+import { PageHeader, StatRow } from '@/components/dashboard/shell';
+import { VerifiedBadge } from '@/components/verified-badge';
 import { requireUser } from '@/lib/auth';
-import { ROLE_LABELS } from '@/lib/domain';
+import { ROLE_LABELS, STAFF_ROLES } from '@/lib/domain';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { formatDateTime } from '@/lib/time';
 import { CreateCommunityForm } from './create-community-form';
 
 export const metadata: Metadata = { title: 'Panel' };
 
 export default function PanelPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
+    <div className="max-w-6xl">
       <Suspense fallback={<PanelSkeleton />}>
         <PanelContent />
       </Suspense>
-    </main>
+    </div>
   );
 }
 
@@ -24,87 +26,167 @@ async function PanelContent() {
   const user = await requireUser('/panel');
   const supabase = await createSupabaseServerClient();
 
-  const { data: memberships, error } = await supabase
-    .from('community_members')
-    .select('role, joined_at, communities(id, slug, name, description)')
-    .eq('user_id', user.id)
-    .order('joined_at', { ascending: false });
-
-  if (error) {
-    console.error('[PanelContent]', error.code, error.message);
-  }
+  const [{ data: memberships, error }, { data: isAdmin }] = await Promise.all([
+    supabase
+      .from('community_members')
+      .select('role, joined_at, communities(id, slug, name, description, verified)')
+      .eq('user_id', user.id)
+      .order('joined_at', { ascending: false }),
+    supabase.rpc('is_platform_admin'),
+  ]);
+  if (error) console.error('[PanelContent]', error.code, error.message);
 
   const items = (memberships ?? []).filter((m) => m.communities !== null);
-  const { data: isAdmin } = await supabase.rpc('is_platform_admin');
+  const managed = items.filter((m) => STAFF_ROLES.includes(m.role));
+  const joined = items.filter((m) => !STAFF_ROLES.includes(m.role));
   const ownsCommunity = items.some((m) => m.role === 'owner');
+  const communityIds = items.map((m) => m.communities!.id);
+
+  // Member feed: upcoming events + latest published posts across every joined community (RLS-scoped).
+  const nowIso = new Date().toISOString();
+  const [events, posts] = communityIds.length
+    ? await Promise.all([
+        supabase
+          .from('events')
+          .select('id, title, starts_at, mode, communities(slug, name)')
+          .in('community_id', communityIds)
+          .gte('starts_at', nowIso)
+          .order('starts_at')
+          .limit(6),
+        supabase
+          .from('community_posts')
+          .select('id, kind, title, body, media_url, created_at, communities(slug, name)')
+          .in('community_id', communityIds)
+          .eq('status', 'published')
+          .order('created_at', { ascending: false })
+          .limit(6),
+      ])
+    : [{ data: [] }, { data: [] }];
+
+  const roleLabel = isAdmin ? 'Platform admini' : ownsCommunity ? 'Topluluk kurucusu' : 'Üye';
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Kurucu paneli</h1>
-          <p className="mt-1 text-muted">{user.email}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          {isAdmin ? (
-            <Link href="/yonetim" className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-black">
+      <PageHeader
+        title={`Merhaba${user.email ? `, ${user.email.split('@')[0]}` : ''}`}
+        subtitle={`Rolün: ${roleLabel}`}
+        actions={
+          isAdmin ? (
+            <Link href="/yonetim" className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white">
               Yönetim paneli
             </Link>
-          ) : null}
-        <form action={signOut}>
-          <button type="submit" className="rounded-xl border border-line bg-white px-4 py-2 text-sm hover:bg-canvas">
-            Çıkış yap
-          </button>
-        </form>
-        </div>
-      </div>
+          ) : null
+        }
+      />
+      <StatRow
+        stats={[
+          { label: 'Yönettiğim topluluk', value: managed.length },
+          { label: 'Üye olduğum', value: joined.length },
+          { label: 'Yaklaşan etkinlik', value: events.data?.length ?? 0 },
+          { label: 'Yeni paylaşım', value: posts.data?.length ?? 0 },
+        ]}
+      />
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
-        <section aria-labelledby="my-communities">
-          <h2 id="my-communities" className="text-lg font-semibold">
-            Toplulukların
-          </h2>
-          {items.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-dashed border-line bg-white p-8 text-center">
-              <p className="font-medium">Henüz bir topluluğun yok.</p>
-              <p className="mt-1 text-muted">Kıvılcım adımı: sağdaki formla ilk topluluğunu aç.</p>
-            </div>
-          ) : (
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {items.map((m) => (
-                <li key={m.communities!.id}>
-                  <Link
-                    href={`/panel/${m.communities!.slug}`}
-                    className="block h-full rounded-2xl border border-line bg-white p-5 hover:border-brand-500"
-                  >
-                    <span className="text-xs font-semibold uppercase tracking-wide text-brand-700">
-                      {ROLE_LABELS[m.role]}
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+        <div className="space-y-6">
+          <section aria-labelledby="managed">
+            <h2 id="managed" className="text-lg font-semibold">
+              Yönettiğin topluluklar
+            </h2>
+            {managed.length === 0 ? (
+              <p className="mt-3 rounded-2xl border border-dashed border-line bg-white p-6 text-sm text-muted">
+                Henüz yönettiğin bir topluluk yok. Sağdaki formla ilk topluluğunu aç.
+              </p>
+            ) : (
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {managed.map((m) => (
+                  <li key={m.communities!.id}>
+                    <Link href={`/panel/${m.communities!.slug}`} className="block h-full rounded-2xl border border-line bg-white p-5 hover:border-brand-500">
+                      <span className="text-xs font-semibold uppercase tracking-wide text-brand-700">{ROLE_LABELS[m.role]}</span>
+                      <span className="mt-1 flex items-center gap-1.5 text-lg font-semibold">
+                        {m.communities!.name}
+                        {m.communities!.verified ? <VerifiedBadge size="sm" /> : null}
+                      </span>
+                      {m.communities!.description ? <p className="mt-1 line-clamp-2 text-sm text-muted">{m.communities!.description}</p> : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="feed">
+            <h2 id="feed" className="text-lg font-semibold">
+              Topluluklarından
+            </h2>
+            {(events.data?.length ?? 0) + (posts.data?.length ?? 0) === 0 ? (
+              <p className="mt-3 rounded-2xl border border-dashed border-line bg-white p-6 text-sm text-muted">
+                Üye olduğun topluluklardaki etkinlik ve paylaşımlar burada görünür.{' '}
+                <Link href="/" className="font-semibold text-brand-700 underline">
+                  Topluluk keşfet
+                </Link>
+              </p>
+            ) : (
+              <ul className="mt-3 space-y-2">
+                {(events.data ?? []).map((e) => (
+                  <li key={e.id} className="rounded-2xl border border-line bg-white p-4 text-sm">
+                    <span className="rounded bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">Etkinlik</span>{' '}
+                    <span className="font-semibold">{e.title}</span>
+                    <span className="block text-muted">
+                      {formatDateTime(e.starts_at)} ·{' '}
+                      <Link href={`/c/${e.communities?.slug}`} className="hover:underline">
+                        {e.communities?.name}
+                      </Link>
                     </span>
-                    <h3 className="mt-1 text-lg font-semibold">{m.communities!.name}</h3>
-                    {m.communities!.description ? (
-                      <p className="mt-1 line-clamp-2 text-sm text-muted">{m.communities!.description}</p>
-                    ) : null}
-                    <span className="mt-3 block text-sm text-muted">/c/{m.communities!.slug}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+                  </li>
+                ))}
+                {(posts.data ?? []).map((p) => (
+                  <li key={p.id} className="rounded-2xl border border-line bg-white p-4 text-sm">
+                    <span className="rounded bg-canvas px-2 py-0.5 text-xs font-semibold">
+                      {p.kind === 'image' ? 'Görsel' : p.kind === 'video' ? 'Video' : 'Yazı'}
+                    </span>{' '}
+                    <span className="font-semibold">{p.title ?? p.body?.slice(0, 80)}</span>
+                    <span className="block text-muted">
+                      <Link href={`/c/${p.communities?.slug}`} className="hover:underline">
+                        {p.communities?.name}
+                      </Link>{' '}
+                      · {formatDateTime(p.created_at)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
-        <aside className="rounded-2xl border border-line bg-white p-6">
+          {joined.length > 0 ? (
+            <section aria-labelledby="joined">
+              <h2 id="joined" className="text-lg font-semibold">
+                Üye olduğun topluluklar
+              </h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {joined.map((m) => (
+                  <li key={m.communities!.id}>
+                    <Link href={`/c/${m.communities!.slug}`} className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm hover:border-brand-500">
+                      {m.communities!.name}
+                      {m.communities!.verified ? <VerifiedBadge size="sm" /> : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
+
+        <aside className="h-fit rounded-2xl border border-line bg-white p-6">
           {ownsCommunity ? (
             <>
               <h2 className="text-lg font-semibold">Ücretsiz plan</h2>
-              <p className="mt-2 text-sm text-muted">
-                Ücretsiz planda 1 topluluk açabilirsin. Birden fazla topluluk için Pro planı Sprint 5’te
-                geliyor.
-              </p>
+              <p className="mt-2 text-sm text-muted">Ücretsiz planda 1 topluluk açabilirsin. Birden fazla topluluk Pro planla gelecek.</p>
             </>
           ) : (
             <>
-              <h2 className="text-lg font-semibold">Yeni topluluk kur</h2>
-              <p className="mb-4 mt-1 text-sm text-muted">İlk adımın: topluluğunu aç ve adresini al.</p>
+              <h2 className="text-lg font-semibold">Kendi topluluğunu kur</h2>
+              <p className="mb-4 mt-1 text-sm text-muted">Topluluğunu aç, adresini al; kurucu paneli açılır.</p>
               <CreateCommunityForm />
             </>
           )}
@@ -118,7 +200,7 @@ function PanelSkeleton() {
   return (
     <div className="space-y-4" aria-busy="true" aria-label="Panel yükleniyor">
       <div className="h-9 w-64 animate-pulse rounded-lg bg-line" />
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="h-48 animate-pulse rounded-2xl bg-white" />
         <div className="h-72 animate-pulse rounded-2xl bg-white" />
       </div>

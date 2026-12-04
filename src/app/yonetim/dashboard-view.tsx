@@ -1,10 +1,10 @@
 // src/app/yonetim/dashboard-view.tsx
 import Link from 'next/link';
-import { HorizontalBars } from '@/app/raporlar/charts';
+import { HorizontalBars } from '@/components/charts/bars';
 import { STAGE_LABELS, STAGES } from '@/lib/domain';
 import { formatNumber } from '@/lib/stk-report';
 import type { AdminOverview } from './admin-context';
-import { AdminHeader } from './admin-nav';
+import { PageHeader } from '@/components/dashboard/shell';
 
 const weekLabel = (iso: string) =>
   new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
@@ -33,9 +33,9 @@ export function DashboardView({ o, email }: { o: AdminOverview; email: string | 
 
   return (
     <>
-      <AdminHeader active="genel" email={user.email} pending={o.links_pending} />
+      <PageHeader title="Genel bakış" subtitle={`Platform admini: ${user.email ?? ''}`} />
 
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {kpis.map((k) => {
           const body = (
             <>

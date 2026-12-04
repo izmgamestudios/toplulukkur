@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { levelFor, ROLE_LABELS } from '@/lib/domain';
 import type { CommunityContext } from './community-context';
 
-export type PanelTab = 'kisiler' | 'etkinlikler' | 'linkler' | 'paylas';
+export type PanelTab = 'kisiler' | 'etkinlikler' | 'icerik' | 'linkler' | 'profil' | 'paylas';
 
 const TABS: { key: PanelTab; label: string; href: (slug: string) => string }[] = [
   { key: 'kisiler', label: 'Kişiler', href: (slug) => `/panel/${slug}` },
   { key: 'etkinlikler', label: 'Etkinlikler', href: (slug) => `/panel/${slug}/etkinlikler` },
-  { key: 'linkler', label: 'Linkler', href: (slug) => `/panel/${slug}/linkler` },
+  { key: 'icerik', label: 'İçerik & galeri', href: (slug) => `/panel/${slug}/icerik` },
+  { key: 'linkler', label: 'İletişim & linkler', href: (slug) => `/panel/${slug}/linkler` },
+  { key: 'profil', label: 'Profil & kurallar', href: (slug) => `/panel/${slug}/profil` },
   { key: 'paylas', label: 'Paylaş & QR', href: (slug) => `/panel/${slug}/paylas` },
 ];
 
@@ -32,9 +34,6 @@ export async function CommunityHeader({ ctx, active }: { ctx: CommunityContext; 
     <header>
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <Link href="/panel" className="text-sm text-muted hover:text-ink">
-            ← Panel
-          </Link>
           <h1 className="mt-1 text-3xl font-bold tracking-tight">{community.name}</h1>
           <p className="mt-1 text-sm text-muted">
             Rolün: {ROLE_LABELS[role]} · {memberCount} ekip/üye hesabı ·{' '}

@@ -31,6 +31,14 @@ Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katıl
 | Ana sayfa: harita + Yerel / Ulusal / Uluslararası filtreli topluluk kartları (filtre haritayı da süzer) | ✅ |
 | Yönetim paneli `/yonetim` (platform admini: `platform_admin_emails`, doğrulanmış e-posta ile otomatik) | ✅ |
 | Hakkımızda, Emeği geçenler, SSS, İletişim, KVKK aydınlatma (taslak) sayfaları | ✅ |
+| Mega menü: admin `/yonetim/menu`'den ikon ya da mini görsel URL'li öğe ekler (`nav_items`) | ✅ |
+| Topluluk detay sayfası: kapak, hakkımızda, galeri (görsel URL), YouTube/Vimeo video, duyurular, etkinlikler | ✅ |
+| İletişim kanalları ikonlu: web, e-posta, telefon, form, WhatsApp, Telegram, Discord, Slack, Skool, Instagram, X, LinkedIn, Facebook, YouTube, TikTok | ✅ |
+| Roller: platform admini / topluluk kurucusu (owner) / üye — role göre panel; "Hesabımla üye ol" ve ayrıl | ✅ |
+| Dashboard kabuğu: gruplu sidebar, Ctrl+K menü araması, Siteye dön, Çıkış, KPI satırı, CSV/JSON dışa aktarma | ✅ |
+| Turuncu **Onaylı** rozet (yalnızca platform admini verir, trigger ile kilitli), resmi kurum kaydı ekleme | ✅ |
+| Katılımcı ölçeği 2–1024, ölçeğe göre feragatname şablonu + açık rıza metni; katılımda zorunlu onay | ✅ |
+| `/kurallar` (aracı platform beyanı, yasaklar, resmi destek kanalları) + `/sikayet` formu + `/yonetim/sikayetler` | ✅ |
 | Rozetler, kohort lig tablosu, mentor eşleştirme | ⏳ Sprint 4 |
 | Planlar, iyzico tahsilat, komisyon | ⏳ Sprint 5 |
 

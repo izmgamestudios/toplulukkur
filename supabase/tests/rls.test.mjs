@@ -169,4 +169,82 @@ check('hidden community join blocked', await as('anon',null,()=>expectErr(()=>q(
 check('non-admin visibility change denied', await as('authenticated',A,()=>expectErr(()=>q(`select admin_set_community_visibility($1,true)`,[cid]),/not_platform_admin/)));
 await as('authenticated',BOSS,()=>q(`select admin_set_community_visibility($1,true)`,[cid]));
 check('admin_emails table not readable by users', (await as('authenticated',A,()=>q(`select count(*)::int n from platform_admin_emails`))).rows[0].n===0);
+
+// ---------------- Content, menu, membership ----------------
+const addPost=(uid,kind,title,body,url)=>as('authenticated',uid,()=>q(`insert into community_posts(community_id,kind,title,body,media_url) values ($1,$2,$3,$4,$5) returning id,status`,[cid,kind,title,body,url]));
+check('founder adds text post', (await addPost(A,'text','Merhaba','İlk duyurumuz burada.',null)).rows[0].status==='published');
+check('founder adds image post', (await addPost(A,'image','Kahve buluşması',null,'https://images.example.com/kahve.jpg')).rows.length===1);
+check('founder adds youtube video', (await addPost(A,'video','Demo günü',null,'https://www.youtube.com/watch?v=dQw4w9WgXcQ')).rows.length===1);
+check('rejects javascript image url', await expectErr(()=>addPost(A,'image','x',null,'javascript:alert(1)'),/check constraint/));
+check('rejects credentialed image url', await expectErr(()=>addPost(A,'image','x',null,'https://u:p@evil.com/a.png'),/check constraint/));
+check('rejects non-embeddable video', await expectErr(()=>addPost(A,'video','x',null,'https://evil.com/watch?v=abcdefgh'),/check constraint/));
+check('rejects video lookalike host', await expectErr(()=>addPost(A,'video','x',null,'https://youtube.com.evil.io/watch?v=abcdefgh'),/check constraint/));
+check('other founder cannot post here', await expectErr(()=>addPost(C,'text','x','spam spam',null),/row-level security/));
+check('cannot spoof created_by', await as('authenticated',A,()=>expectErr(()=>q(`insert into community_posts(community_id,kind,body,created_by) values ($1,'text','hey hey','${C}')`,[cid]),/row-level security/)));
+check('anon reads published posts', (await as('anon',null,()=>q(`select count(*)::int n from community_posts`))).rows[0].n===3);
+const pid=(await as('authenticated',A,()=>q(`select id from community_posts where kind='text'`))).rows[0].id;
+await as('authenticated',BOSS,()=>q(`update community_posts set status='hidden' where id=$1`,[pid]));
+check('platform admin hides post', (await as('anon',null,()=>q(`select count(*)::int n from community_posts`))).rows[0].n===2);
+check('admin_posts lists all', (await as('authenticated',BOSS,()=>q(`select count(*)::int n from admin_posts()`))).rows[0].n===3);
+check('non-admin admin_posts denied', await as('authenticated',A,()=>expectErr(()=>q(`select * from admin_posts()`),/not_platform_admin/)));
+check('cover url validated', await as('authenticated',A,()=>expectErr(()=>q(`update communities set cover_url='http://x.com/a.jpg' where id=$1`,[cid]),/check constraint/)));
+check('platform admin edits community about', (await as('authenticated',BOSS,()=>q(`update communities set about='Moderasyon notu' where id=$1 returning about`,[cid]))).rows.length===1);
+// nav items
+check('anon reads seeded menu', (await as('anon',null,()=>q(`select count(*)::int n from nav_items`))).rows[0].n===7);
+check('non-admin cannot add menu item', await as('authenticated',A,()=>expectErr(()=>q(`insert into nav_items(group_label,title,href) values ('Keşfet','Spam','/x')`),/row-level security/)));
+check('menu rejects protocol-relative href', await as('authenticated',BOSS,()=>expectErr(()=>q(`insert into nav_items(group_label,title,href) values ('Keşfet','Kötü','//evil.com')`),/check constraint/)));
+check('menu rejects javascript href', await as('authenticated',BOSS,()=>expectErr(()=>q(`insert into nav_items(group_label,title,href) values ('Keşfet','Kötü','javascript:alert(1)')`),/check constraint/)));
+check('admin adds menu item with image', (await as('authenticated',BOSS,()=>q(`insert into nav_items(group_label,title,href,image_url) values ('Öne çıkan','Sakarya','/c/sakarya-yazilim','https://cdn.example.com/s.png') returning id`))).rows.length===1);
+await as('authenticated',BOSS,()=>q(`update nav_items set is_active=false where title='Sakarya'`));
+check('inactive menu item hidden from anon', (await as('anon',null,()=>q(`select count(*)::int n from nav_items`))).rows[0].n===7);
+// membership
+const MEM='77777777-7777-7777-7777-777777777777';
+await ex(`insert into auth.users (id,email,email_confirmed_at) values ('${MEM}','uye@x.com',now())`);
+check('anon cannot join_community', await as('anon',null,()=>expectErr(()=>q(`select join_community('sakarya-yazilim')`),/permission denied/)));
+check('member joins', (await as('authenticated',MEM,()=>q(`select join_community('sakarya-yazilim') r`))).rows[0].r==='member');
+check('join is idempotent', (await as('authenticated',MEM,()=>q(`select join_community('sakarya-yazilim') r`))).rows[0].r==='member');
+check('member contact created with consent', (await as('authenticated',A,()=>q(`select stage, source from contacts where email='uye@x.com'`))).rows[0]?.source==='account');
+check('member sees own community', (await as('authenticated',MEM,()=>q(`select count(*)::int n from community_members where user_id='${MEM}'`))).rows[0].n===1);
+check('member cannot read contacts', (await as('authenticated',MEM,()=>q(`select count(*)::int n from contacts`))).rows[0].n===0);
+check('member cannot see hidden posts', (await as('authenticated',MEM,()=>q(`select count(*)::int n from community_posts where status='hidden'`))).rows[0].n===0);
+check('founder sees hidden posts', (await as('authenticated',A,()=>q(`select count(*)::int n from community_posts where status='hidden'`))).rows[0].n===1);
+check('member cannot post', await expectErr(()=>addPost(MEM,'text','x','merhaba dünya',null),/row-level security/));
+await as('authenticated',MEM,()=>q(`select leave_community('sakarya-yazilim')`));
+check('member left', (await as('authenticated',MEM,()=>q(`select count(*)::int n from community_members where user_id='${MEM}'`))).rows[0].n===0);
+await as('authenticated',A,()=>q(`select leave_community('sakarya-yazilim')`));
+check('owner cannot leave', (await as('authenticated',A,()=>q(`select role from community_members where user_id='${A}' and community_id=$1`,[cid]))).rows[0]?.role==='owner');
+
+// ---------------- Trust & safety ----------------
+check('owner cannot self-verify', (await as('authenticated',A,()=>q(`update communities set verified=true, is_official=true where id=$1 returning verified, is_official`,[cid]))).rows[0].verified===false);
+check('owner cannot transfer ownership', (await as('authenticated',A,()=>q(`update communities set owner_id='${C}' where id=$1 returning owner_id`,[cid]))).rows[0].owner_id===A);
+await as('authenticated',BOSS,()=>q(`select admin_set_community_verified($1,true)`,[cid]));
+const ver=(await as('anon',null,()=>q(`select verified, verified_at from communities where id=$1`,[cid]))).rows[0];
+check('admin gives orange badge', ver.verified===true && ver.verified_at!==null);
+check('non-admin verify RPC denied', await as('authenticated',A,()=>expectErr(()=>q(`select admin_set_community_verified($1,false)`,[cid]),/not_platform_admin/)));
+const listing=(await as('authenticated',BOSS,()=>q(`select * from admin_create_listing('Türk Eğitim Vakfı','tev','Resmi kayıt')`))).rows[0];
+check('admin creates official verified listing', listing.is_official===true && listing.verified===true);
+check('admin_communities has trust columns', (await as('authenticated',BOSS,()=>q(`select verified, is_official, open_reports from admin_communities() where slug='tev'`))).rows[0]?.is_official===true);
+// link types
+const addL=(type,url)=>as('authenticated',A,()=>q(`insert into community_links(community_id,type,title,url,scope) values ($1,'${type}','İletişim','${url}','international') returning id`,[cid]));
+for (const [t,u] of [['phone','tel:+905551112233'],['instagram','https://www.instagram.com/toplulukkur'],['x','https://x.com/toplulukkur'],['linkedin','https://www.linkedin.com/company/toplulukkur'],['discord','https://discord.gg/abc123'],['tiktok','https://www.tiktok.com/@toplulukkur']]) {
+  check(`accepts ${t}`, (await addL(t,u)).rows.length===1);
+}
+for (const [t,u] of [['phone','tel:5551112233'],['phone','javascript:alert(1)'],['instagram','https://instagram.com.evil.io/a'],['x','https://x.com/this_handle_is_way_too_long_for_x'],['discord','https://discord.gg.evil.com/abc']]) {
+  check(`rejects ${t} ${u}`, await expectErr(()=>addL(t,u),/check constraint/));
+}
+// waiver
+await as('authenticated',A,()=>q(`update communities set waiver_text='Etkinliklere kendi sorumluluğumda katılırım.', size_tier=16 where id=$1`,[cid]));
+check('join form requires waiver when set', await as('anon',null,()=>expectErr(()=>q(`select submit_join_request('sakarya-yazilim','Wa Ver','wv@x.com',null,true)`),/waiver_required/)));
+await as('anon',null,()=>q(`select submit_join_request('sakarya-yazilim','Wa Ver','wv@x.com',null,true,null,true)`));
+check('waiver acceptance stored', (await as('authenticated',A,()=>q(`select waiver_accepted_at from contacts where email='wv@x.com'`))).rows[0].waiver_accepted_at!==null);
+check('account join requires waiver', await as('authenticated',MEM,()=>expectErr(()=>q(`select join_community('sakarya-yazilim')`),/waiver_required/)));
+check('account join with waiver', (await as('authenticated',MEM,()=>q(`select join_community('sakarya-yazilim', true) r`))).rows[0].r==='member');
+check('size tier validated', await as('authenticated',A,()=>expectErr(()=>q(`update communities set size_tier=10 where id=$1`,[cid]),/check constraint/)));
+// reports
+check('anon submits report', (await as('anon',null,()=>q(`select submit_report('para_bagis','Etkinlikte katılımcılardan para istendi.','sakarya-yazilim','sikayet@x.com') r`))).rows[0].r===true);
+check('report category validated', await as('anon',null,()=>expectErr(()=>q(`select submit_report('kotu','Uzun bir açıklama metni.',null,null)`),/check constraint/)));
+check('anon cannot read reports', (await as('anon',null,()=>q(`select count(*)::int n from reports`))).rows[0].n===0);
+check('founder cannot read reports', (await as('authenticated',A,()=>q(`select count(*)::int n from reports`))).rows[0].n===0);
+check('admin reads reports', (await as('authenticated',BOSS,()=>q(`select count(*)::int n from reports`))).rows[0].n===1);
+check('admin updates report status', (await as('authenticated',BOSS,()=>q(`update reports set status='reviewing' returning status`))).rows[0].status==='reviewing');
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

@@ -9,11 +9,11 @@ import { StageSelect } from './stage-select';
 
 export default function CommunityPanelPage({ params }: PageProps<'/panel/[slug]'>) {
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-10">
+    <div className="max-w-[1400px]">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <ContactsTab params={params} />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

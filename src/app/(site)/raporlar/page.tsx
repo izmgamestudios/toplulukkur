@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { formatNumber, formatPercent, STK_REPORT } from '@/lib/stk-report';
-import { HorizontalBars, ShareBar, TrendLine } from './charts';
+import { HorizontalBars, ShareBar, TrendLine } from '@/components/charts/bars';
 import { InventoryExplorer } from './inventory-explorer';
 
 export const metadata: Metadata = {

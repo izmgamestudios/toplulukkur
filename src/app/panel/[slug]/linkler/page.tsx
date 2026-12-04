@@ -12,11 +12,11 @@ export const metadata: Metadata = { title: 'Linkler' };
 
 export default function CommunityLinksPage({ params }: PageProps<'/panel/[slug]/linkler'>) {
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-10">
+    <div className="max-w-[1400px]">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <LinksTab params={params} />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

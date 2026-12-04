@@ -80,7 +80,66 @@ export const LINK_TYPES = {
     pattern: GENERIC_HTTPS,
     stripQuery: false,
   },
+  phone: {
+    label: 'Telefon',
+    badge: 'TEL',
+    placeholder: '0555 111 22 33',
+    pattern: /^tel:\+[0-9]{8,15}$/,
+    stripQuery: true,
+  },
+  instagram: {
+    label: 'Instagram',
+    badge: 'IG',
+    placeholder: '@toplulugun ya da https://instagram.com/toplulugun',
+    pattern: /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9_.]+\/?$/i,
+    stripQuery: true,
+  },
+  x: {
+    label: 'X (Twitter)',
+    badge: 'X',
+    placeholder: '@toplulugun',
+    pattern: /^https:\/\/(www\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]{1,15}\/?$/i,
+    stripQuery: true,
+  },
+  linkedin: {
+    label: 'LinkedIn',
+    badge: 'IN',
+    placeholder: 'https://www.linkedin.com/company/toplulugun',
+    pattern: /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/(company|in|groups|school)\/\S+$/i,
+    stripQuery: true,
+  },
+  discord: {
+    label: 'Discord',
+    badge: 'DC',
+    placeholder: 'https://discord.gg/DAVETKODU',
+    pattern: /^https:\/\/(discord\.gg|(www\.)?discord\.com\/invite)\/[A-Za-z0-9-]+$/i,
+    stripQuery: true,
+  },
+  tiktok: {
+    label: 'TikTok',
+    badge: 'TT',
+    placeholder: '@toplulugun',
+    pattern: /^https:\/\/(www\.)?tiktok\.com\/@[A-Za-z0-9_.]+\/?$/i,
+    stripQuery: true,
+  },
 } as const satisfies Record<LinkType, LinkTypeMeta>;
+
+/** Social handles typed as "@name" become the profile URL of that platform. */
+const HANDLE_BASE: Partial<Record<LinkType, (handle: string) => string>> = {
+  instagram: (h) => `https://www.instagram.com/${h}`,
+  x: (h) => `https://x.com/${h}`,
+  tiktok: (h) => `https://www.tiktok.com/@${h}`,
+};
+
+/** Turkish-friendly phone normalisation → tel:+<country><number>. */
+export function normalizePhone(raw: string): string | null {
+  let digits = raw.replace(/^tel:/i, '').replace(/[\s().-]/g, '');
+  if (digits.startsWith('00')) digits = `+${digits.slice(2)}`;
+  if (/^0\d{10}$/.test(digits)) digits = `+90${digits.slice(1)}`;
+  if (/^90\d{10}$/.test(digits)) digits = `+${digits}`;
+  if (/^5\d{9}$/.test(digits)) digits = `+90${digits}`;
+  return /^\+[0-9]{8,15}$/.test(digits) ? `tel:${digits}` : null;
+}
 
 export const LINK_TYPE_KEYS = Object.keys(LINK_TYPES) as LinkType[];
 
@@ -128,6 +187,17 @@ export function normalizeLinkUrl(type: LinkType, raw: string): NormalizeResult {
   const input = raw.trim();
   if (input === '' || input.length > 2048) {
     return { ok: false, error: 'Bağlantı boş ya da çok uzun.' };
+  }
+
+  if (type === 'phone') {
+    const tel = normalizePhone(input);
+    return tel ? { ok: true, url: tel } : { ok: false, error: 'Geçerli bir telefon numarası gir (ör. 0555 111 22 33).' };
+  }
+
+  const handle = HANDLE_BASE[type];
+  if (handle && /^@?[A-Za-z0-9_.]{1,30}$/.test(input)) {
+    const url = handle(input.replace(/^@/, ''));
+    return meta.pattern.test(url) ? { ok: true, url } : { ok: false, error: `Geçerli bir ${meta.label} kullanıcı adı gir.` };
   }
 
   if (type === 'email') {

@@ -18,11 +18,11 @@ const MODE_LABELS: Record<EventMode, string> = {
 
 export default function CommunityEventsPage({ params }: PageProps<'/panel/[slug]/etkinlikler'>) {
   return (
-    <main className="mx-auto max-w-[1400px] px-4 py-10">
+    <div className="max-w-[1400px]">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <EventsTab params={params} />
       </Suspense>
-    </main>
+    </div>
   );
 }
 

@@ -26,7 +26,7 @@ const FAQ: { id: string; q: string; a: string }[] = [
   {
     id: 'platformlar',
     q: 'Hangi platformların linkini ekleyebilirim?',
-    a: 'Telegram, WhatsApp (grup, kanal, wa.me), Slack, Facebook, Skool, YouTube, web sitesi, e-posta ve başvuru formu. Her link yerel (şehir), ulusal (ülke) veya uluslararası olarak işaretlenir.',
+    a: 'Web sitesi, e-posta, telefon, başvuru formu; Telegram, WhatsApp (grup, kanal, wa.me), Discord, Slack, Skool; Instagram, X, LinkedIn, Facebook, YouTube ve TikTok. Her link yerel (şehir), ulusal (ülke) veya uluslararası olarak işaretlenir.',
   },
   {
     id: 'qr',

@@ -13,7 +13,7 @@ export async function HomeFeed() {
 
   const supabase = await createSupabaseServerClient();
   const [communitiesResult, linksResult] = await Promise.all([
-    supabase.from('communities').select('id, slug, name, description, created_at').eq('is_public', true).order('created_at', { ascending: false }).limit(60),
+    supabase.from('communities').select('id, slug, name, description, cover_url, verified, created_at').eq('is_public', true).order('created_at', { ascending: false }).limit(60),
     supabase.from('community_links').select('id, community_id, type, title, scope, country_code, city, lat, lng').eq('status', 'approved').limit(500),
   ]);
 
@@ -31,14 +31,16 @@ export async function HomeFeed() {
       slug: c.slug,
       name: c.name,
       description: c.description,
+      coverUrl: c.cover_url,
+      verified: c.verified,
       scopes,
       place: first ? placeLabel(first.scope, first.country_code, first.city) : null,
       platforms: [...new Set(own.map((l) => l.type))] as LinkType[],
     };
   });
 
-  // Communities with approved links first: they are the ones a visitor can actually join today.
-  cards.sort((a, b) => Number(b.scopes.length > 0) - Number(a.scopes.length > 0));
+  // Verified first, then communities with approved links: they are the ones a visitor can actually join today.
+  cards.sort((a, b) => Number(b.verified) - Number(a.verified) || Number(b.scopes.length > 0) - Number(a.scopes.length > 0));
 
   const points: (MapPoint & { scope: LinkScope })[] = links
     .filter((l): l is typeof l & { lat: number; lng: number } => l.lat !== null && l.lng !== null)

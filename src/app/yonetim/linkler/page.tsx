@@ -6,7 +6,7 @@ import { LinkTypeBadge, LocationLabel, StatusBadge } from '@/components/link-bad
 import type { LinkStatus } from '@/lib/database.types';
 import { LINK_TYPES, STATUS_LABELS } from '@/lib/links';
 import { requireAdmin } from '../admin-context';
-import { AdminHeader } from '../admin-nav';
+import { PageHeader } from '@/components/dashboard/shell';
 import { reviewLink } from './actions';
 
 export const metadata: Metadata = { title: 'Link onayları', robots: { index: false } };
@@ -15,16 +15,16 @@ const STATUSES: LinkStatus[] = ['pending', 'approved', 'rejected'];
 
 export default function AdminLinksPage({ searchParams }: PageProps<'/yonetim/linkler'>) {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
+    <div className="max-w-5xl">
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <AdminLinks searchParams={searchParams} />
       </Suspense>
-    </main>
+    </div>
   );
 }
 
 async function AdminLinks({ searchParams }: { searchParams: PageProps<'/yonetim/linkler'>['searchParams'] }) {
-  const { user, supabase } = await requireAdmin('/yonetim/linkler');
+  const { supabase } = await requireAdmin('/yonetim/linkler');
 
   const params = await searchParams;
   const rawStatus = Array.isArray(params.durum) ? params.durum[0] : params.durum;
@@ -41,10 +41,7 @@ async function AdminLinks({ searchParams }: { searchParams: PageProps<'/yonetim/
 
   return (
     <>
-      <AdminHeader active="linkler" email={user.email} />
-      <p className="mt-6 text-muted">
-        Her linki açıp kontrol et: platform doğru mu, davet geçerli mi, içerik topluluk kurallarına uygun mu?
-      </p>
+      <PageHeader title="Link onayları" subtitle="Platform, davet geçerliliği ve topluluk kurallarına uygunluğu kontrol et." />
 
       <nav aria-label="Durum" className="mt-6 flex gap-1 border-b border-line">
         {STATUSES.map((value) => (

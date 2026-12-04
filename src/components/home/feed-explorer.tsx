@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import { VerifiedBadge } from '@/components/verified-badge';
 import { useMemo, useState } from 'react';
 import { LinkMap, type MapPoint } from '@/components/map/link-map';
 import type { LinkScope, LinkType } from '@/lib/database.types';
@@ -11,6 +12,8 @@ export type FeedCard = {
   slug: string;
   name: string;
   description: string | null;
+  coverUrl: string | null;
+  verified: boolean;
   scopes: LinkScope[];
   place: string | null;
   platforms: LinkType[];
@@ -78,8 +81,13 @@ export function FeedExplorer({ cards, points }: { cards: FeedCard[]; points: (Ma
             <li key={card.slug}>
               <Link
                 href={`/c/${card.slug}`}
-                className="flex h-full flex-col rounded-2xl border border-line bg-white p-5 transition hover:border-brand-500 hover:shadow-sm"
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:border-brand-500 hover:shadow-sm"
               >
+                {card.coverUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- founder-provided https cover
+                  <img src={card.coverUrl} alt="" referrerPolicy="no-referrer" loading="lazy" className="aspect-[3/1] w-full object-cover" />
+                ) : null}
+                <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap gap-1.5 text-xs">
                   {card.scopes.map((s) => (
                     <span key={s} className="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-700">
@@ -88,7 +96,10 @@ export function FeedExplorer({ cards, points }: { cards: FeedCard[]; points: (Ma
                   ))}
                   {card.place ? <span className="rounded-full bg-canvas px-2 py-0.5 text-muted">{card.place}</span> : null}
                 </div>
-                <h3 className="mt-3 font-semibold leading-snug">{card.name}</h3>
+                <h3 className="mt-3 flex items-center gap-1.5 font-semibold leading-snug">
+                  {card.name}
+                  {card.verified ? <VerifiedBadge size="sm" /> : null}
+                </h3>
                 {card.description ? <p className="mt-1 line-clamp-2 text-sm text-muted">{card.description}</p> : null}
                 <div className="mt-auto flex items-center justify-between pt-4">
                   <span className="flex gap-1" aria-label="Platformlar">
@@ -99,6 +110,7 @@ export function FeedExplorer({ cards, points }: { cards: FeedCard[]; points: (Ma
                     ))}
                   </span>
                   <span className="text-sm font-semibold text-brand-700">Katıl →</span>
+                </div>
                 </div>
               </Link>
             </li>

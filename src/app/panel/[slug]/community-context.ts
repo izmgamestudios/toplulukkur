@@ -18,7 +18,7 @@ export async function getCommunityContext(slug: string, subPath = '') {
 
   const { data: community } = await supabase
     .from('communities')
-    .select('id, slug, name, description, is_public')
+    .select('id, slug, name, description, is_public, cover_url, about, size_tier, waiver_text, consent_text, verified, is_official')
     .eq('slug', slug)
     .maybeSingle();
 
