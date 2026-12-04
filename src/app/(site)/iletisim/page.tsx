@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContentPage } from '@/components/content-page';
-import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { CONTACT_EMAIL, GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'İletişim' };
 
@@ -18,6 +18,12 @@ const CHANNELS = [
     body: 'Hafta içi gündüz saatlerinde arayabilirsin. Acil durumlarda önce 112’yi ara.',
     href: PHONE_TEL,
     cta: PHONE_DISPLAY,
+  },
+  {
+    title: 'Instagram',
+    body: 'Duyurular, topluluk hikâyeleri ve etkinlikler için takip et.',
+    href: INSTAGRAM_URL,
+    cta: '@toplulukkur',
   },
   {
     title: 'LinkedIn',

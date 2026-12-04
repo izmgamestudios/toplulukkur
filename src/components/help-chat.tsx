@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/nav/icon';
 import { FAQ, type FaqItem } from '@/lib/faq';
-import { CONTACT_EMAIL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 type Msg =
   | { from: 'bot'; text: string; faq?: FaqItem; links?: { href: string; label: string }[]; contact?: boolean }
@@ -44,7 +44,7 @@ const INTENTS: { words: string[]; text: string; links: { href: string; label: st
     ],
   },
   {
-    words: ['iletişim', 'ulaş', 'telefon', 'mail', 'e-posta', 'linkedin', 'yazmak', 'konuşmak', 'insan'],
+    words: ['iletişim', 'ulaş', 'telefon', 'mail', 'e-posta', 'linkedin', 'instagram', 'sosyal medya', 'yazmak', 'konuşmak', 'insan'],
     text: 'Bize doğrudan ulaşabilirsin:',
     links: [{ href: '/iletisim', label: 'İletişim sayfası' }],
     contact: true,
@@ -166,6 +166,12 @@ export function HelpChat() {
                         📞{' '}
                         <a className="font-semibold text-brand-700 underline" href={PHONE_TEL}>
                           {PHONE_DISPLAY}
+                        </a>
+                      </li>
+                      <li>
+                        📸{' '}
+                        <a className="font-semibold text-brand-700 underline" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                          @toplulukkur
                         </a>
                       </li>
                       <li>

@@ -1,5 +1,6 @@
 // src/lib/site.ts
 export const CONTACT_EMAIL = 'izmgamestudios@gmail.com';
+export const INSTAGRAM_URL = 'https://www.instagram.com/toplulukkur/';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/huseyin-bayer-izmgamestudios/';
 export const PHONE_DISPLAY = '0541 770 92 05';
 export const PHONE_TEL = 'tel:+905417709205';
