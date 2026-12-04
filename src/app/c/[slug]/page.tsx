@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { PublicLinkList, type PublicLink } from '@/components/public-link-list';
 import { SLUG_PATTERN } from '@/lib/domain';
 import { JOIN_SOURCES, joinUrl, qrSvg, type JoinSource } from '@/lib/qr';
+import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { formatDateTime } from '@/lib/time';
 import { JoinForm } from './join-form';
@@ -29,7 +30,7 @@ async function PublicCommunity({
   const query = await searchParams;
   const rawSource = Array.isArray(query.kaynak) ? query.kaynak[0] : query.kaynak;
   const source = JOIN_SOURCES.includes(rawSource as JoinSource) ? (rawSource as JoinSource) : undefined;
-  if (!SLUG_PATTERN.test(slug)) notFound();
+  if (!SLUG_PATTERN.test(slug) || !hasSupabaseEnv()) notFound();
 
   const supabase = await createSupabaseServerClient();
   const { data: community } = await supabase

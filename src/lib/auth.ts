@@ -1,6 +1,7 @@
 // src/lib/auth.ts
 import 'server-only';
 import { redirect } from 'next/navigation';
+import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export type CurrentUser = {
@@ -10,6 +11,7 @@ export type CurrentUser = {
 
 /** Data Access Layer: verifies the session against Supabase Auth and returns a narrow user. */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
+  if (!hasSupabaseEnv()) return null;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getClaims();
   const claims = data?.claims;

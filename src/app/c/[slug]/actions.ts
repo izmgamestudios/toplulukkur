@@ -3,6 +3,7 @@
 
 import { z } from 'zod';
 import { optionalPhoneSchema, slugSchema, type FormState } from '@/lib/domain';
+import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const joinSchema = z.object({
@@ -41,6 +42,8 @@ export async function submitJoinRequest(
   if (!parsed.success) {
     return { status: 'error', message: parsed.error.issues[0]?.message ?? 'Formu kontrol et.' };
   }
+
+  if (!hasSupabaseEnv()) return { status: 'error', message: 'Başvurular çok yakında açılıyor.' };
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.rpc('submit_join_request', {

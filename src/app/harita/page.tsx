@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import type { MapPoint } from '@/components/map/link-map';
 import { MapExplorer } from '@/components/map/map-explorer';
+import { SetupPending } from '@/components/setup-pending';
+import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
@@ -36,6 +38,7 @@ export default function MapPage() {
 }
 
 async function MapData() {
+  if (!hasSupabaseEnv()) return <SetupPending what="Topluluk haritası" />;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from('community_links')

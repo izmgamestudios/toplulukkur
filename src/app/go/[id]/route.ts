@@ -1,6 +1,7 @@
 // src/app/go/[id]/route.ts
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
+import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const idSchema = z.uuid();
@@ -14,7 +15,7 @@ export async function GET(request: NextRequest, { params }: RouteContext<'/go/[i
   const parsed = idSchema.safeParse(id);
   const notFoundUrl = new URL('/linkler?hata=bulunamadi', request.nextUrl.origin);
 
-  if (!parsed.success) {
+  if (!parsed.success || !hasSupabaseEnv()) {
     return NextResponse.redirect(notFoundUrl, 303);
   }
 

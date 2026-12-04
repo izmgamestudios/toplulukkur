@@ -2,6 +2,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { SLUG_PATTERN } from '@/lib/domain';
 import { joinUrl, qrPng, qrSvg } from '@/lib/qr';
+import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const ALLOWED_SIZES = new Set([256, 512, 1024, 2048]);
@@ -14,7 +15,7 @@ const ALLOWED_SIZES = new Set([256, 512, 1024, 2048]);
  */
 export async function GET(request: NextRequest, { params }: RouteContext<'/c/[slug]/qr'>) {
   const { slug } = await params;
-  if (!SLUG_PATTERN.test(slug)) {
+  if (!SLUG_PATTERN.test(slug) || !hasSupabaseEnv()) {
     return new NextResponse('Not found', { status: 404 });
   }
 

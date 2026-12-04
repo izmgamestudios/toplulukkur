@@ -5,6 +5,8 @@ import { Suspense } from 'react';
 import { PublicLinkList, type PublicLink } from '@/components/public-link-list';
 import type { LinkScope, LinkType } from '@/lib/database.types';
 import { COUNTRY_CODES, countryName, LINK_SCOPES, LINK_TYPE_KEYS, LINK_TYPES, SCOPE_LABELS } from '@/lib/links';
+import { SetupPending } from '@/components/setup-pending';
+import { hasSupabaseEnv } from '@/lib/env';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
@@ -41,6 +43,14 @@ async function Directory({ searchParams }: { searchParams: PageProps<'/linkler'>
   const scope = LINK_SCOPES.includes(scopeParam as LinkScope) ? (scopeParam as LinkScope) : undefined;
   const country = countryParam && /^[A-Z]{2}$/.test(countryParam) ? countryParam : undefined;
   const city = cityParam && cityParam.length >= 2 ? cityParam : undefined;
+
+  if (!hasSupabaseEnv()) {
+    return (
+      <div className="mt-8">
+        <SetupPending what="Onaylı topluluk linkleri" />
+      </div>
+    );
+  }
 
   const supabase = await createSupabaseServerClient();
   let query = supabase
