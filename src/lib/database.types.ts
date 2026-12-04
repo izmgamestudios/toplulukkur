@@ -2,6 +2,8 @@
 // Hand-written to match supabase/migrations. Regenerate with:
 //   npx supabase gen types typescript --project-id <id> > src/lib/database.types.ts
 
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
 export type MemberRole = 'owner' | 'admin' | 'moderator' | 'member';
 
 export type LifecycleStage =
@@ -354,6 +356,31 @@ export type Database = {
       resolve_link: {
         Args: { p_link: string };
         Returns: string | null;
+      };
+      admin_overview: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
+      admin_communities: {
+        Args: { p_limit?: number };
+        Returns: {
+          id: string;
+          slug: string;
+          name: string;
+          is_public: boolean;
+          created_at: string;
+          owner_email: string | null;
+          members: number;
+          contacts: number;
+          events: number;
+          links_approved: number;
+          links_pending: number;
+          xp: number;
+        }[];
+      };
+      admin_set_community_visibility: {
+        Args: { p_community: string; p_public: boolean };
+        Returns: undefined;
       };
     };
     Enums: {

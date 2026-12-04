@@ -35,6 +35,7 @@ async function PanelContent() {
   }
 
   const items = (memberships ?? []).filter((m) => m.communities !== null);
+  const { data: isAdmin } = await supabase.rpc('is_platform_admin');
   const ownsCommunity = items.some((m) => m.role === 'owner');
 
   return (
@@ -44,11 +45,18 @@ async function PanelContent() {
           <h1 className="text-3xl font-bold tracking-tight">Kurucu paneli</h1>
           <p className="mt-1 text-muted">{user.email}</p>
         </div>
+        <div className="flex items-center gap-2">
+          {isAdmin ? (
+            <Link href="/yonetim" className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-black">
+              Yönetim paneli
+            </Link>
+          ) : null}
         <form action={signOut}>
           <button type="submit" className="rounded-xl border border-line bg-white px-4 py-2 text-sm hover:bg-canvas">
             Çıkış yap
           </button>
         </form>
+        </div>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">

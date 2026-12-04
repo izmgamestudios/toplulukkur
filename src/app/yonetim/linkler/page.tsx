@@ -1,13 +1,12 @@
 // src/app/yonetim/linkler/page.tsx
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { LinkTypeBadge, LocationLabel, StatusBadge } from '@/components/link-badge';
-import { requireUser } from '@/lib/auth';
 import type { LinkStatus } from '@/lib/database.types';
 import { LINK_TYPES, STATUS_LABELS } from '@/lib/links';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireAdmin } from '../admin-context';
+import { AdminHeader } from '../admin-nav';
 import { reviewLink } from './actions';
 
 export const metadata: Metadata = { title: 'Link onayları', robots: { index: false } };
@@ -25,12 +24,7 @@ export default function AdminLinksPage({ searchParams }: PageProps<'/yonetim/lin
 }
 
 async function AdminLinks({ searchParams }: { searchParams: PageProps<'/yonetim/linkler'>['searchParams'] }) {
-  await requireUser('/yonetim/linkler');
-  const supabase = await createSupabaseServerClient();
-
-  const { data: isAdmin } = await supabase.rpc('is_platform_admin');
-  // Hide the page entirely from non-admins.
-  if (!isAdmin) notFound();
+  const { user, supabase } = await requireAdmin('/yonetim/linkler');
 
   const params = await searchParams;
   const rawStatus = Array.isArray(params.durum) ? params.durum[0] : params.durum;
@@ -47,8 +41,8 @@ async function AdminLinks({ searchParams }: { searchParams: PageProps<'/yonetim/
 
   return (
     <>
-      <h1 className="text-3xl font-bold tracking-tight">Link onayları</h1>
-      <p className="mt-1 text-muted">
+      <AdminHeader active="linkler" email={user.email} />
+      <p className="mt-6 text-muted">
         Her linki açıp kontrol et: platform doğru mu, davet geçerli mi, içerik topluluk kurallarına uygun mu?
       </p>
 

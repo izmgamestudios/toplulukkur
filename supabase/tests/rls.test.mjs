@@ -10,7 +10,7 @@ const ex = (s) => db.exec(s);
 await ex(`
 create role anon nologin; create role authenticated nologin;
 create schema auth;
-create table auth.users (id uuid primary key, email text);
+create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
@@ -146,4 +146,27 @@ await as('anon',null,()=>q(`select submit_join_request('sakarya-yazilim','Hacker
 const tags=(await as('authenticated',A,()=>q(`select email, tags from contacts where email in ('qr@x.com','hk@x.com') order by email`))).rows;
 check('qr source tag stored', tags.find(r=>r.email==='qr@x.com')?.tags.includes('qr'));
 check('unknown source tag ignored', JSON.stringify(tags.find(r=>r.email==='hk@x.com')?.tags)==='["katilim-formu"]');
+
+// ---------------- Admin dashboard ----------------
+const BOSS='55555555-5555-5555-5555-555555555555', FAKE='66666666-6666-6666-6666-666666666666';
+await ex(`insert into auth.users (id,email) values ('${FAKE}','IZMGAMESTUDIOS@gmail.com')`);
+check('unverified admin e-mail is NOT admin', (await q(`select count(*)::int n from platform_admins where user_id='${FAKE}'`)).rows[0].n===0);
+await ex(`insert into auth.users (id,email,email_confirmed_at) values ('${BOSS}','izmgamestudios@gmail.com', now())`);
+check('verified admin e-mail auto-granted', (await q(`select count(*)::int n from platform_admins where user_id='${BOSS}'`)).rows[0].n===1);
+await ex(`update auth.users set email_confirmed_at = now() where id='${FAKE}'`);
+check('admin granted when e-mail gets verified', (await q(`select count(*)::int n from platform_admins where user_id='${FAKE}'`)).rows[0].n===1);
+check('non-admin admin_overview denied', await as('authenticated',A,()=>expectErr(()=>q(`select admin_overview()`),/not_platform_admin/)));
+check('anon admin_overview denied', await as('anon',null,()=>expectErr(()=>q(`select admin_overview()`),/permission denied/)));
+const ov=(await as('authenticated',BOSS,()=>q(`select admin_overview() o`))).rows[0].o;
+check('overview counts all communities', ov.communities_total===2 && ov.contacts_total>=4 && Array.isArray(ov.weekly) && ov.weekly.length===8);
+check('overview stage funnel', typeof ov.contacts_by_stage==='object' && Object.keys(ov.contacts_by_stage).length>0);
+const rows=(await as('authenticated',BOSS,()=>q(`select * from admin_communities()`))).rows;
+check('admin_communities lists owners', rows.length===2 && rows.some(r=>r.owner_email==='a@x.com'));
+check('non-admin admin_communities denied', await as('authenticated',A,()=>expectErr(()=>q(`select * from admin_communities()`),/not_platform_admin/)));
+await as('authenticated',BOSS,()=>q(`select admin_set_community_visibility($1,false)`,[cid]));
+check('admin hid community', (await as('anon',null,()=>q(`select count(*)::int n from communities where id=$1`,[cid]))).rows[0].n===0);
+check('hidden community join blocked', await as('anon',null,()=>expectErr(()=>q(`select submit_join_request('sakarya-yazilim','X Y','xy@x.com',null,true)`),/community_not_found/)));
+check('non-admin visibility change denied', await as('authenticated',A,()=>expectErr(()=>q(`select admin_set_community_visibility($1,true)`,[cid]),/not_platform_admin/)));
+await as('authenticated',BOSS,()=>q(`select admin_set_community_visibility($1,true)`,[cid]));
+check('admin_emails table not readable by users', (await as('authenticated',A,()=>q(`select count(*)::int n from platform_admin_emails`))).rows[0].n===0);
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);
