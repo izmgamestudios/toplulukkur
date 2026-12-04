@@ -72,3 +72,13 @@ export function getPublicEnv(): PublicEnv {
   cached = parsed.data;
   return cached;
 }
+
+/**
+ * Server-only secret that lets the app resolve a username to its sign-in e-mail
+ * (see resolve_login_email in the accounts migration). Optional: without it, members sign in with
+ * their e-mail address only. Never expose through NEXT_PUBLIC_*.
+ */
+export function getLoginLookupSecret(): string | null {
+  const value = readEnv('LOGIN_LOOKUP_SECRET');
+  return value && value.length >= 24 ? value : null;
+}

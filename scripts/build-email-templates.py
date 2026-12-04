@@ -103,12 +103,12 @@ TEMPLATES = {
         details=SECURITY,
     ),
     "recovery": dict(
-        title="Topluluk Kur hesap kurtarma",
-        preheader="Hesabına yeniden erişmek için bağlantın.",
-        heading="Hesabına yeniden eriş",
-        intro=p("Hesabına erişim için bir istek aldık. Aşağıdaki düğmeyle güvenli şekilde giriş yapabilirsin."),
-        cta="Hesabıma eriş",
-        link=link("recovery", "/panel/hesap"),
+        title="Topluluk Kur şifre yenileme",
+        preheader="Yeni şifreni belirlemek için bağlantın.",
+        heading="Şifreni yenile",
+        intro=p("Hesabın için şifre yenileme isteği aldık. Aşağıdaki düğmeyle yeni şifreni belirleyebilirsin. Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin; şifren değişmez."),
+        cta="Yeni şifre belirle",
+        link=link("recovery", "/sifre-yenile"),
         details=SECURITY,
     ),
     "email_change": dict(

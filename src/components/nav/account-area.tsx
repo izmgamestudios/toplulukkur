@@ -58,7 +58,10 @@ export function GuestActions() {
   return (
     <div className="flex items-center gap-2">
       <Link href="/giris" className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-ink">
-        Giriş yap
+        Üye girişi
+      </Link>
+      <Link href="/giris?sekme=kayit" className="hidden rounded-lg border border-line px-3 py-2 text-sm font-semibold hover:bg-canvas sm:inline-block">
+        Kayıt ol
       </Link>
       <CoreActions />
     </div>

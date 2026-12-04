@@ -160,6 +160,12 @@ export type Database = {
   };
   public: {
     Tables: {
+      user_accounts: {
+        Row: UserAccountRow;
+        Insert: never;
+        Update: { display_name?: string | null };
+        Relationships: [];
+      };
       communities: {
         Row: CommunityRow;
         Insert: {
@@ -481,6 +487,10 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      username_available: { Args: { p_username: string }; Returns: boolean };
+      set_username: { Args: { p_username: string }; Returns: string };
+      resolve_login_email: { Args: { p_identifier: string; p_secret: string }; Returns: string | null };
+      my_account_suspended: { Args: Record<string, never>; Returns: boolean };
       create_community: {
         Args: { p_name: string; p_slug: string; p_description?: string | null };
         Returns: CommunityRow;
@@ -606,4 +616,14 @@ export type Database = {
     };
     CompositeTypes: { [_ in never]: never };
   };
+};
+
+export type UserAccountRow = {
+  user_id: string;
+  username: string | null;
+  display_name: string | null;
+  suspended_at: string | null;
+  suspended_reason: string | null;
+  created_at: string;
+  updated_at: string;
 };

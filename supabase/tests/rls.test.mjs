@@ -10,7 +10,7 @@ const ex = (s) => db.exec(s);
 await ex(`
 create role anon nologin; create role authenticated nologin;
 create schema auth;
-create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
+create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz, raw_user_meta_data jsonb);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
@@ -281,4 +281,39 @@ check('admin notified of report', (await as('authenticated',BOSS,()=>q(`select c
 check('community coords must be paired', await as('authenticated',A,()=>expectErr(()=>q(`update communities set lat=40.7 where id=$1`,[cid]),/check constraint/)));
 check('owner sets location', (await as('authenticated',A,()=>q(`update communities set city='Sakarya', country_code='TR', lat=40.78, lng=30.40 where id=$1 returning city`,[cid]))).rows[0].city==='Sakarya');
 check('admin_communities exposes approval', (await as('authenticated',ROOT,()=>q(`select approval_status from admin_communities() where slug='sakarya-yazilim'`))).rows[0]?.approval_status==='approved');
+
+// ---- accounts + password login (20261205010000) ----
+const U1='55555555-5555-5555-5555-555555555551', U2='55555555-5555-5555-5555-555555555552', U3='55555555-5555-5555-5555-555555555553';
+await ex(`insert into auth.users (id,email,raw_user_meta_data) values
+  ('${U1}','ayse@x.com','{"username":"Ayse.K","display_name":"Ayşe K"}'),
+  ('${U2}','dup@x.com','{"username":"ayse.k"}'),
+  ('${U3}','adm@x.com','{"username":"admin"}')`);
+const acc=async(id)=>(await q(`select username, display_name from user_accounts where user_id='${id}'`)).rows[0];
+check('signup trigger stores normalized username', (await acc(U1)).username==='ayse.k' && (await acc(U1)).display_name==='Ayşe K');
+check('duplicate username dropped, account still created', (await acc(U2)).username===null);
+check('reserved username dropped', (await acc(U3)).username===null);
+check('existing users backfilled', (await q(`select count(*)::int n from user_accounts where user_id='${A}'`)).rows[0].n===1);
+check('anon can check availability', (await as('anon',null,()=>q(`select username_available('yeni_uye') a, username_available('ayse.k') b, username_available('x') c`))).rows[0].a===true);
+const av=(await as('anon',null,()=>q(`select username_available('ayse.k') b, username_available('x') c, username_available('Admin') d`))).rows[0];
+check('taken / too short / reserved not available', av.b===false && av.c===false && av.d===false);
+check('anon sees no accounts', (await as('anon',null,()=>q(`select count(*)::int n from user_accounts`))).rows[0].n===0);
+check('member cannot insert account rows', await as('authenticated',U2,()=>expectErr(()=>q(`insert into user_accounts(user_id) values ('${B}')`),/permission denied|row-level security/)));
+check('member reads only own account', (await as('authenticated',U2,()=>q(`select count(*)::int n from user_accounts`))).rows[0].n===1);
+check('member sets username', (await as('authenticated',U2,()=>q(`select set_username('Dup_Uye') u`))).rows[0].u==='dup_uye');
+check('taken username rejected', await as('authenticated',U2,()=>expectErr(()=>q(`select set_username('ayse.k')`),/username_taken/)));
+check('invalid username rejected', await as('authenticated',U2,()=>expectErr(()=>q(`select set_username('a b')`),/username_invalid/)));
+check('reserved username rejected', await as('authenticated',U2,()=>expectErr(()=>q(`select set_username('destek')`),/username_reserved/)));
+check('member cannot write username column directly', await as('authenticated',U2,()=>expectErr(()=>q(`update user_accounts set username='hack' where user_id='${U2}'`),/permission denied/)));
+check('member cannot unsuspend/suspend directly', await as('authenticated',U2,()=>expectErr(()=>q(`update user_accounts set suspended_at=now() where user_id='${U2}'`),/permission denied/)));
+check('member can edit own display name', (await as('authenticated',U2,()=>q(`update user_accounts set display_name='Yeni Ad' where user_id='${U2}' returning display_name`))).rows[0].display_name==='Yeni Ad');
+check('lookup returns null without configured secret', (await as('anon',null,()=>q(`select resolve_login_email('ayse.k','whatever') e`))).rows[0].e===null);
+await ex(`insert into private.app_secrets(name,hash) values ('login_lookup', encode(sha256(convert_to('s3cret-test','UTF8')),'hex'))`);
+check('lookup with wrong secret returns null', (await as('anon',null,()=>q(`select resolve_login_email('ayse.k','nope') e`))).rows[0].e===null);
+check('lookup with secret resolves username (case-insensitive)', (await as('anon',null,()=>q(`select resolve_login_email(' AYSE.K ','s3cret-test') e`))).rows[0].e==='ayse@x.com');
+check('lookup unknown username returns null', (await as('anon',null,()=>q(`select resolve_login_email('yok','s3cret-test') e`))).rows[0].e===null);
+check('anon cannot read secrets', await as('anon',null,()=>expectErr(()=>q(`select * from private.app_secrets`),/permission denied/)));
+await ex(`update user_accounts set suspended_at=now() where user_id='${U1}'`);
+check('suspended account does not resolve', (await as('anon',null,()=>q(`select resolve_login_email('ayse.k','s3cret-test') e`))).rows[0].e===null);
+check('suspended flag visible to the member', (await as('authenticated',U1,()=>q(`select my_account_suspended() s`))).rows[0].s===true);
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);
