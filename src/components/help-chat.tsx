@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/nav/icon';
 import { FAQ, type FaqItem } from '@/lib/faq';
-import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_PAGE_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 type Msg =
   | { from: 'bot'; text: string; faq?: FaqItem; links?: { href: string; label: string }[]; contact?: boolean }
@@ -183,7 +183,13 @@ export function HelpChat() {
                       <li>
                         💼{' '}
                         <a className="font-semibold text-brand-700 underline" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                          LinkedIn
+                          LinkedIn (kurucu)
+                        </a>
+                      </li>
+                      <li>
+                        🏢{' '}
+                        <a className="font-semibold text-brand-700 underline" href={LINKEDIN_PAGE_URL} target="_blank" rel="noopener noreferrer">
+                          LinkedIn sayfası
                         </a>
                       </li>
                     </ul>

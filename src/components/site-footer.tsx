@@ -1,6 +1,6 @@
 // src/components/site-footer.tsx
 import Link from 'next/link';
-import { CONTACT_EMAIL, FACEBOOK_URL, GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { CONTACT_EMAIL, FACEBOOK_URL, GITHUB_URL, INSTAGRAM_URL, LINKEDIN_PAGE_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 import { FOOTER_LINKS } from '@/lib/navigation';
 
 export function SiteFooter() {
@@ -35,6 +35,10 @@ export function SiteFooter() {
           ·{' '}
           <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
             Facebook
+          </a>{' '}
+          ·{' '}
+          <a href={LINKEDIN_PAGE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+            LinkedIn sayfası
           </a>{' '}
           ·{' '}
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
