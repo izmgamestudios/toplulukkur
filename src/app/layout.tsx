@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { BottomNav, BottomNavFallback } from '@/components/nav/bottom-nav';
-import { MegaMenu } from '@/components/nav/mega-menu';
+import { TopNav, TopNavFallback } from '@/components/nav/top-nav';
 import { SiteFooter } from '@/components/site-footer';
 import './globals.css';
 
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         >
           İçeriğe geç
         </a>
-        <header className="relative z-40 border-b border-line bg-white">
+        <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
             <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
               <span
@@ -45,16 +45,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               Topluluk Kur
             </Link>
             <nav aria-label="Ana menü" className="flex-1">
-              <MegaMenu />
+              <Suspense fallback={<TopNavFallback />}>
+                <TopNav />
+              </Suspense>
             </nav>
-            <div className="flex items-center gap-2 text-sm">
-              <Link href="/panel" className="hidden rounded-lg px-3 py-2 hover:bg-canvas md:inline-block">
-                Panel
-              </Link>
-              <Link href="/giris" className="rounded-lg bg-ink px-3 py-2 font-medium text-white hover:bg-black">
-                Giriş yap
-              </Link>
-            </div>
+            <Link href="/panel" className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+              Topluluğunu kur
+            </Link>
           </div>
         </header>
         <div id="icerik" className="flex-1">

@@ -27,7 +27,9 @@ Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katıl
 | `/go/[id]` takipli yönlendirme (yalnızca onaylı linkler, günlük tıklama sayımı, open redirect yok) | ✅ |
 | QR katılım linki (PNG/SVG indir), QR'dan gelenler `qr` etiketiyle; WhatsApp/Telegram/LinkedIn paylaşımı | ✅ |
 | OpenStreetMap haritası (`/harita`, Leaflet) + yerel link eklerken haritada konum seçme | ✅ |
-| Mega menü (masaüstü), alt menü + menü çekmecesi (mobil), footer | ✅ |
+| Sade navigasyon: 3 link + "Topluluğunu kur" (masaüstü), 4 sekmeli alt menü (mobil), tek satır footer | ✅ |
+| Ana sayfa: harita + Yerel / Ulusal / Uluslararası filtreli topluluk kartları (filtre haritayı da süzer) | ✅ |
+| Yönetim paneli `/yonetim` (platform admini: `platform_admin_emails`, doğrulanmış e-posta ile otomatik) | ✅ |
 | Hakkımızda, Emeği geçenler, SSS, İletişim, KVKK aydınlatma (taslak) sayfaları | ✅ |
 | Rozetler, kohort lig tablosu, mentor eşleştirme | ⏳ Sprint 4 |
 | Planlar, iyzico tahsilat, komisyon | ⏳ Sprint 5 |
