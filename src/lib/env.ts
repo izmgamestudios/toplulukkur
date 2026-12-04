@@ -21,9 +21,36 @@ function readEnv(name: string): string | undefined {
   return value && value.trim() !== '' ? value.trim() : undefined;
 }
 
-/** True when Supabase is configured; lets the proxy and pages degrade gracefully before setup. */
+function parsePublicEnv() {
+  return publicEnvSchema.safeParse({
+    supabaseUrl: readEnv('NEXT_PUBLIC_SUPABASE_URL'),
+    supabaseKey: readEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY') ?? readEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY'),
+    siteUrl: readEnv('NEXT_PUBLIC_SITE_URL') ?? 'http://localhost:3000',
+  });
+}
+
+let warned = false;
+
+/**
+ * True only when Supabase env is present AND valid. A half-filled or placeholder value (e.g. "…")
+ * must degrade to the "setup pending" mode instead of crashing every request and failing the healthcheck.
+ */
 export function hasSupabaseEnv(): boolean {
-  return Boolean(readEnv('NEXT_PUBLIC_SUPABASE_URL') && (readEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY') ?? readEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY')));
+  if (cached) return true;
+  const parsed = parsePublicEnv();
+  if (!parsed.success && !warned && supabaseEnvStatus() === 'invalid') {
+    warned = true;
+    console.warn(`[env] Supabase env is set but invalid; running in setup mode.\n${z.prettifyError(parsed.error)}`);
+  }
+  return parsed.success;
+}
+
+/** For /api/health: never exposes values, only whether they are missing, invalid or usable. */
+export function supabaseEnvStatus(): 'configured' | 'invalid' | 'missing' {
+  const anySet =
+    readEnv('NEXT_PUBLIC_SUPABASE_URL') ?? readEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY') ?? readEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY');
+  if (!anySet) return 'missing';
+  return parsePublicEnv().success ? 'configured' : 'invalid';
 }
 
 /**
@@ -34,11 +61,7 @@ export function hasSupabaseEnv(): boolean {
 export function getPublicEnv(): PublicEnv {
   if (cached) return cached;
 
-  const parsed = publicEnvSchema.safeParse({
-    supabaseUrl: readEnv('NEXT_PUBLIC_SUPABASE_URL'),
-    supabaseKey: readEnv('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY') ?? readEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY'),
-    siteUrl: readEnv('NEXT_PUBLIC_SITE_URL') ?? 'http://localhost:3000',
-  });
+  const parsed = parsePublicEnv();
 
   if (!parsed.success) {
     throw new Error(
