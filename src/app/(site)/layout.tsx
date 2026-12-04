@@ -6,6 +6,7 @@ import { BottomNav, BottomNavFallback } from '@/components/nav/bottom-nav';
 import { MegaMenu } from '@/components/nav/mega-menu';
 import { MegaMenuData } from '@/components/nav/mega-menu-data';
 import { TopNav, TopNavFallback } from '@/components/nav/top-nav';
+import { HelpChat } from '@/components/help-chat';
 import { SiteFooter } from '@/components/site-footer';
 import { DEFAULT_NAV_ITEMS } from '@/lib/navigation';
 
@@ -43,6 +44,7 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
         {children}
       </div>
       <SiteFooter />
+      <HelpChat />
       <Suspense fallback={<BottomNavFallback />}>
         <BottomNav />
       </Suspense>

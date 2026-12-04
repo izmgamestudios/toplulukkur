@@ -22,6 +22,7 @@ export async function AccountArea() {
 
   return (
     <div className="flex items-center gap-2">
+      <CoreActions />
       <NotificationBell
         unread={unread}
         items={items.map((n) => ({
@@ -39,15 +40,27 @@ export async function AccountArea() {
   );
 }
 
+/** The two core actions, always visible on desktop: join an existing community or found your own. */
+function CoreActions() {
+  return (
+    <div className="hidden items-center gap-2 md:flex">
+      <Link href="/linkler" className="rounded-lg border-2 border-brand-600 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:bg-brand-50">
+        Topluluğa katıl
+      </Link>
+      <Link href="/panel#topluluk-kur" className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+        + Topluluk Kur
+      </Link>
+    </div>
+  );
+}
+
 export function GuestActions() {
   return (
     <div className="flex items-center gap-2">
-      <Link href="/giris" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-ink sm:block">
+      <Link href="/giris" className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:text-ink">
         Giriş yap
       </Link>
-      <Link href="/panel" className="rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white hover:bg-brand-700">
-        Topluluğunu kur
-      </Link>
+      <CoreActions />
     </div>
   );
 }

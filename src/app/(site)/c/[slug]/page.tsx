@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { LinkTypeBadge, LocationLabel } from '@/components/link-badge';
+import { EditDock } from '@/components/edit-dock';
 import { VerifiedBadge } from '@/components/verified-badge';
 import { getCurrentUser } from '@/lib/auth';
 import type { LinkScope, LinkType } from '@/lib/database.types';
@@ -58,7 +59,7 @@ async function PublicCommunity({
 
   const user = await getCurrentUser();
   const nowIso = new Date().toISOString();
-  const [linksResult, eventsResult, postsResult, membersResult, membershipResult] = await Promise.all([
+  const [linksResult, eventsResult, postsResult, membersResult, membershipResult, adminResult] = await Promise.all([
     supabase
       .from('community_links')
       .select('id, type, title, scope, country_code, city')
@@ -82,6 +83,7 @@ async function PublicCommunity({
     user
       ? supabase.from('community_members').select('role').eq('community_id', community.id).eq('user_id', user.id).maybeSingle()
       : Promise.resolve({ data: null }),
+    user ? supabase.rpc('is_platform_admin') : Promise.resolve({ data: false }),
   ]);
 
   const links = (linksResult.data ?? []).sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type));
@@ -91,11 +93,14 @@ async function PublicCommunity({
   const videos = posts.filter((p) => p.kind === 'video' && p.media_url);
   const texts = posts.filter((p) => p.kind === 'text');
   const role = membershipResult.data?.role ?? null;
+  const isPlatformAdmin = adminResult.data === true;
+  const canEdit = isPlatformAdmin || role === 'owner' || role === 'admin' || role === 'moderator';
   const svg = await qrSvg(joinUrl(community.slug, 'qr'));
   const leave = leaveAsMember.bind(null, community.slug);
 
   return (
     <article>
+      {canEdit ? <EditDock slug={community.slug} roleLabel={role ? ROLE_LABELS[role] : 'Platform admini'} /> : null}
       <header className="overflow-hidden rounded-3xl border border-line bg-white">
         {community.cover_url ? (
           // eslint-disable-next-line @next/next/no-img-element -- founder-provided https cover; no optimizer allowlist

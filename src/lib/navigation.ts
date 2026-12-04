@@ -29,26 +29,33 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
   { id: 'd4', group_label: 'Keşfet', title: 'Uluslararası', description: 'Sınır tanımayan topluluklar', href: '/linkler?kapsam=international', icon: 'globe', image_url: null },
   { id: 'd5', group_label: 'Öğren', title: 'Sivil toplum raporu', description: 'Dernek, vakıf ve STK verileri', href: '/raporlar', icon: 'chart', image_url: null },
   { id: 'd6', group_label: 'Öğren', title: 'Nasıl çalışır?', description: 'Kurucu Kampı ve seviyeler', href: '/hakkimizda', icon: 'book', image_url: null },
+  { id: 'd8', group_label: 'Girişimler', title: 'Müşteri topluluğu', description: 'Satış sonrası destek ve sadakat', href: '/girisimler', icon: 'heart', image_url: null },
+  { id: 'd9', group_label: 'Öğren', title: 'Açık STK verisi', description: 'Dernek ve vakıf listesi (MIT)', href: '/acik-veri', icon: 'globe', image_url: null },
   { id: 'd7', group_label: 'Öğren', title: 'Sık sorulan sorular', description: 'Linkler, QR, KVKK', href: '/sss', icon: 'star', image_url: null },
 ];
 
 /** Primary links next to the mega menu (kept short on purpose). */
 export const NAV_LINKS = [
   { href: '/harita', label: 'Harita' },
+  { href: '/girisimler', label: 'Girişimler' },
   { href: '/raporlar', label: 'Raporlar' },
 ] as const;
 
+/** Mobile bottom bar: the two core actions (Katıl, Kur) sit in the middle; Kur is the raised primary. */
 export const BOTTOM_NAV = [
   { href: '/', label: 'Keşfet', icon: 'compass' },
+  { href: '/linkler', label: 'Katıl', icon: 'heart', emphasis: 'join' },
+  { href: '/panel#topluluk-kur', label: 'Kur', icon: 'users', emphasis: 'primary' },
   { href: '/harita', label: 'Harita', icon: 'map' },
-  { href: '/raporlar', label: 'Raporlar', icon: 'chart' },
   { href: '/panel', label: 'Panel', icon: 'grid' },
-] as const satisfies readonly { href: string; label: string; icon: IconName }[];
+] as const satisfies readonly { href: string; label: string; icon: IconName; emphasis?: 'join' | 'primary' }[];
 
 export const FOOTER_LINKS = [
   { href: '/hakkimizda', label: 'Hakkımızda' },
   { href: '/sss', label: 'SSS' },
   { href: '/linkler', label: 'Topluluğa katıl' },
+  { href: '/girisimler', label: 'Girişimler' },
+  { href: '/acik-veri', label: 'Açık veri' },
   { href: '/kurallar', label: 'Kurallar ve destek' },
   { href: '/sikayet', label: 'Şikayet et' },
   { href: '/iletisim', label: 'İletişim' },

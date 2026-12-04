@@ -14,7 +14,7 @@ export async function HomeFeed() {
 
   const supabase = await createSupabaseServerClient();
   const [communitiesResult, linksResult] = await Promise.all([
-    supabase.from('communities').select('id, slug, name, description, cover_url, verified, city, country_code, lat, lng, created_at').eq('is_public', true).order('created_at', { ascending: false }).limit(60),
+    supabase.from('communities').select('id, slug, name, description, cover_url, verified, is_official, city, country_code, lat, lng, created_at').eq('is_public', true).order('is_official').order('created_at', { ascending: false }).limit(60),
     supabase.from('community_links').select('id, community_id, type, title, scope, country_code, city, lat, lng').eq('status', 'approved').limit(500),
   ]);
 

@@ -43,6 +43,9 @@ Topluluk Kur, topluluk kurmayı öğreten bir topluluk ekosistemidir. Her katıl
 | Bildirimler (zil): yeni başvuru, yeni üye, onay/ret, link onayı, etkinlik, şikayet; rol bazlı | ✅ |
 | Header profil menüsü (Panel, Yönetim, Bildirimler, Hesap ayarları, Çıkış) | ✅ |
 | Topluluk konumu → haritada tüm topluluklar; "Topluluğa katıl"da resmi toplulukların kanalları ikonlu | ✅ |
+| Açık STK envanteri (`acik-veri/`, MIT): 78 kuruluş + 11 topluluk, Wikidata (CC0) zenginleştirme, `/acik-veri` | ✅ |
+| Topluluk sayfasında yöneticiye sol alt "Düzenle / Yeni ekle" menüsü; sağ altta SSS/iletişim asistanı | ✅ |
+| `/girisimler`: ürün/hizmet satan girişimler için müşteri topluluğu vizyonu | ✅ |
 | Türkçe e-posta şablonları (`public/email/*.html`, `npm run email:build`), cihazdan bağımsız `/auth/confirm` | ✅ |
 | Rozetler, kohort lig tablosu, mentor eşleştirme | ⏳ Sprint 4 |
 | Planlar, iyzico tahsilat, komisyon | ⏳ Sprint 5 |
@@ -132,3 +135,5 @@ Referer and forbids heavy traffic. For production set `NEXT_PUBLIC_MAP_TILE_URL`
 ## Lisans
 
 © IZM Game Studios. Tüm hakları saklıdır (lisans kararı verilene kadar).
+
+İstisna: [`acik-veri/`](acik-veri/) klasörü (STK envanteri ve betikleri) [MIT lisanslıdır](acik-veri/LICENSE). Topluluk Kur kâr amacı gütmeyen bir oluşumdur.

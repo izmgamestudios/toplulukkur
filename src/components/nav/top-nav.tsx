@@ -16,7 +16,7 @@ export function TopNavFallback() {
 
 function TopNavView({ pathname }: { pathname: string | null }) {
   return (
-    <ul className="hidden items-center gap-1 md:flex">
+    <ul className="hidden items-center gap-1 lg:flex">
       {NAV_LINKS.map((link) => {
         const active = pathname !== null && isActivePath(pathname, link.href);
         return (

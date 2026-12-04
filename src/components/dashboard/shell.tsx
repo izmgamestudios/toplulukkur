@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { signOut } from '@/app/actions';
+import { HelpChat } from '@/components/help-chat';
 import { Icon } from '@/components/nav/icon';
 import type { IconName } from '@/lib/navigation';
 
@@ -180,6 +181,7 @@ export function DashboardShell({
         ) : null}
         <main className="min-w-0 px-4 py-6 md:px-8">{children}</main>
       </div>
+      <HelpChat />
     </div>
   );
 }

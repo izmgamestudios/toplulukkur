@@ -182,7 +182,7 @@ async function PanelContent() {
           ) : null}
         </div>
 
-        <aside className="h-fit rounded-2xl border border-line bg-white p-6">
+        <aside id="topluluk-kur" className="h-fit scroll-mt-20 rounded-2xl border border-line bg-white p-6">
           {ownsCommunity ? (
             <>
               <h2 className="text-lg font-semibold">Ücretsiz plan</h2>

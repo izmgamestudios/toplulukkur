@@ -1,8 +1,8 @@
-// src/app/iletisim/page.tsx
+// src/app/(site)/iletisim/page.tsx
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContentPage } from '@/components/content-page';
-import { CONTACT_EMAIL, GITHUB_URL } from '@/lib/site';
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'İletişim' };
 
@@ -12,6 +12,18 @@ const CHANNELS = [
     body: 'Pilot kohort başvurusu, iş birliği ve basın için.',
     href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Topluluk Kur')}`,
     cta: CONTACT_EMAIL,
+  },
+  {
+    title: 'Telefon',
+    body: 'Hafta içi gündüz saatlerinde arayabilirsin. Acil durumlarda önce 112’yi ara.',
+    href: PHONE_TEL,
+    cta: PHONE_DISPLAY,
+  },
+  {
+    title: 'LinkedIn',
+    body: 'Kurucu Hüseyin Bayer ile iş birliği ve gönüllülük için bağlantı kur.',
+    href: LINKEDIN_URL,
+    cta: 'linkedin.com/in/huseyin-bayer-izmgamestudios',
   },
   {
     title: 'Hata bildirimi ve öneri',
@@ -24,6 +36,9 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <ContentPage title="İletişim" lead="Sorun, önerin ya da pilot kohorta katılmak mı istiyorsun? Bize yaz.">
+      <p className="rounded-2xl border border-brand-100 bg-brand-50 p-4 text-sm">
+        <strong>{NONPROFIT_NOTE}</strong> Topluluklar adına para veya bağış toplamayız; gönüllü emekle ve açık kaynakla ilerliyoruz.
+      </p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {CHANNELS.map((channel) => (
           <li key={channel.title} className="rounded-2xl border border-line bg-white p-5">

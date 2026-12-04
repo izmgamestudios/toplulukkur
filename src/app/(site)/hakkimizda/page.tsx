@@ -1,4 +1,4 @@
-// src/app/hakkimizda/page.tsx
+// src/app/(site)/hakkimizda/page.tsx
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContentPage } from '@/components/content-page';
@@ -25,6 +25,17 @@ export default function AboutPage() {
         Birçok insan bir topluluk kurmak ister: bir meslek grubu, bir mahalle buluşması, bir öğrenme çevresi ya da
         müşterileriyle bağ kuran bir marka. Bilgi çok, ama uygulama yalnız yapılınca yarıda kalıyor. Topluluk Kur bu
         boşluğu kapatmak için var: eğitimi, aracı ve mentorluğu tek bir yerde birleştirir.
+      </p>
+      <p>
+        <strong>Topluluk Kur kâr amacı gütmeyen bir oluşumdur.</strong> Gönüllü emekle ve açık kaynakla ilerler; dernek ve
+        vakıf envanterimizi herkesin kullanabilmesi için <Link href="/acik-veri">açık veri</Link> olarak paylaşırız.
+      </p>
+      <h2>Girişimler için: müşterinin de bir topluluğu olsun</h2>
+      <p>
+        Ürün ya da hizmet satan her girişim, satıştan sonra müşterisiyle kurduğu ilişki kadar güçlüdür. Çağrı merkezi ve
+        müşteri hizmetleri sorunları tek tek çözer; bir müşteri topluluğu ise müşterilerin birbirine yardım ettiği, geri
+        bildirimin tek yerde toplandığı ve sadık müşterilerin elçiye dönüştüğü kalıcı bir yapı kurar.{' '}
+        <Link href="/girisimler">Girişimin için topluluk kur</Link>.
       </p>
 
       <h2>İlkelerimiz</h2>
