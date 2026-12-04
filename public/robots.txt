@@ -1,0 +1,8 @@
+# public/robots.txt
+User-agent: *
+Allow: /
+Disallow: /panel
+Disallow: /yonetim
+Disallow: /go/
+Disallow: /auth/
+Disallow: /api/
