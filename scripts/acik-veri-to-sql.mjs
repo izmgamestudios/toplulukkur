@@ -14,7 +14,7 @@ const values = rows
   .map((r) => {
     const description = cut(`${r.tema}${r.hukuki_yapi ? ` · ${r.hukuki_yapi}` : ''}`, 480);
     const about = cut(`${r.ozet}${r.statu ? `\n\nStatü: ${r.statu}` : ''}\n\nKaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.`, 5000);
-    const website = /^https:\/\//.test(r.web_sitesi) ? r.web_sitesi : '';
+    const website = /^https?:\/\//.test(r.web_sitesi) ? r.web_sitesi.replace(/^http:/, 'https:') : '';
     return `  (${lit(slug40(r.id))}, ${lit(cut(r.ad, 80))}, ${lit(description)}, ${lit(about)}, ${lit(r.sehir)}, ${lit(website)})`;
   })
   .join(',\n');

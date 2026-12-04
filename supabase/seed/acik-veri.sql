@@ -20,42 +20,42 @@ insert into acik_veri values
 
 Statü: KYD (1940), İAYT, Açık Açık, Özel Vergi Muafiyeti
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.darussafaka.org'),
   ('turk-egitim-dernegi', 'Türk Eğitim Derneği (TED)', 'Eğitim, Gençlik ve Fırsat Eşitliği · Dernek (1928)', '2025–2026''da 52 TED Okulu (son 3 yılda 9 yeni okul) ve 41.685 öğrenci; 2025 bursluluk sınavına (TOGS) 41.513 başvuru; Tam Eğitim Bursu, afet bursları, TED Üniversitesi ve düşünce kuruluşu TEDMEM.
 
 Statü: İAYT
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.ted.org.tr'),
   ('turk-egitim-vakfi', 'Türk Eğitim Vakfı (TEV)', 'Eğitim, Gençlik ve Fırsat Eşitliği · Vakıf', 'Kuruluşundan bu yana 340.000+ yurt içi, 2.500+ yurt dışı burs; 5 kız öğrenci yurdu, 39 eğitim kurumu; 2023–2025''te afet bölgesinde 6 okul; 2024–2025''te 20.000 bursiyer, 2025–2026''da 152 yeni Üstün Başarı bursiyeri.
 
 Statü: İAYT, Kurumsal Yönetim Derecelendirmeli
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.tev.org.tr/'),
   ('turkiye-egitim-gonulluleri-vakfi', 'Türkiye Eğitim Gönüllüleri Vakfı (TEGV)', 'Eğitim, Gençlik ve Fırsat Eşitliği · Vakıf (1995)', '2025 Entegre Raporu: 62 etkinlik noktası, 7.987 gönüllü ile 113.249 çocuğa (2,53 milyon saat etkinlik); 30 yılda 3,32 milyon çocuk ve 108.848 gönüllü; MEB EBA entegrasyonu ve Yapay Zekâ Masal Atölyesi.
 
 Statü: İAYT, Açık Açık
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.tegv.org/tr'),
   ('cagdas-yasami-destekleme-dernegi', 'Çağdaş Yaşamı Destekleme Derneği (ÇYDD)', 'Eğitim, Gençlik ve Fırsat Eşitliği · Dernek (1989)', '9.701 ortaöğretim ve 15.406 üniversite olmak üzere 25.107 aktif bursiyer; Mayıs 2026''da 84 şubeden 153 gencin katıldığı 28. Türkan Saylan Gençlik Kurultayı.
 
 Statü: Mali tablo ve bilanço şeffaflığı
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.cydd.org.tr'),
   ('anne-cocuk-egitim-vakfi', 'Anne Çocuk Eğitim Vakfı (AÇEV)', 'Eğitim, Gençlik ve Fırsat Eşitliği · Vakıf (30+ yıl)', 'Erken çocukluk eğitimi ve ebeveynlik programları; 2024–2025''te 25 anaokulunda "Sağlıklı Beslen Sevgiyle Büyü" beslenme desteği ve deprem bölgesi çocuk eğitim projeleri.
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.acev.org'),
   ('koruncuk-vakfi', 'Koruncuk Vakfı', 'Eğitim, Gençlik ve Fırsat Eşitliği · Vakıf', 'Temel ihtiyaçları ve eğitime erişimleri risk altındaki çocuklara yönelik bakım/eğitim programları, deprem bölgesi konteyner okulları ve 20''den fazla STK''nın üye olduğu Çocuk ve Haklarını Koruma ağı.
 
 Statü: VMV (1989), Açık Açık
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.koruncuk.org'),
   ('toplum-gonulluleri-vakfi', 'Toplum Gönüllüleri Vakfı (TOG)', 'Eğitim, Gençlik ve Fırsat Eşitliği · Vakıf', 'Gençlik liderliğinde saha projeleri; 2025 ATAK''lar Raporu''nda 6 şehirde 268 gençle 20.000+ saat gönüllülük; afet/kadın destek merkezleri, burslar ve AB ESC programları.
 
 Statü: Açık Açık, Afet Platformu bileşeni
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.tog.org.tr'),
   ('genclik-orgutleri-forumu-dernegi', 'Gençlik Örgütleri Forumu Derneği (GoFor)', 'Eğitim, Gençlik ve Fırsat Eşitliği · Dernek / Çatı Örgüt (2015)', 'Gençlik örgütlerinin ulusal çatı kuruluşu; KONDA ile 2025 Gençlik Örgütleri İhtiyaç Analizi; Ekim 2026''da STDV ile 30 aylık "Alanı Genişlet" hibe programı; Avrupa Komisyonu 2026 Genişleme Raporu referansı.
 
 Statü: Avrupa Gençlik Forumu ilişkisi
@@ -70,7 +70,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: VMV, İAYT
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://tdv.org/tr-TR/'),
   ('tugva-turgev', 'TÜGVA & TÜRGEV', 'Eğitim, Gençlik ve Fırsat Eşitliği · Vakıflar', 'Gençlik, eğitim ve öğrenci yurdu faaliyetleri; afet dönemlerinde mobil mutfak, icathane ve barınma destekleri.
 
 Statü: VMV, İAYT
@@ -90,27 +90,27 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: KYD, İAYT
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Ankara', 'https://www.kizilay.org.tr/'),
   ('ihh-insani-yardim-vakfi', 'İHH İnsani Yardım Vakfı', 'İnsani Yardım, Afet Yönetimi ve Sosyal Dayanışma · Vakıf (1992)', '2025 Yıllık Raporu: 71 ülkede 1.608 proje, 9.456.542 faydalanıcı (Türkiye 760 bin+, Filistin 2,8 milyon+, Suriye 550 bin+, Afganistan 146 bin); 1.072 personel; 47 ülke/bölgede 170.085 yetim; 2000–2024 arası 42 ülkede 15.389 su kuyusu.
 
 Statü: İAYT
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'İstanbul', 'https://www.ihh.org.tr/'),
   ('akut-arama-kurtarma-dernegi', 'AKUT Arama Kurtarma Derneği (& AKUT Vakfı)', 'İnsani Yardım, Afet Yönetimi ve Sosyal Dayanışma · Dernek & Vakıf', '2026 canlı kurumsal verilerine göre 30 ekip, 2026''da 208 operasyon, toplamda 5.637 operasyon ve 5.406 kurtarılan canlı; IRO arama köpekleri ve afet farkındalık eğitimleri.
 
 Statü: İAYT (Dernek), Afet Platformu bileşeni (Vakıf)
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Şişli', 'https://akut.org.tr'),
   ('hayata-destek-dernegi', 'Hayata Destek Derneği (Support to Life)', 'İnsani Yardım, Afet Yönetimi ve Sosyal Dayanışma · Dernek (2005)', '2025 (20. Yıl) Raporu: 9 şehirde 158 çalışanla 54.249 yararlanıcı; 399 milyon TL bütçe (%87,7''si doğrudan projelere); 8 yerel/mülteci STK''ya 323 destek, 44 deprem bölgesi topluluk girişimi, 18 köyde afet planı, Marmara Ereğlisi Acil Durum Merkezi.
 
 Statü: Afet Platformu bileşeni
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.hayatadestek.org'),
   ('temel-ihtiyac-dernegi', 'Temel İhtiyaç Derneği (TİDER)', 'İnsani Yardım, Afet Yönetimi ve Sosyal Dayanışma · Dernek', '2015''ten bu yana Destek Market modeli ve 7 bölgeye yayılan Gıda Bankacılığı Ağı; 2025 Faaliyet Raporu; yıllık 26 milyon ton gıda israfıyla mücadele ve dezavantajlı hanelere gıda erişimi.
 
 Statü: Açık Açık, Afet Platformu bileşeni
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.tider.org'),
   ('sgdd-asam', 'SGDD-ASAM (Sığınmacılar ve Göçmenlerle Dayanışma Derneği)', 'İnsani Yardım, Afet Yönetimi ve Sosyal Dayanışma · Dernek (1995)', 'Mülteci, sığınmacı ve geçici koruma altındaki gruplara (kadın, çocuk ve afetzedeler dâhil) psikososyal, sağlık ve sosyoekonomik uyum destekleri.
 
 Statü: —
@@ -135,7 +135,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: KYD veya İAYT statüsü yok
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.ahbap.org/'),
   ('diger-iayt-statulu-yardim-kuruluslari', 'Diğer İAYT Statülü Yardım Kuruluşları', 'İnsani Yardım, Afet Yönetimi ve Sosyal Dayanışma · Dernek ve Vakıflar', 'STİGM''nin İAYT listesinde yer alan diğer sosyal yardım ve insani yardım kuruluşları: Deniz Feneri Derneği, Beşir Derneği, Hayrat İnsani Yardım Derneği, Sadaka Taşı Derneği, Aziz Mahmud Hüdayi Vakfı ve Hasene Vakfı.
 
 Statü: İAYT
@@ -145,7 +145,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: İAYT
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.losev.org.tr/v2/tr/default.asp'),
   ('turkiye-yesilay-cemiyeti', 'Türkiye Yeşilay Cemiyeti (& Yeşilay Vakfı)', 'Sağlık, Bağımlılıkla Mücadele ve Engelli Hakları · Dernek & Vakıf (103+ yıl)', 'Bağımlılıkla mücadelede 105 YEDAM (2024''te 75.000+ danışan görüşmesi), 40 yataklı 3 yatılı rehabilitasyon merkezi, 192.000 gönüllü, 70 ülkede faaliyet ve 2025 Türkiye Tütün Raporu.
 
 Statü: İAYT, Özel Vergi Muafiyeti
@@ -155,17 +155,17 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: VMV (2005)
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.tohumotizm.org.tr'),
   ('turkiye-spastik-cocuklar-vakfi', 'Türkiye Spastik Çocuklar Vakfı (Cerebral Palsy Türkiye)', 'Sağlık, Bağımlılıkla Mücadele ve Engelli Hakları · Vakıf (1972)', 'Riskli bebekler için Erken Müdahale Programı, Serebral Palsi''li çocuk ve erişkinlere teşhis, rehabilitasyon ve eğitim; 2025 Faaliyet Raporu ve YMM vergi muafiyeti tasdik denetimi.
 
 Statü: VMV (1994), İAYT
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.tscv.org.tr'),
   ('turkiye-omurilik-felclileri-dernegi', 'Türkiye Omurilik Felçlileri Derneği (TOFD)', 'Sağlık, Bağımlılıkla Mücadele ve Engelli Hakları · Dernek (1998)', '2005''ten bu yana Akülü Tekerlekli Sandalye (ATS) kampanyası, 2025 Faaliyet Raporu, 2026 "Yol Arkadaşım Olur Musun?" projesi ve erişilebilirlik/bağımsız yaşam destekleri.
 
 Statü: KYD, İAYT, Açık Açık
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.tofd.org.tr'),
   ('turk-bobrek-vakfi', 'Türk Böbrek Vakfı (TBV)', 'Sağlık, Bağımlılıkla Mücadele ve Engelli Hakları · Vakıf (1985)', 'Diyaliz merkezleri, 2025–2030 Türkiye Böbrek Hastalıkları Önleme ve Kontrol Programı paydaşlığı, erken tanı, sağlık eğitimi ve beslenme projeleri.
 
 Statü: —
@@ -180,17 +180,17 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: İAYT, Afet Platformu bileşeni
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Levent', 'https://www.tema.org.tr/'),
   ('wwf-turkiye', 'WWF-Türkiye (Doğal Hayatı Koruma Vakfı)', 'Çevre, İklim Değişikliği, Doğa Koruma ve Hayvan Hakları · Vakıf (kökeni 1975 DHKD)', '2025 Etki ve Faaliyet Raporu; COP31 Antalya iklim hedeflerine bilimsel katkı; "Sağlıklı Toprak Hareketi"; Marmara Gölü''nü tarıma açan "ÇED Gerekli Değildir" kararının mahkemece iptali davası.
 
 Statü: Bağımsız denetim raporlu
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.wwf.org.tr'),
   ('deniztemiz-dernegi-turmepa', 'DenizTemiz Derneği / TURMEPA', 'Çevre, İklim Değişikliği, Doğa Koruma ve Hayvan Hakları · Dernek (1994)', 'Deniz ve kıyı koruma; Arkas iş birliğiyle 20 yılda 25 milyon litreden fazla sıvı atık toplama; 2025''te inşa edilen 15.000 litre kapasiteli "TURMEPA 30. Yıl" atık alım teknesi (Göcek) ve 2026 Çevresel Sürdürülebilirlik Raporu.
 
 Statü: KYD (2000)
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.turmepa.org.tr'),
   ('turkiye-cevre-egitim-vakfi', 'Türkiye Çevre Eğitim Vakfı (TÜRÇEV)', 'Çevre, İklim Değişikliği, Doğa Koruma ve Hayvan Hakları · Vakıf (1993)', '2026 Mavi Bayrak Ödülleri''nde Türkiye''nin 580 plaj, 30 marina, 18 turizm teknesi, 26 bireysel yat ile dünya 3.''lüğünü koruması; Eko-Okullar, Yeşil Anahtar; Ağustos 2026 UNESCO GEP paydaş üyeliği.
 
 Statü: FEE Türkiye tek yetkilisi; UNEP akreditasyonu (2026)
@@ -200,7 +200,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: Uluslararası doğa koruma ortaklıkları
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.dogadernegi.org'),
   ('cekul-vakfi', 'ÇEKÜL Vakfı', 'Çevre, İklim Değişikliği, Doğa Koruma ve Hayvan Hakları · Vakıf (1990)', '35 yıldır süren "7 Ağaç Ormanları" ağaçlandırması, Anadolu kentlerinde doğal/kültürel miras koruma, ÇEKÜL Bilgi Ağacı çocuk ve öğretmen eğitimleri, Kasım 2026 COP31 değerlendirmesi.
 
 Statü: Açık Açık, Afet Platformu bileşeni
@@ -220,27 +220,27 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'İstanbul', 'https://www.haytap.org/'),
   ('haciko', 'HAÇİKO', 'Çevre, İklim Değişikliği, Doğa Koruma ve Hayvan Hakları · Dernek (2010)', 'Sahipsiz ve doğal yaşamından uzaklaştırılmış hayvanların korunması, besleme, rehabilitasyon ve 3. dönemine giren "Hayvan Dostu Eczane" projesi.
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://haciko.org.tr/'),
   ('insan-haklari-dernegi', 'İnsan Hakları Derneği (İHD)', 'İnsan Hakları, Kadın, Çocuk, Tüketici Hakları ve Şeffaflık · Dernek', '2025 Hak İhlalleri Raporu; 2025 verilerine dayanan Hasta Mahpuslar tespiti (335''i ağır 1.412 hasta mahpus) ve Kasım 2026''da sunulan 7 maddelik infaz reformu önerisi; kayıp ve adalet izleme çalışmaları.
 
 Statü: Ulusal şube ağı
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Ankara', 'https://www.ihd.org.tr/'),
   ('turkiye-insan-haklari-vakfi', 'Türkiye İnsan Hakları Vakfı (TİHV)', 'İnsan Hakları, Kadın, Çocuk, Tüketici Hakları ve Şeffaflık · Vakıf (1990)', 'Ankara genel merkez; İstanbul, İzmir, Diyarbakır ve Van işkence tedavi/rehabilitasyon merkezleri; 2025 İnsan Hakları Savunucuları Raporu (en az 173 savunucuya ceza davalarıyla yargısal taciz belgelemesi) ve günlük hak ihlalleri raporları.
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Ankara', 'https://www.tihv.org.tr/'),
   ('mazlumder', 'MAZLUMDER', 'İnsan Hakları, Kadın, Çocuk, Tüketici Hakları ve Şeffaflık · Dernek (1991)', 'Türkiye''nin ikinci insan hakları derneği; yurt içi ve yurt dışı hak ihlalleri izleme; Kasım 2025 Çatalca Geri Gönderme Merkezi Ziyareti Raporu.
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Molla Gürani Mahallesi', 'https://www.mazlumder.org/'),
   ('uluslararasi-af-orgutu-turkiye-subesi', 'Uluslararası Af Örgütü Türkiye Şubesi', 'İnsan Hakları, Kadın, Çocuk, Tüketici Hakları ve Şeffaflık · Yabancı STK Şubesi (2001 izin)', 'Küresel ve ulusal insan hakları savunuculuğu; Aralık 2026 Gazze sağlık çalışanları ve hak ihlalleri kampanyaları ile ifade/örgütlenme özgürlüğü izlemeleri.
 
 Statü: STİGM şube izinli
@@ -255,7 +255,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: Açık Açık, Afet Platformu bileşeni
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.kedv.org.tr'),
   ('turkiye-kadin-girisimciler-dernegi', 'Türkiye Kadın Girişimciler Derneği (KAGİDER)', 'İnsan Hakları, Kadın, Çocuk, Tüketici Hakları ve Şeffaflık · Dernek (2002)', '2025 Kadın Girişimcilik İzleme Raporu, 2026 Yatırımın Sosyal Getirisi Raporu; Ekim 2026''da Aile Bakanlığı, Gaziantep BB ve UN Women ortaklığı; Haziran 2026 Sabancı Vakfı & OECD netFWD filantropi etkinliği.
 
 Statü: Afet Platformu bileşeni
@@ -290,7 +290,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: VMV, İAYT (müze bileti pulu)
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Beyoğlu', 'https://www.iksv.org/tr'),
   ('haci-omer-sabanci-vakfi', 'Hacı Ömer Sabancı Vakfı (Sabancı Vakfı)', 'Kültür, Sanat, Miras ve Kurumsal Filantropi Vakıfları · Vakıf', 'Türkiye''de sivil topluma 18 yıldır kesintisiz hibe sağlayan öncü vakıf (2007''den bu yana 238 proje); 78 yerleşimde 120+ kalıcı eser, 422 bin doğrudan / 6,8 milyon dolaylı erişim; "Fark Yaratanlar" ve "Geleceğini Kuran Genç Kadınlar".
 
 Statü: VMV (1973)
@@ -305,7 +305,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.sunaveinankiracvakfi.org.tr'),
   ('salt', 'Salt (Salt Beyoğlu & Salt Galata)', 'Kültür, Sanat, Miras ve Kurumsal Filantropi Vakıfları · Kültür ve Araştırma Kurumu', '2025–2026 sergileri ("Barajdan Sızanlar", "Denizaşırı Özer Kabaş ve Zamanları"), Salt Araştırma, IASPIS İstanbul Değişim Programı (2024–2026) ve ücretsiz kamusal forumlar.
 
 Statü: —
@@ -330,7 +330,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: Açık Açık (Sosyal Girişim)
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.kodluyoruz.org'),
   ('teknolojide-kadin-dernegi', 'Teknolojide Kadın Derneği (Wtech)', 'Bilim, Teknoloji, Dijital Dönüşüm ve Girişimcilik · Dernek', 'Bugüne dek 4.500 kişiye teknik/vizyon eğitimi ve istihdam köprüsü; Wtech Akademi; Ekim 2026 AI & HUMANITY Kapsayıcı Gelecek Zirvesi; 2026 "Gelecek Hayalim" ortaklığı.
 
 Statü: 160+ kurumsal üye
@@ -340,7 +340,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://sisterslab.org'),
   ('yapay-zeka-politikalari-dernegi', 'Yapay Zekâ Politikaları Derneği (AIPA)', 'Bilim, Teknoloji, Dijital Dönüşüm ve Girişimcilik · Dernek (2021)', 'Türkiye''nin yapay zekâ politikalarına odaklanan öncü bağımsız derneği; Haziran 2026 AI Tomorrow Summit ve Teknoloji Ekosistemi Stratejik Diyalog Toplantıları.
 
 Statü: —
@@ -355,7 +355,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: —
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'İstanbul', 'https://bilimakademisi.org'),
   ('girvak-endeavor-turkiye', 'GİRVAK (Türkiye Girişimcilik Vakfı) & Endeavor Türkiye', 'Bilim, Teknoloji, Dijital Dönüşüm ve Girişimcilik · Vakıf / Girişimcilik Ağı', 'GİRVAK: 2026 Fellow, Challenger ve Fintech Fellow (Ödeal & 42 Türkiye iş birliği) burs/ağ programları ile Kasım 2026 10. yıl Giveback Gala; Endeavor Türkiye: girişimcilik ekosistemi ve İstanbul EX Retreat 2025.
 
 Statü: —
@@ -365,22 +365,22 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 
 Statü: Mevzuat, filantropi ve araştırma
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'İstanbul', 'https://tusev.org.tr'),
   ('sivil-toplum-gelistirme-merkezi-dernegi', 'Sivil Toplum Geliştirme Merkezi Derneği (STGM)', 'Sivil Toplum Altyapı, Şeffaflık, Hibe ve Sosyal İnovasyon Kuruluşları · Dernek (2004)', 'BİRLİKTE kurumsal destek programı, Antakya Ofisi (2026), Sivil Toplum Algısı Raporu (2024) ve 109 STK verisine dayanan Eylül 2026 Finansal Güçlenme Programı Raporu.
 
 Statü: Kapasite geliştirme, hibe ve izleme
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', 'Ankara', null),
   ('acik-acik-dernegi', 'Açık Açık Derneği', 'Sivil Toplum Altyapı, Şeffaflık, Hibe ve Sosyal İnovasyon Kuruluşları · Dernek', '2025 Raporu: 145 doğrulanmış dernek/vakıf (%66 İstanbul, %88 İstanbul-Ankara-İzmir) ve 29 sosyal girişim (toplam 175+ kuruluş); 2021–2024 mali tablo kontrolleri, finansal yıl kilitleme, Adım Adım kabul desteği ve 10 maddelik Bağışçı Hakları Beyannamesi.
 
 Statü: Şeffaflık ve hesap verebilirlik platformu
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://acikacik.org'),
   ('adim-adim-dernegi', 'Adım Adım Derneği (İyilik Peşinde Koş — İPK)', 'Sivil Toplum Altyapı, Şeffaflık, Hibe ve Sosyal İnovasyon Kuruluşları · Dernek / Yardımseverlik Koşusu Platformu', 'Mart 2008''den bu yana 100+ STK, 1,4 milyon+ bağışçı, 140.000+ gönüllü koşucu (Eylül 2025) ile 600 milyon TL+ bağış; İstanbul Maratonu''nda 166 milyon TL+ (3,39 milyon Euro) ile Avrupa''da 3. sırada.
 
 Statü: Spor odaklı bireysel kaynak geliştirme
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://adimadim.org/'),
   ('sivil-toplum-icin-destek-vakfi', 'Sivil Toplum için Destek Vakfı (STDV)', 'Sivil Toplum Altyapı, Şeffaflık, Hibe ve Sosyal İnovasyon Kuruluşları · Vakıf (2015)', '2016–2025 arası 4.467 bağışçı desteğiyle 462 projeye 7.158.815 Euro hibe; CAF World Giving Report Türkiye ortağı; 2026 Kapasite Güçlendirme, Cansuyu ve Alanı Genişlet fonları.
 
 Statü: Yerel hibe veren kuruluş (grantmaker)
@@ -414,7 +414,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
   ('turkiye-acik-kaynak-platformu', 'Türkiye Açık Kaynak Platformu (42 İstanbul & 42 Kocaeli)', 'Teknoloji, İklim, Kent, Gıda ve Doğrulama Toplulukları · Çok Paydaşlı Açık Kaynak Platformu', 'Açık kaynak yazılım ve akran öğrenimi. Bilişim Vadisi ve TÜBİTAK TÜSSİDE ortaklığında 90 paydaş, 7 sponsor, 21 kurucu üye, STK ve topluluk ağı; 18 yaş üstüne 7/24 ücretsiz yazılım okulları.
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://www.turkiyeacikkaynakplatformu.com'),
   ('fridays-for-future-turkiye-iklim', 'Fridays for Future Türkiye & İklim Öncüleri', 'Teknoloji, İklim, Kent, Gıda ve Doğrulama Toplulukları · Gençlik İklim Hareketi / Gençlik Örgütü', 'İklim adaleti ve sürdürülebilirlik. İklim krizine karşı gençlik grevleri ve yıllık bağlayıcı karbon-nötr plan talepleri; GoFor üyesi İklim Öncüleri''nin kesişimsel sürdürülebilirlik ve farkındalık çalışmaları.
 
 Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
@@ -438,7 +438,7 @@ Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır
 Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null),
   ('teyit-org-dogruluk-payi', 'Teyit.org & Doğruluk Payı', 'Teknoloji, İklim, Kent, Gıda ve Doğrulama Toplulukları · Bağımsız Doğrulama Topluluğu / Girişim', 'Bilgi kirliliği ve dezenformasyonla mücadele. 2016''dan bu yana çevrimiçi şüpheli bilgilerin ve kamuoyu iddialarının bağımsız metodolojiyle doğrulanması.
 
-Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, null);
+Kaynak: Topluluk Kur Açık STK Envanteri (MIT). Bu kayıt bir rehber kaydıdır; kuruluş adına işlem yapılmaz.', null, 'https://teyit.org/');
 
 insert into public.communities (owner_id, slug, name, description, about, city, country_code, is_official, is_public)
 select auth.uid(), v.slug, v.name, v.description, v.about, v.city, 'TR', true, true from acik_veri v
