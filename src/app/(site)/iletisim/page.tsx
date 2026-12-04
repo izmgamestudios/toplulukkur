@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContentPage } from '@/components/content-page';
-import { CONTACT_EMAIL, GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { CONTACT_EMAIL, FACEBOOK_URL, GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'İletişim' };
 
@@ -24,6 +24,12 @@ const CHANNELS = [
     body: 'Duyurular, topluluk hikâyeleri ve etkinlikler için takip et.',
     href: INSTAGRAM_URL,
     cta: '@toplulukkur',
+  },
+  {
+    title: 'Facebook',
+    body: 'Topluluk Kur sayfasını takip et, duyuruları ve etkinlikleri kaçırma.',
+    href: FACEBOOK_URL,
+    cta: 'Topluluk Kur Facebook sayfası',
   },
   {
     title: 'LinkedIn',

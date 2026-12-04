@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/nav/icon';
 import { FAQ, type FaqItem } from '@/lib/faq';
-import { CONTACT_EMAIL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL, NONPROFIT_NOTE, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 type Msg =
   | { from: 'bot'; text: string; faq?: FaqItem; links?: { href: string; label: string }[]; contact?: boolean }
@@ -172,6 +172,12 @@ export function HelpChat() {
                         📸{' '}
                         <a className="font-semibold text-brand-700 underline" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                           @toplulukkur
+                        </a>
+                      </li>
+                      <li>
+                        👍{' '}
+                        <a className="font-semibold text-brand-700 underline" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+                          Facebook
                         </a>
                       </li>
                       <li>
