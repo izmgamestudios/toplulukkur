@@ -2,7 +2,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import type { Database } from '@/lib/database.types';
-import { getPublicEnv } from '@/lib/env';
+import { getPublicEnv, hasSupabaseEnv } from '@/lib/env';
 
 const PROTECTED_PREFIXES = ['/panel', '/yonetim'];
 
@@ -11,6 +11,9 @@ const PROTECTED_PREFIXES = ['/panel', '/yonetim'];
  * optimistic redirect for protected routes. Real authorization lives in the DAL + RLS.
  */
 export async function updateSession(request: NextRequest) {
+  // Before Supabase is configured the public pages (landing, reports, content) must still work.
+  if (!hasSupabaseEnv()) return NextResponse.next({ request });
+
   const { supabaseUrl, supabaseKey } = getPublicEnv();
   let response = NextResponse.next({ request });
 

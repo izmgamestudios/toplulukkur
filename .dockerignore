@@ -1,0 +1,12 @@
+# .dockerignore
+.git
+.next
+node_modules
+npm-debug.log*
+.env*
+!.env.example
+demo
+data
+supabase/tests
+*.md
+!README.md

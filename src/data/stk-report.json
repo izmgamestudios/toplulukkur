@@ -1,0 +1,1331 @@
+{
+  "title": "Türkiye'de Sivil Toplum Ekosistemi: Güncel Dernek, Vakıf ve Topluluklar Envanteri (2025–2026)",
+  "kpis": [
+    {
+      "key": "dernek",
+      "label": "Faal dernek",
+      "value": 103299,
+      "asOf": "19 Kasım 2026",
+      "source": "DERBİS (Hangel aktarımı)"
+    },
+    {
+      "key": "vakif",
+      "label": "Aktif özel hukuk vakfı",
+      "value": 6839,
+      "asOf": "7 Ağustos 2026",
+      "source": "VGM"
+    },
+    {
+      "key": "mazbut",
+      "label": "Mazbut vakıf (VGM yönetiminde)",
+      "value": 52000,
+      "asOf": "2026",
+      "source": "VGM"
+    },
+    {
+      "key": "kooperatif",
+      "label": "Kooperatif",
+      "value": 49000,
+      "approx": true,
+      "asOf": "2025–2026",
+      "source": "Ticaret Bakanlığı (basın)"
+    },
+    {
+      "key": "uye",
+      "label": "Dernek üyesi",
+      "value": 8669789,
+      "asOf": "Haziran 2026",
+      "source": "DERBİS 2025 haritası"
+    },
+    {
+      "key": "yabanci",
+      "label": "Yabancı STK izin satırı",
+      "value": 114,
+      "asOf": "10 Temmuz 2025",
+      "source": "STİGM"
+    }
+  ],
+  "associationTrend": [
+    {
+      "date": "2025-06-29",
+      "label": "Haz 2025",
+      "value": 100827,
+      "source": "drdatastats (DERBİS)"
+    },
+    {
+      "date": "2026-01-07",
+      "label": "Oca 2026",
+      "value": 101823,
+      "source": "AA (STİGM)"
+    },
+    {
+      "date": "2026-06-15",
+      "label": "Haz 2026",
+      "value": 102592,
+      "source": "siviltoplum.net (DERBİS 2025 haritası)"
+    },
+    {
+      "date": "2026-07-15",
+      "label": "Tem 2026",
+      "value": 102758,
+      "source": "Aposto"
+    },
+    {
+      "date": "2026-11-19",
+      "label": "Kas 2026",
+      "value": 103299,
+      "source": "Hangel (DERBİS)"
+    }
+  ],
+  "activityShares": {
+    "asOf": "29 Haziran 2025 (100.827 dernek)",
+    "source": "drdatastats (DERBİS)",
+    "items": [
+      {
+        "label": "Mesleki ve dayanışma",
+        "percent": 38.08
+      },
+      {
+        "label": "Dini hizmet",
+        "percent": 17.75
+      },
+      {
+        "label": "Spor ve sporla ilgili",
+        "percent": 4.61
+      },
+      {
+        "label": "Hak ve savunuculuk",
+        "percent": 1.53
+      },
+      {
+        "label": "Gençlik",
+        "percent": 0.49
+      },
+      {
+        "label": "Diğer alanlar",
+        "percent": 37.54
+      }
+    ]
+  },
+  "privilegedStatus": [
+    {
+      "label": "Kamu yararına çalışan dernek (KYD)",
+      "count": 369,
+      "of": 102758,
+      "percent": 0.36,
+      "asOf": "Temmuz 2026"
+    },
+    {
+      "label": "Vergi muafiyeti tanınan vakıf (VMV)",
+      "count": 348,
+      "of": 6839,
+      "percent": 5.09,
+      "asOf": "Temmuz 2026"
+    }
+  ],
+  "foundationTypes": {
+    "asOf": "7 Ağustos 2026",
+    "source": "VGM",
+    "items": [
+      {
+        "label": "Yeni vakıf",
+        "count": 6424
+      },
+      {
+        "label": "Mülhak vakıf",
+        "count": 245
+      },
+      {
+        "label": "Cemaat vakfı",
+        "count": 169
+      },
+      {
+        "label": "Esnaf vakfı",
+        "count": 1
+      }
+    ]
+  },
+  "thresholds": [
+    {
+      "label": "Yeni vakıf asgari mal varlığı (2026)",
+      "value": "5.000.000 TL",
+      "note": "2025'te 2.000.000 TL (%150 artış)"
+    },
+    {
+      "label": "Dernek kuruluşu",
+      "value": "En az 7 kurucu",
+      "note": "Sermaye şartı yok"
+    }
+  ],
+  "cities": [
+    {
+      "rank": "1",
+      "city": "İstanbul",
+      "associations": 23460,
+      "asOf": "7 Ocak 2026 (STİGM / AA)",
+      "note": "Ulusal merkezler, vakıflar ve hemşehri derneklerinin ana üssü; Açık Açık üyesi STK'ların %66'sı"
+    },
+    {
+      "rank": "2",
+      "city": "Ankara",
+      "associations": 10668,
+      "asOf": "Haziran 2026 (DERBİS 2025 haritası / siviltoplum.net)",
+      "note": "Üst kuruluşlar (federasyon/konfederasyon), savunuculuk ve kamu diyaloğu odaklı dernekler"
+    },
+    {
+      "rank": "3",
+      "city": "İzmir",
+      "associations": 5671,
+      "asOf": "Haziran 2026",
+      "note": "Ege Bölgesi'nin merkezi; kültür, çevre ve hak temelli örgütlenme yoğunluğu"
+    },
+    {
+      "rank": "4",
+      "city": "Bursa",
+      "associations": 4373,
+      "asOf": "Haziran 2026 (Ocak 2026: 4.330)",
+      "note": "Sanayi, hemşehri ve mesleki dayanışma dernekleri"
+    },
+    {
+      "rank": "5",
+      "city": "Kocaeli",
+      "associations": 3315,
+      "asOf": "Haziran 2026 (Ocak 2026: 3.294)",
+      "note": "Sanayi ve yoğun iç göç kaynaklı dayanışma ağları"
+    },
+    {
+      "rank": "6",
+      "city": "Konya",
+      "associations": 2800,
+      "asOf": "Haziran 2026",
+      "note": "Dini hizmet, eğitim ve hayırseverlik odaklı örgütlenme"
+    },
+    {
+      "rank": "7",
+      "city": "Antalya",
+      "associations": 2155,
+      "asOf": "Haziran 2026",
+      "note": "Turizm, çevre, kültür ve uluslararası topluluk dernekleri"
+    },
+    {
+      "rank": "8",
+      "city": "Samsun",
+      "associations": 1872,
+      "asOf": "Haziran 2026",
+      "note": "Karadeniz Bölgesi'nde ilk sırada"
+    },
+    {
+      "rank": "9",
+      "city": "Gaziantep",
+      "associations": 1796,
+      "asOf": "Haziran 2026",
+      "note": "İnsani yardım, göç uyumu ve yabancı STK saha operasyon merkezi"
+    },
+    {
+      "rank": "10–11",
+      "city": "Adana",
+      "associations": 1778,
+      "asOf": "Haziran 2026 ve 2026 yerel haber güncellemeleri",
+      "note": "Çukurova ve Doğu Marmara'da yoğun dernekleşme; Sakarya 2026 güncellemelerinde ilk 10'a girmiştir"
+    },
+    {
+      "rank": "10–11",
+      "city": "Sakarya",
+      "associations": 1750,
+      "asOf": "Haziran 2026 ve 2026 yerel haber güncellemeleri",
+      "note": "Çukurova ve Doğu Marmara'da yoğun dernekleşme; Sakarya 2026 güncellemelerinde ilk 10'a girmiştir"
+    },
+    {
+      "rank": "Son 4 İl",
+      "city": "Hakkari",
+      "associations": 163,
+      "asOf": "7 Ocak 2026 (STİGM / AA)",
+      "note": "Nüfus ölçeği ve sivil kaynak kısıtları nedeniyle en düşük kurumsal yoğunluk"
+    },
+    {
+      "rank": "Son 4 İl",
+      "city": "Bayburt",
+      "associations": 143,
+      "asOf": "7 Ocak 2026 (STİGM / AA)",
+      "note": "Nüfus ölçeği ve sivil kaynak kısıtları nedeniyle en düşük kurumsal yoğunluk"
+    },
+    {
+      "rank": "Son 4 İl",
+      "city": "Tunceli",
+      "associations": 119,
+      "asOf": "7 Ocak 2026 (STİGM / AA)",
+      "note": "Nüfus ölçeği ve sivil kaynak kısıtları nedeniyle en düşük kurumsal yoğunluk"
+    },
+    {
+      "rank": "Son 4 İl",
+      "city": "Ardahan",
+      "associations": 113,
+      "asOf": "7 Ocak 2026 (STİGM / AA)",
+      "note": "Nüfus ölçeği ve sivil kaynak kısıtları nedeniyle en düşük kurumsal yoğunluk"
+    }
+  ],
+  "themes": [
+    {
+      "code": "3.1",
+      "title": "Eğitim, Gençlik ve Fırsat Eşitliği"
+    },
+    {
+      "code": "3.2",
+      "title": "İnsani Yardım, Afet Yönetimi ve Sosyal Dayanışma"
+    },
+    {
+      "code": "3.3",
+      "title": "Sağlık, Bağımlılıkla Mücadele ve Engelli Hakları"
+    },
+    {
+      "code": "3.4",
+      "title": "Çevre, İklim Değişikliği, Doğa Koruma ve Hayvan Hakları"
+    },
+    {
+      "code": "3.5",
+      "title": "İnsan Hakları, Kadın, Çocuk, Tüketici Hakları ve Şeffaflık"
+    },
+    {
+      "code": "3.6",
+      "title": "Kültür, Sanat, Miras ve Kurumsal Filantropi Vakıfları"
+    },
+    {
+      "code": "3.7",
+      "title": "Bilim, Teknoloji, Dijital Dönüşüm ve Girişimcilik"
+    },
+    {
+      "code": "3.8",
+      "title": "Sivil Toplum Altyapı, Şeffaflık, Hibe ve Sosyal İnovasyon Kuruluşları"
+    }
+  ],
+  "organisations": [
+    {
+      "theme": "3.1",
+      "name": "Darüşşafaka Cemiyeti",
+      "legalType": "Dernek (1863)",
+      "status": "KYD (1940), İAYT, Açık Açık, Özel Vergi Muafiyeti",
+      "activity": "Eğitimde fırsat eşitliğiyle 1.000'e yakın öğrenciye tam burslu yatılı eğitim; 4 bağışçı rezidansı (Yakacık, Maltepe, Şenesenevler, Urla); 952 üye; Aralık 2024 revize 9,89/10 Kurumsal Yönetim Uyum Derecelendirme Notu."
+    },
+    {
+      "theme": "3.1",
+      "name": "Türk Eğitim Derneği (TED)",
+      "legalType": "Dernek (1928)",
+      "status": "İAYT",
+      "activity": "2025–2026'da 52 TED Okulu (son 3 yılda 9 yeni okul) ve 41.685 öğrenci; 2025 bursluluk sınavına (TOGS) 41.513 başvuru; Tam Eğitim Bursu, afet bursları, TED Üniversitesi ve düşünce kuruluşu TEDMEM."
+    },
+    {
+      "theme": "3.1",
+      "name": "Türk Eğitim Vakfı (TEV)",
+      "legalType": "Vakıf",
+      "status": "İAYT, Kurumsal Yönetim Derecelendirmeli",
+      "activity": "Kuruluşundan bu yana 340.000+ yurt içi, 2.500+ yurt dışı burs; 5 kız öğrenci yurdu, 39 eğitim kurumu; 2023–2025'te afet bölgesinde 6 okul; 2024–2025'te 20.000 bursiyer, 2025–2026'da 152 yeni Üstün Başarı bursiyeri."
+    },
+    {
+      "theme": "3.1",
+      "name": "Türkiye Eğitim Gönüllüleri Vakfı (TEGV)",
+      "legalType": "Vakıf (1995)",
+      "status": "İAYT, Açık Açık",
+      "activity": "2025 Entegre Raporu: 62 etkinlik noktası, 7.987 gönüllü ile 113.249 çocuğa (2,53 milyon saat etkinlik); 30 yılda 3,32 milyon çocuk ve 108.848 gönüllü; MEB EBA entegrasyonu ve Yapay Zekâ Masal Atölyesi."
+    },
+    {
+      "theme": "3.1",
+      "name": "Çağdaş Yaşamı Destekleme Derneği (ÇYDD)",
+      "legalType": "Dernek (1989)",
+      "status": "Mali tablo ve bilanço şeffaflığı",
+      "activity": "9.701 ortaöğretim ve 15.406 üniversite olmak üzere 25.107 aktif bursiyer; Mayıs 2026'da 84 şubeden 153 gencin katıldığı 28. Türkan Saylan Gençlik Kurultayı."
+    },
+    {
+      "theme": "3.1",
+      "name": "Anne Çocuk Eğitim Vakfı (AÇEV)",
+      "legalType": "Vakıf (30+ yıl)",
+      "status": "—",
+      "activity": "Erken çocukluk eğitimi ve ebeveynlik programları; 2024–2025'te 25 anaokulunda \"Sağlıklı Beslen Sevgiyle Büyü\" beslenme desteği ve deprem bölgesi çocuk eğitim projeleri."
+    },
+    {
+      "theme": "3.1",
+      "name": "Koruncuk Vakfı",
+      "legalType": "Vakıf",
+      "status": "VMV (1989), Açık Açık",
+      "activity": "Temel ihtiyaçları ve eğitime erişimleri risk altındaki çocuklara yönelik bakım/eğitim programları, deprem bölgesi konteyner okulları ve 20'den fazla STK'nın üye olduğu Çocuk ve Haklarını Koruma ağı."
+    },
+    {
+      "theme": "3.1",
+      "name": "Toplum Gönüllüleri Vakfı (TOG)",
+      "legalType": "Vakıf",
+      "status": "Açık Açık, Afet Platformu bileşeni",
+      "activity": "Gençlik liderliğinde saha projeleri; 2025 ATAK'lar Raporu'nda 6 şehirde 268 gençle 20.000+ saat gönüllülük; afet/kadın destek merkezleri, burslar ve AB ESC programları."
+    },
+    {
+      "theme": "3.1",
+      "name": "Gençlik Örgütleri Forumu Derneği (GoFor)",
+      "legalType": "Dernek / Çatı Örgüt (2015)",
+      "status": "Avrupa Gençlik Forumu ilişkisi",
+      "activity": "Gençlik örgütlerinin ulusal çatı kuruluşu; KONDA ile 2025 Gençlik Örgütleri İhtiyaç Analizi; Ekim 2026'da STDV ile 30 aylık \"Alanı Genişlet\" hibe programı; Avrupa Komisyonu 2026 Genişleme Raporu referansı."
+    },
+    {
+      "theme": "3.1",
+      "name": "Eğitim Reformu Girişimi (ERG)",
+      "legalType": "Politika Girişimi",
+      "status": "Sabancı Üniv., Sabancı Vakfı, VKV ana desteği",
+      "activity": "Veri temelli eğitim politikası izleme; 2025 Eğitim İzleme Raporu (2024–2025'te 18 yaş ve altı 392.887 MESEM öğrencisi analizi), Öğretmen Ağı, Kasım 2026 \"Dünya Dersi\" iklim adaleti projesi."
+    },
+    {
+      "theme": "3.1",
+      "name": "Türkiye Diyanet Vakfı (TDV)",
+      "legalType": "Vakıf",
+      "status": "VMV, İAYT",
+      "activity": "2025–2026'da yurt içi (4.308 bursiyer) ve 114 ülkeden toplam 8.000 öğrenciye burs desteği (toplam 17.064 mezun); 49 ilde 535 Filistinli öğrenciye destek; uluslararası eğitim ve kültür programları."
+    },
+    {
+      "theme": "3.1",
+      "name": "TÜGVA & TÜRGEV",
+      "legalType": "Vakıflar",
+      "status": "VMV, İAYT",
+      "activity": "Gençlik, eğitim ve öğrenci yurdu faaliyetleri; afet dönemlerinde mobil mutfak, icathane ve barınma destekleri."
+    },
+    {
+      "theme": "3.1",
+      "name": "Yetkin Gençler Eğitim Kooperatifi (YetGen)",
+      "legalType": "Eğitim Kooperatifi (2015)",
+      "status": "MEF Üniv. & Mehmet Zorlu Vakfı desteği",
+      "activity": "12 haftalık ücretsiz çevrimiçi 21. yüzyıl yetkinlikleri eğitimi; 2025 döneminde 11 ülke ve 66 şehirden gençlere erişim; 2026 yapay zekâ ve girişimcilik programları."
+    },
+    {
+      "theme": "3.1",
+      "name": "JCI Türkiye & AIESEC Türkiye",
+      "legalType": "Dernekler",
+      "status": "Uluslararası gençlik ağı",
+      "activity": "JCI Türkiye 2026 itibarıyla 25 şube ve 700+ üye (Temmuz 2026'da Hatay Gençlik Merkezi açılışı); AIESEC Türkiye üniversitelilere Global Volunteer, Talent ve Teacher değişimleri."
+    },
+    {
+      "theme": "3.2",
+      "name": "Türk Kızılay (Türkiye Kızılay Derneği)",
+      "legalType": "Dernek (158 yıllık)",
+      "status": "KYD, İAYT",
+      "activity": "2025'te yurt içi 21,5 milyon, yurt dışı 11 milyon olmak üzere toplam 32.902.742 kişiye insani yardım; 12,5 milyar TL+ bağış; 3.041.278 ünite kan (2026 ilk 5 ayda 1,25 milyon ünite); 1,22 milyon TÜRKÖK adayı (36.905 eşleşme); \"81 İlde 81 Aşevi\"."
+    },
+    {
+      "theme": "3.2",
+      "name": "İHH İnsani Yardım Vakfı",
+      "legalType": "Vakıf (1992)",
+      "status": "İAYT",
+      "activity": "2025 Yıllık Raporu: 71 ülkede 1.608 proje, 9.456.542 faydalanıcı (Türkiye 760 bin+, Filistin 2,8 milyon+, Suriye 550 bin+, Afganistan 146 bin); 1.072 personel; 47 ülke/bölgede 170.085 yetim; 2000–2024 arası 42 ülkede 15.389 su kuyusu."
+    },
+    {
+      "theme": "3.2",
+      "name": "AKUT Arama Kurtarma Derneği (& AKUT Vakfı)",
+      "legalType": "Dernek & Vakıf",
+      "status": "İAYT (Dernek), Afet Platformu bileşeni (Vakıf)",
+      "activity": "2026 canlı kurumsal verilerine göre 30 ekip, 2026'da 208 operasyon, toplamda 5.637 operasyon ve 5.406 kurtarılan canlı; IRO arama köpekleri ve afet farkındalık eğitimleri."
+    },
+    {
+      "theme": "3.2",
+      "name": "Hayata Destek Derneği (Support to Life)",
+      "legalType": "Dernek (2005)",
+      "status": "Afet Platformu bileşeni",
+      "activity": "2025 (20. Yıl) Raporu: 9 şehirde 158 çalışanla 54.249 yararlanıcı; 399 milyon TL bütçe (%87,7'si doğrudan projelere); 8 yerel/mülteci STK'ya 323 destek, 44 deprem bölgesi topluluk girişimi, 18 köyde afet planı, Marmara Ereğlisi Acil Durum Merkezi."
+    },
+    {
+      "theme": "3.2",
+      "name": "Temel İhtiyaç Derneği (TİDER)",
+      "legalType": "Dernek",
+      "status": "Açık Açık, Afet Platformu bileşeni",
+      "activity": "2015'ten bu yana Destek Market modeli ve 7 bölgeye yayılan Gıda Bankacılığı Ağı; 2025 Faaliyet Raporu; yıllık 26 milyon ton gıda israfıyla mücadele ve dezavantajlı hanelere gıda erişimi."
+    },
+    {
+      "theme": "3.2",
+      "name": "SGDD-ASAM (Sığınmacılar ve Göçmenlerle Dayanışma Derneği)",
+      "legalType": "Dernek (1995)",
+      "status": "—",
+      "activity": "Mülteci, sığınmacı ve geçici koruma altındaki gruplara (kadın, çocuk ve afetzedeler dâhil) psikososyal, sağlık ve sosyoekonomik uyum destekleri."
+    },
+    {
+      "theme": "3.2",
+      "name": "TSK Mehmetçik Vakfı",
+      "legalType": "Vakıf (1982)",
+      "status": "İAYT",
+      "activity": "1 Ocak 1982 – 1 Nisan 2026 arası 58.264 şehit/gazi hak sahibine yardım; Nisan 2026 itibarıyla aylık ortalama 120 milyon TL amaca yönelik yardım ödemesi (Mayıs 2025'te aylık 69,4 milyon TL)."
+    },
+    {
+      "theme": "3.2",
+      "name": "İhtiyaç Haritası",
+      "legalType": "Sosyal Kooperatif",
+      "status": "—",
+      "activity": "Harita tabanlı ihtiyaç-destek eşleştirme; deprem bölgesinde Hatay Komünite Merkezi, konteyner kent topluluk alanları ve \"Bir Kira Bir Yuva\" (ilk günlerde 600 milyon TL+ imece)."
+    },
+    {
+      "theme": "3.2",
+      "name": "Afet Platformu",
+      "legalType": "Sivil İnisiyatif / Ağ (2020; kooperatifleşme sürecinde)",
+      "status": "60+ üye STK; Açık Açık çözüm ortağı",
+      "activity": "Hayata Destek, TİDER, TOG, TEGV, AKUT Vakfı, KEDV, KAGİDER, ÇEKÜL, TEMA ve Türk Psikologlar Derneği dâhil 60'ı aşkın kuruluşu buluşturan afet hazırlık, müdahale ve iyileşme ağı."
+    },
+    {
+      "theme": "3.2",
+      "name": "Ahbap Derneği",
+      "legalType": "Dernek (2016/2017)",
+      "status": "KYD veya İAYT statüsü yok",
+      "activity": "2023 depremleri sonrası yüksek hacimli bağış ağı (ifadelere göre ~4,3 milyar TL); Temmuz 2026'da dernek başkanı Haluk Levent ve ilgili kişiler hakkında mali işlemler ve aklama iddialarıyla başlatılan adli soruşturma sürmektedir (kesinleşmiş hüküm bulunmamaktadır)."
+    },
+    {
+      "theme": "3.2",
+      "name": "Diğer İAYT Statülü Yardım Kuruluşları",
+      "legalType": "Dernek ve Vakıflar",
+      "status": "İAYT",
+      "activity": "STİGM'nin İAYT listesinde yer alan diğer sosyal yardım ve insani yardım kuruluşları: Deniz Feneri Derneği, Beşir Derneği, Hayrat İnsani Yardım Derneği, Sadaka Taşı Derneği, Aziz Mahmud Hüdayi Vakfı ve Hasene Vakfı."
+    },
+    {
+      "theme": "3.3",
+      "name": "LÖSEV (Lösemili Çocuklar Sağlık ve Eğitim Vakfı)",
+      "legalType": "Vakıf",
+      "status": "İAYT",
+      "activity": "2025 Sosyal Hizmetler Raporu: 26.501 hasta/yakınına 488,9 milyon TL nakdi, 62.099 kişi/kez 212,3 milyon TL ayni yardım (toplam ~701,2 milyon TL); 8.007 yeni hasta kaydı (2.017 çocuk, 5.990 yetişkin); LÖSANTE Hastanesi ve \"Mutlu Et\" projesi."
+    },
+    {
+      "theme": "3.3",
+      "name": "Türkiye Yeşilay Cemiyeti (& Yeşilay Vakfı)",
+      "legalType": "Dernek & Vakıf (103+ yıl)",
+      "status": "İAYT, Özel Vergi Muafiyeti",
+      "activity": "Bağımlılıkla mücadelede 105 YEDAM (2024'te 75.000+ danışan görüşmesi), 40 yataklı 3 yatılı rehabilitasyon merkezi, 192.000 gönüllü, 70 ülkede faaliyet ve 2025 Türkiye Tütün Raporu."
+    },
+    {
+      "theme": "3.3",
+      "name": "Tohum Otizm Vakfı",
+      "legalType": "Vakıf (2003)",
+      "status": "VMV (2005)",
+      "activity": "Otizm erken tanı ve özel eğitim; 2025–2026'da Hatay/Adıyaman özel eğitim konteynerleri, \"Otizmli Bireyler İçin Afet Hazırlığı (2025–2026)\", \"ParentWell Ruh Sağlığı (2026)\" ve Malatya İbni Sina Özel Eğitim Uygulama Okulu."
+    },
+    {
+      "theme": "3.3",
+      "name": "Türkiye Spastik Çocuklar Vakfı (Cerebral Palsy Türkiye)",
+      "legalType": "Vakıf (1972)",
+      "status": "VMV (1994), İAYT",
+      "activity": "Riskli bebekler için Erken Müdahale Programı, Serebral Palsi'li çocuk ve erişkinlere teşhis, rehabilitasyon ve eğitim; 2025 Faaliyet Raporu ve YMM vergi muafiyeti tasdik denetimi."
+    },
+    {
+      "theme": "3.3",
+      "name": "Türkiye Omurilik Felçlileri Derneği (TOFD)",
+      "legalType": "Dernek (1998)",
+      "status": "KYD, İAYT, Açık Açık",
+      "activity": "2005'ten bu yana Akülü Tekerlekli Sandalye (ATS) kampanyası, 2025 Faaliyet Raporu, 2026 \"Yol Arkadaşım Olur Musun?\" projesi ve erişilebilirlik/bağımsız yaşam destekleri."
+    },
+    {
+      "theme": "3.3",
+      "name": "Türk Böbrek Vakfı (TBV)",
+      "legalType": "Vakıf (1985)",
+      "status": "—",
+      "activity": "Diyaliz merkezleri, 2025–2030 Türkiye Böbrek Hastalıkları Önleme ve Kontrol Programı paydaşlığı, erken tanı, sağlık eğitimi ve beslenme projeleri."
+    },
+    {
+      "theme": "3.3",
+      "name": "Diğer Uzman Sağlık / Engelli Kuruluşları",
+      "legalType": "Dernek ve Vakıflar",
+      "status": "İAYT (ilk dört kuruluş)",
+      "activity": "ALS-MNH Derneği (İAYT), Türkiye Kas Hastalıkları Derneği (İAYT), ZİÇEV (İAYT), Türkiye Beyazay Derneği (İAYT) ve KAÇUV (Kanserli Çocuklara Umut Vakfı)."
+    },
+    {
+      "theme": "3.4",
+      "name": "TEMA Vakfı",
+      "legalType": "Vakıf (1992)",
+      "status": "İAYT, Afet Platformu bileşeni",
+      "activity": "1 milyonu aşan gönüllü, ülke geneli temsilcilik ağı; İş Bankası ve OGM ile \"81 İlde 81 Orman\" (2023–2028) kapsamında 2,2 milyon fidan hedefi (Kasım 2026'da 3 milyon fidanlık iş birliği duyurusu); yaban hayatı ve çevre hukuku savunuculuğu."
+    },
+    {
+      "theme": "3.4",
+      "name": "WWF-Türkiye (Doğal Hayatı Koruma Vakfı)",
+      "legalType": "Vakıf (kökeni 1975 DHKD)",
+      "status": "Bağımsız denetim raporlu",
+      "activity": "2025 Etki ve Faaliyet Raporu; COP31 Antalya iklim hedeflerine bilimsel katkı; \"Sağlıklı Toprak Hareketi\"; Marmara Gölü'nü tarıma açan \"ÇED Gerekli Değildir\" kararının mahkemece iptali davası."
+    },
+    {
+      "theme": "3.4",
+      "name": "DenizTemiz Derneği / TURMEPA",
+      "legalType": "Dernek (1994)",
+      "status": "KYD (2000)",
+      "activity": "Deniz ve kıyı koruma; Arkas iş birliğiyle 20 yılda 25 milyon litreden fazla sıvı atık toplama; 2025'te inşa edilen 15.000 litre kapasiteli \"TURMEPA 30. Yıl\" atık alım teknesi (Göcek) ve 2026 Çevresel Sürdürülebilirlik Raporu."
+    },
+    {
+      "theme": "3.4",
+      "name": "Türkiye Çevre Eğitim Vakfı (TÜRÇEV)",
+      "legalType": "Vakıf (1993)",
+      "status": "FEE Türkiye tek yetkilisi; UNEP akreditasyonu (2026)",
+      "activity": "2026 Mavi Bayrak Ödülleri'nde Türkiye'nin 580 plaj, 30 marina, 18 turizm teknesi, 26 bireysel yat ile dünya 3.'lüğünü koruması; Eko-Okullar, Yeşil Anahtar; Ağustos 2026 UNESCO GEP paydaş üyeliği."
+    },
+    {
+      "theme": "3.4",
+      "name": "Doğa Derneği",
+      "legalType": "Dernek (2002)",
+      "status": "Uluslararası doğa koruma ortaklıkları",
+      "activity": "2023–2029 \"Türkiye'nin Önemli Doğa Alanları\" bilimsel güncellemesi; Ekim 2026'da İzmir Gediz Deltası 5 yıllık restorasyon başlangıcı; 2025–2050 stratejisi; Marmara Gölü ve Soğuksu yaban hayatı savunusu."
+    },
+    {
+      "theme": "3.4",
+      "name": "ÇEKÜL Vakfı",
+      "legalType": "Vakıf (1990)",
+      "status": "Açık Açık, Afet Platformu bileşeni",
+      "activity": "35 yıldır süren \"7 Ağaç Ormanları\" ağaçlandırması, Anadolu kentlerinde doğal/kültürel miras koruma, ÇEKÜL Bilgi Ağacı çocuk ve öğretmen eğitimleri, Kasım 2026 COP31 değerlendirmesi."
+    },
+    {
+      "theme": "3.4",
+      "name": "Buğday Ekolojik Yaşamı Destekleme Derneği",
+      "legalType": "Dernek (2002)",
+      "status": "İklim Ağı üyesi",
+      "activity": "Agroekoloji, pestisitsiz tarım projeleri ve gıda toplulukları; Kasım 2026 COP31 Antalya ve Halkların İklim Zirvesi gıda/iklim savunuculuğu."
+    },
+    {
+      "theme": "3.4",
+      "name": "Greenpeace Türkiye & İklim Ağı (17 STK)",
+      "legalType": "Uluslararası Çevre Örgütü / Ulusal Koalisyon",
+      "status": "—",
+      "activity": "Kasım 2026 COP31 Antalya'da 100.000 imzalık fosil yakıtlardan çıkış kampanyası, Avustralya-Türkiye STK ortak çağrısı, kömürden çıkış ve adil geçiş savunuculuğu."
+    },
+    {
+      "theme": "3.4",
+      "name": "HAYTAP (Hayvan Hakları Federasyonu)",
+      "legalType": "Federasyon (2008)",
+      "status": "—",
+      "activity": "5199 sayılı Kanun ve \"Kısırlaştır-Aşılat-Yaşat\" savunuculuğu; Eylül 2026'da HAYTAP'ın açtığı davada Ankara 23. İdare Mahkemesi'nin sahipsiz hayvanları besleme yasağını iptal etmesi."
+    },
+    {
+      "theme": "3.4",
+      "name": "HAÇİKO",
+      "legalType": "Dernek (2010)",
+      "status": "—",
+      "activity": "Sahipsiz ve doğal yaşamından uzaklaştırılmış hayvanların korunması, besleme, rehabilitasyon ve 3. dönemine giren \"Hayvan Dostu Eczane\" projesi."
+    },
+    {
+      "theme": "3.5",
+      "name": "İnsan Hakları Derneği (İHD)",
+      "legalType": "Dernek",
+      "status": "Ulusal şube ağı",
+      "activity": "2025 Hak İhlalleri Raporu; 2025 verilerine dayanan Hasta Mahpuslar tespiti (335'i ağır 1.412 hasta mahpus) ve Kasım 2026'da sunulan 7 maddelik infaz reformu önerisi; kayıp ve adalet izleme çalışmaları."
+    },
+    {
+      "theme": "3.5",
+      "name": "Türkiye İnsan Hakları Vakfı (TİHV)",
+      "legalType": "Vakıf (1990)",
+      "status": "—",
+      "activity": "Ankara genel merkez; İstanbul, İzmir, Diyarbakır ve Van işkence tedavi/rehabilitasyon merkezleri; 2025 İnsan Hakları Savunucuları Raporu (en az 173 savunucuya ceza davalarıyla yargısal taciz belgelemesi) ve günlük hak ihlalleri raporları."
+    },
+    {
+      "theme": "3.5",
+      "name": "MAZLUMDER",
+      "legalType": "Dernek (1991)",
+      "status": "—",
+      "activity": "Türkiye'nin ikinci insan hakları derneği; yurt içi ve yurt dışı hak ihlalleri izleme; Kasım 2025 Çatalca Geri Gönderme Merkezi Ziyareti Raporu."
+    },
+    {
+      "theme": "3.5",
+      "name": "Uluslararası Af Örgütü Türkiye Şubesi",
+      "legalType": "Yabancı STK Şubesi (2001 izin)",
+      "status": "STİGM şube izinli",
+      "activity": "Küresel ve ulusal insan hakları savunuculuğu; Aralık 2026 Gazze sağlık çalışanları ve hak ihlalleri kampanyaları ile ifade/örgütlenme özgürlüğü izlemeleri."
+    },
+    {
+      "theme": "3.5",
+      "name": "Mor Çatı Kadın Sığınağı Vakfı",
+      "legalType": "Vakıf (1990)",
+      "status": "—",
+      "activity": "Erkek şiddetine karşı feminist dayanışma; Nisan 2026'da yayımlanan 2025 Faaliyet Raporu'nda 6284 sayılı Kanun, Medeni Kanun, şiddeti önleme mekanizmalarındaki yetersizlikler ve çocukların duygusal/gelişimsel desteği vurgusu."
+    },
+    {
+      "theme": "3.5",
+      "name": "Kadın Emeğini Değerlendirme Vakfı (KEDV)",
+      "legalType": "Vakıf (1986)",
+      "status": "Açık Açık, Afet Platformu bileşeni",
+      "activity": "Dar gelirli kadınların yerel kalkınma liderliği, kadın kooperatifçiliği, Mahalle Yuvaları, Türkiye Mülteci Konseyi kurucu üyeliği ve COP31 iklim-kadın savunuculuğu."
+    },
+    {
+      "theme": "3.5",
+      "name": "Türkiye Kadın Girişimciler Derneği (KAGİDER)",
+      "legalType": "Dernek (2002)",
+      "status": "Afet Platformu bileşeni",
+      "activity": "2025 Kadın Girişimcilik İzleme Raporu, 2026 Yatırımın Sosyal Getirisi Raporu; Ekim 2026'da Aile Bakanlığı, Gaziantep BB ve UN Women ortaklığı; Haziran 2026 Sabancı Vakfı & OECD netFWD filantropi etkinliği."
+    },
+    {
+      "theme": "3.5",
+      "name": "Kadın ve Demokrasi Vakfı (KADEM Vakfı)",
+      "legalType": "Vakıf",
+      "status": "İAYT",
+      "activity": "Kadın ve demokrasi odaklı kurumsal çalışmalar; 2025–2026 ve 2026–2027 dönem faaliyet programları."
+    },
+    {
+      "theme": "3.5",
+      "name": "Eşitlik İçin Kadın Platformu (EŞİK)",
+      "legalType": "Sivil İnisiyatif / Platform (2020)",
+      "status": "Yatay, hiyerarşisiz ulusal ağ",
+      "activity": "Türkiye genelinden kadın örgütlerini buluşturan ağ; Kasım 2026'da yargı paketleri, boşanma/nafaka hakkı, aile arabuluculuğu, çocuk koruma ve eşit yurttaşlık savunuculuğu."
+    },
+    {
+      "theme": "3.5",
+      "name": "FİSA Çocuk Hakları Merkezi",
+      "legalType": "Çocuk Hakları Merkezi",
+      "status": "—",
+      "activity": "Çocuğun yaşam hakkı ihlalleri izleme (Haziran–Ağustos 2026 medya taramasında en az 239 çocuk ölümü bilgi notu) ve Eylül 2025 mülteci psikososyal destek erişim araştırması."
+    },
+    {
+      "theme": "3.5",
+      "name": "Tüketici Hakları Derneği (THD) & TÜKODER",
+      "legalType": "Dernekler (1991 / 1990)",
+      "status": "THD: KYD; TÜKODER: TÜKON bileşeni",
+      "activity": "THD tüketici hakem heyetlerinin korunması ve enerji/tüketici hakları (yıllık 675 başvuru, 3 aktif şube); 35. yılını dolduran TÜKODER dijital mağduriyetler ve barınma hakkı savunuculuğu."
+    },
+    {
+      "theme": "3.5",
+      "name": "Uluslararası Şeffaflık Derneği",
+      "legalType": "Dernek",
+      "status": "Transparency International Türkiye",
+      "activity": "Şubat 2026'da 2025 Yolsuzluk Algı Endeksi, Ocak 2026'da 10 büyükşehri inceleyen Belediye İzleme Raporu-2, Mart 2026'da kamu ihalelerini izleyen Integrity Watch Türkiye, Haziran 2026 COP Dürüstlük İlkeleri ve Ekim 2026 Şeffaflık Okulu."
+    },
+    {
+      "theme": "3.6",
+      "name": "İstanbul Kültür Sanat Vakfı (İKSV)",
+      "legalType": "Vakıf (50+ yıllık)",
+      "status": "VMV, İAYT (müze bileti pulu)",
+      "activity": "İstanbul Bienali (2007–2026 sponsorluk döngüsü), İstanbul Festivalleri, 2025 Faaliyet Raporu ve 2025 Uluslararası Dolaşım Raporu."
+    },
+    {
+      "theme": "3.6",
+      "name": "Hacı Ömer Sabancı Vakfı (Sabancı Vakfı)",
+      "legalType": "Vakıf",
+      "status": "VMV (1973)",
+      "activity": "Türkiye'de sivil topluma 18 yıldır kesintisiz hibe sağlayan öncü vakıf (2007'den bu yana 238 proje); 78 yerleşimde 120+ kalıcı eser, 422 bin doğrudan / 6,8 milyon dolaylı erişim; \"Fark Yaratanlar\" ve \"Geleceğini Kuran Genç Kadınlar\"."
+    },
+    {
+      "theme": "3.6",
+      "name": "Vehbi Koç Vakfı (VKV)",
+      "legalType": "Vakıf",
+      "status": "VMV (1968)",
+      "activity": "Eğitim ve toplumsal kalkınma destekleri; VKV okulları, ERG ana desteği, TEGV Bilişim-Teknoloji Odaları yenileme sponsorluğu ve 2025 Faaliyet Raporu."
+    },
+    {
+      "theme": "3.6",
+      "name": "Suna ve İnan Kıraç Vakfı (Pera Müzesi & İAE)",
+      "legalType": "Vakıf",
+      "status": "—",
+      "activity": "Pera Müzesi 2025–2026 sergileri ve Ekim–Aralık 2026 ücretsiz rehberli koleksiyon turları, Türkçe işaret diliyle \"Pera Engelsiz\" programı ve 20. yılındaki İstanbul Araştırmaları Enstitüsü (İAE)."
+    },
+    {
+      "theme": "3.6",
+      "name": "Salt (Salt Beyoğlu & Salt Galata)",
+      "legalType": "Kültür ve Araştırma Kurumu",
+      "status": "—",
+      "activity": "2025–2026 sergileri (\"Barajdan Sızanlar\", \"Denizaşırı Özer Kabaş ve Zamanları\"), Salt Araştırma, IASPIS İstanbul Değişim Programı (2024–2026) ve ücretsiz kamusal forumlar."
+    },
+    {
+      "theme": "3.6",
+      "name": "Anadolu Kültür",
+      "legalType": "Kültür-Sanat Kuruluşu",
+      "status": "—",
+      "activity": "Kültürlerarası diyalog, gençlik sanat değişimleri ve sivil kültür-sanat projeleri."
+    },
+    {
+      "theme": "3.7",
+      "name": "Türkiye Teknoloji Takımı Vakfı (T3 Vakfı)",
+      "legalType": "Vakıf",
+      "status": "VMV",
+      "activity": "TEKNOFEST (9. yıl, 157 paydaş, 62 yarışma; 2025 İstanbul, 2026 Şanlıurfa/Güneydoğu ve Mavi Vatan); DENEYAP Atölyeleri (5 ülke, 86 il, 139 atölye); Bilim Türkiye (2026'da Esenler, Sürmene, Taşkent); T3 AI, T3 Girişim Merkezi ve 2026 Özdemir Bayraktar Milli Teknoloji Bursu."
+    },
+    {
+      "theme": "3.7",
+      "name": "Habitat Derneği",
+      "legalType": "Dernek (1997)",
+      "status": "81 ilde gönüllü ağı",
+      "activity": "Dijital dönüşüm ve kapsayıcılık; 2025–2026'da UNICEF ile \"Geleceği Eşitle Yapay Zekâ\", \"Meta ile Yapay Zekâ Dönüşüm\", öğretmenlere \"Yapay Zekâ Yıldızları\", \"Dijitalde Güvendeyim\" ve \"Dünya İçin Lazım\" e-atık eğitimleri."
+    },
+    {
+      "theme": "3.7",
+      "name": "Kodluyoruz Derneği",
+      "legalType": "Dernek & İktisadi İşletme (2016)",
+      "status": "Açık Açık (Sosyal Girişim)",
+      "activity": "Gençlere ve lise/üniversite öğrencilerine ücretsiz yazılım/yapay zekâ bootcamp'leri (Aralık 2026 IBM & AI Agents Bootcamp, Geleceği Kodlayanlar Ideathon, Amadeus 21. Yüzyıl Mentörlüğü)."
+    },
+    {
+      "theme": "3.7",
+      "name": "Teknolojide Kadın Derneği (Wtech)",
+      "legalType": "Dernek",
+      "status": "160+ kurumsal üye",
+      "activity": "Bugüne dek 4.500 kişiye teknik/vizyon eğitimi ve istihdam köprüsü; Wtech Akademi; Ekim 2026 AI & HUMANITY Kapsayıcı Gelecek Zirvesi; 2026 \"Gelecek Hayalim\" ortaklığı."
+    },
+    {
+      "theme": "3.7",
+      "name": "SistersLab (Bilim ve Teknolojide Kadın Derneği)",
+      "legalType": "Dernek",
+      "status": "—",
+      "activity": "13–18 yaş kız çocukları ve 18–35 yaş NEET genç kadınlara ücretsiz STEM, Python ve dijital beceri eğitimleri (2026 Ada Lovelace, Takeda ile STEM Kızlara İyi Gelecek, Sivil Düşün destekli eğitimler)."
+    },
+    {
+      "theme": "3.7",
+      "name": "Yapay Zekâ Politikaları Derneği (AIPA)",
+      "legalType": "Dernek (2021)",
+      "status": "—",
+      "activity": "Türkiye'nin yapay zekâ politikalarına odaklanan öncü bağımsız derneği; Haziran 2026 AI Tomorrow Summit ve Teknoloji Ekosistemi Stratejik Diyalog Toplantıları."
+    },
+    {
+      "theme": "3.7",
+      "name": "Türkiye Bilişim Vakfı (TBV) & Türkiye Bilişim Derneği (TBD)",
+      "legalType": "Vakıf / Dernek (TBD: 1971)",
+      "status": "—",
+      "activity": "TBV: Dijital Türkiye, Blockchain Türkiye, Başlangıç Noktası Platformu ve \"Gelecek Hayalim\" paydaşlığı; TBD: 54+ yıllık geçmişiyle bilişim politikaları ve e-dönüşüm çalışmaları."
+    },
+    {
+      "theme": "3.7",
+      "name": "Bilim Akademisi & Bilim Kahramanları Derneği",
+      "legalType": "Dernekler",
+      "status": "—",
+      "activity": "Bilim Akademisi: bilim insanlarınca yürütülen bilimsel gelişim projeleri; Bilim Kahramanları Derneği: çocuklar ve gençler için FIRST LEGO League ve Dünya Robot Olimpiyatı Türkiye organizasyonları."
+    },
+    {
+      "theme": "3.7",
+      "name": "GİRVAK (Türkiye Girişimcilik Vakfı) & Endeavor Türkiye",
+      "legalType": "Vakıf / Girişimcilik Ağı",
+      "status": "—",
+      "activity": "GİRVAK: 2026 Fellow, Challenger ve Fintech Fellow (Ödeal & 42 Türkiye iş birliği) burs/ağ programları ile Kasım 2026 10. yıl Giveback Gala; Endeavor Türkiye: girişimcilik ekosistemi ve İstanbul EX Retreat 2025."
+    },
+    {
+      "theme": "3.8",
+      "name": "Türkiye Üçüncü Sektör Vakfı (TÜSEV)",
+      "legalType": "Vakıf",
+      "status": "Mevzuat, filantropi ve araştırma",
+      "activity": "2025 Raporu: Banka dekontunun vakıf bağış makbuzu sayılması kazanımı; Mart 2025 Bireysel Bağışçılık Raporu; 200'e yakın paydaşlı 6. #PaylaşmaGünü; Mayıs 2026 Yardım Toplama Mevzuatı Raporu; 2026 Çalışan Bağışçılığı pilotu."
+    },
+    {
+      "theme": "3.8",
+      "name": "Sivil Toplum Geliştirme Merkezi Derneği (STGM)",
+      "legalType": "Dernek (2004)",
+      "status": "Kapasite geliştirme, hibe ve izleme",
+      "activity": "BİRLİKTE kurumsal destek programı, Antakya Ofisi (2026), Sivil Toplum Algısı Raporu (2024) ve 109 STK verisine dayanan Eylül 2026 Finansal Güçlenme Programı Raporu."
+    },
+    {
+      "theme": "3.8",
+      "name": "Açık Açık Derneği",
+      "legalType": "Dernek",
+      "status": "Şeffaflık ve hesap verebilirlik platformu",
+      "activity": "2025 Raporu: 145 doğrulanmış dernek/vakıf (%66 İstanbul, %88 İstanbul-Ankara-İzmir) ve 29 sosyal girişim (toplam 175+ kuruluş); 2021–2024 mali tablo kontrolleri, finansal yıl kilitleme, Adım Adım kabul desteği ve 10 maddelik Bağışçı Hakları Beyannamesi."
+    },
+    {
+      "theme": "3.8",
+      "name": "Adım Adım Derneği (İyilik Peşinde Koş — İPK)",
+      "legalType": "Dernek / Yardımseverlik Koşusu Platformu",
+      "status": "Spor odaklı bireysel kaynak geliştirme",
+      "activity": "Mart 2008'den bu yana 100+ STK, 1,4 milyon+ bağışçı, 140.000+ gönüllü koşucu (Eylül 2025) ile 600 milyon TL+ bağış; İstanbul Maratonu'nda 166 milyon TL+ (3,39 milyon Euro) ile Avrupa'da 3. sırada."
+    },
+    {
+      "theme": "3.8",
+      "name": "Sivil Toplum için Destek Vakfı (STDV)",
+      "legalType": "Vakıf (2015)",
+      "status": "Yerel hibe veren kuruluş (grantmaker)",
+      "activity": "2016–2025 arası 4.467 bağışçı desteğiyle 462 projeye 7.158.815 Euro hibe; CAF World Giving Report Türkiye ortağı; 2026 Kapasite Güçlendirme, Cansuyu ve Alanı Genişlet fonları."
+    },
+    {
+      "theme": "3.8",
+      "name": "AB Sivil Düşün Programı",
+      "legalType": "Avrupa Birliği Destek Programı",
+      "status": "Hak temelli esnek mikro destek",
+      "activity": "Kasım 2026'da yenilenen çağrısıyla Eylül 2025 – Nisan 2028 döneminde hak odaklı çalışan STK ve aktivistlere toplam 10.000 Euro'ya kadar esnek destek."
+    },
+    {
+      "theme": "3.8",
+      "name": "TSGA, İstasyonTEDÜ & Impact Hub İstanbul",
+      "legalType": "Ağ / Üniversite Merkezi / Sosyal Girişim Hub'ı",
+      "status": "Sosyal inovasyon ve sosyal girişimcilik",
+      "activity": "Türkiye Sosyal Girişimcilik Ağı (TSGA) Aralık 2025 Hukuk ve Sosyal Finansman Rehberleri; İstasyonTEDÜ kuluçka/araştırma; Impact Hub İstanbul (KRE-AKT 2026, EIT Foodback)."
+    },
+    {
+      "theme": "3.8",
+      "name": "Fongogo, Fonzip, Hangel & eSTK",
+      "legalType": "Dijital Altyapı / Bilgi Kütükleri",
+      "status": "Kitle fonlama, dijital bağış ve veri erişimi",
+      "activity": "Fongogo (ödül/bağış/paya dayalı kitle fonlama) ve Fonzip STK'lara dijital bağış altyapısı sunar; Hangel (Uluslararası Sosyal Fayda Derneği) ve eSTK açık STK/hibe kütükleri yayımlar."
+    },
+    {
+      "theme": "3.8",
+      "name": "Denge ve Denetleme Ağı (DDA)",
+      "legalType": "Katılımcı Demokrasi Ağı (2011/2012)",
+      "status": "Güçler ayrılığı ve demokratik izleme",
+      "activity": "İPM bünyesinde yüzlerce STK'yı buluşturan ağ, Ocak 2026 itibarıyla fon yokluğu sebebiyle sekreterya/iletişim aksaması yaşamış ve web sitesi 10 Ocak 2026'da erişime kapanmıştır (temsilci kapanmadıklarını, fon başvurularının sonucunu beklediklerini belirtmiştir)."
+    }
+  ],
+  "communities": [
+    {
+      "name": "Google Developer Groups (GDG) Türkiye",
+      "structure": "Gönüllü Teknoloji Toplulukları Ağı",
+      "focus": "Yazılım, yapay zekâ, bulut ve mobil geliştirme",
+      "activity": "İstanbul, Ankara, İzmir, Antalya, Kocaeli, Kütahya ve kampüs (GDG on Campus) toplulukları; Kasım–Aralık 2026'da DevFest 2026 sezonu (DevFest İzmir 5 Aralık 2026'da 2.500 katılımcı hedefi; DevFest İstanbul 19 Aralık 2026)."
+    },
+    {
+      "name": "Deep Learning Türkiye",
+      "structure": "Gönüllü Yapay Zekâ Topluluğu",
+      "focus": "Derin öğrenme, görüntü işleme, açık kaynak YZ",
+      "activity": "Türkiye'nin önde gelen yapay zekâ topluluklarından (GitHub 3,6 bin takipçi); üniversite yapay zekâ kulüplerine destek ve açık kaynak üretimi."
+    },
+    {
+      "name": "Türkiye Açık Kaynak Platformu (42 İstanbul & 42 Kocaeli)",
+      "structure": "Çok Paydaşlı Açık Kaynak Platformu",
+      "focus": "Açık kaynak yazılım ve akran öğrenimi",
+      "activity": "Bilişim Vadisi ve TÜBİTAK TÜSSİDE ortaklığında 90 paydaş, 7 sponsor, 21 kurucu üye, STK ve topluluk ağı; 18 yaş üstüne 7/24 ücretsiz yazılım okulları."
+    },
+    {
+      "name": "Fridays for Future Türkiye & İklim Öncüleri",
+      "structure": "Gençlik İklim Hareketi / Gençlik Örgütü",
+      "focus": "İklim adaleti ve sürdürülebilirlik",
+      "activity": "İklim krizine karşı gençlik grevleri ve yıllık bağlayıcı karbon-nötr plan talepleri; GoFor üyesi İklim Öncüleri'nin kesişimsel sürdürülebilirlik ve farkındalık çalışmaları."
+    },
+    {
+      "name": "Kuzey Ormanları Savunması & Kazdağları Ekoloji Platformu",
+      "structure": "Bölgesel Ekoloji Toplulukları",
+      "focus": "Orman, su havzası ve doğal ekosistem savunusu",
+      "activity": "İstanbul Kuzey Ormanları ve Kanal İstanbul karşıtı ekoloji forumları; Kazdağları bölgesinde çevre ve doğa koruma savunuculuğu."
+    },
+    {
+      "name": "Bisikletli Ulaşım Platformu (BUP) & Bisikletliler Derneği",
+      "structure": "Aktivist Platform / Ulusal Dernek (2008)",
+      "focus": "Sürdürülebilir kent içi ulaşım ve bisiklet kültürü",
+      "activity": "Yerel yönetimlerle katılımcı bisiklet yolu planlaması (Kadıköy İnönü Caddesi örneği); Bisikletliler Derneği'nin Kasım 2026 COP31 zirvesi katılımı ve ulusal bisiklet şenlikleri."
+    },
+    {
+      "name": "Şehir Dedektifi",
+      "structure": "Kent İnisiyatifi / Dernek",
+      "focus": "Çocukların sağlıklı ve güvenli çevre hakkı",
+      "activity": "Yaşanabilir kentler için araştırma, izleme, kapasite geliştirme ve savunuculuk; 2025 Faaliyet Raporu ve beyanname şeffaflığı."
+    },
+    {
+      "name": "BÜKOOP, Kadıköy Kooperatifi & Gıda Toplulukları",
+      "structure": "Tüketim Kooperatifleri & Gıda Toplulukları",
+      "focus": "Topluluk Destekli Tarım (TDT), temiz ve adil gıda",
+      "activity": "Boğaziçi Mensupları Tüketim Kooperatifi (BÜKOOP), Kadıköy Kooperatifi, Yeryüzü Derneği Gıda Toplulukları ve Kumkurdu Gıda Topluluğu; aracısız üretici-tüketici dayanışması ve Katılımcı Onay Sistemleri (KOS)."
+    },
+    {
+      "name": "Kadın Kooperatifleri (1.211 kooperatif)",
+      "structure": "Girişim ve İşletme Kooperatifleri",
+      "focus": "Yerel kalkınma ve kadın istihdamı",
+      "activity": "Basına yansıyan 2025 Ticaret Bakanlığı verilerine göre Türkiye genelinde 1.211 kadın kooperatifi bulunmaktadır; kamu politikalarında sosyal hizmet ve bakım alanlarında sosyal kooperatiflerin yaygınlaştırılması hedeflenmektedir."
+    },
+    {
+      "name": "Tiyatro Kooperatifi",
+      "structure": "Sosyal/Kültürel Kooperatif",
+      "focus": "Bağımsız sahne sanatları dayanışması",
+      "activity": "İstanbul'da sayısı 70'i aşan bağımsız tiyatro ortağını bir araya getiren kooperatif; Afet Platformu dayanışma iş birlikleri."
+    },
+    {
+      "name": "Teyit.org & Doğruluk Payı",
+      "structure": "Bağımsız Doğrulama Topluluğu / Girişim",
+      "focus": "Bilgi kirliliği ve dezenformasyonla mücadele",
+      "activity": "2016'dan bu yana çevrimiçi şüpheli bilgilerin ve kamuoyu iddialarının bağımsız metodolojiyle doğrulanması."
+    }
+  ],
+  "foreignPermits": [
+    {
+      "permit": "Temsilcilik Açma",
+      "count": 83,
+      "countNote": "83",
+      "examples": "Alman Vakıfları: Konrad-Adenauer-Stiftung, Friedrich-Ebert-Stiftung, Heinrich Böll Stiftung, Friedrich Naumann Vakfı. ABD Kuruluşları: German Marshall Fund, National Democratic Institute (NDI), International Republican Institute (IRI), Atlantic Council. Sınır İlleri İnsani Yardım: International Rescue Committee (IRC), Danish Refugee Council (DRC), CARE, Global Communities, Syria Relief and Development (Gaziantep, Hatay, Şanlıurfa, Kilis hattı). 2025 Yeni İzinler: Özbekistan Ticaret ve Sanayi Odası (Mayıs 2025), Azerbaycan Turizm Bürosu (Haziran 2025)."
+    },
+    {
+      "permit": "Şube Açma",
+      "count": 15,
+      "countNote": "15",
+      "examples": "Uluslararası Af Örgütü Türkiye Şubesi (İngiltere, 2001), Yeryüzü Doktorları, IEEE Worldwide Limited, Hürriyetçi Türk Alman Dostluk Cemiyeti (Almanya, 1994 — en eski kayıt), Orta Doğu Kültür Derneği (Japonya, 1997), S.O.S. Köpekli Arama-Kurtarma Derneği (Almanya, 2001), Dünya Ağrı Enstitüsü."
+    },
+    {
+      "permit": "Belirli Süreyle Faaliyette Bulunma",
+      "count": 5,
+      "countNote": "5",
+      "examples": "Save the Children International (Eylül 2023'ten itibaren 5 yıl, Türkiye geneli), World Vision International (Nisan 2025'ten itibaren 2 yıl, 4 sınır ili), Almanya Türk Toplumu (Kasım 2024'ten itibaren 2 yıl), People in Need ve Caritas Çek Cumhuriyeti (2 yıl)."
+    },
+    {
+      "permit": "Üst Kuruluş Üyeliği / Kuruluşu",
+      "count": 11,
+      "countNote": "11 (8 üye olma, 1 üst kuruluş kurma, 1 kurucu üyelik, 1 uluslararası üst kuruluş)",
+      "examples": "KKTC, Ukrayna, Irak ve Kazakistan derneklerinin üst kuruluş üyelikleri; 5 eğitim örgütünün kurduğu Uluslararası Avrasya Eğitimcileri Federasyonu; Uluslararası Emek Harekatı Konfederasyonu."
+    }
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "title": "Sivil toplum nedir? Türkiye'de STK'lar ve rakamlar - hangel",
+      "url": "https://hangel.org/tr/library/knowledge/civil-society"
+    },
+    {
+      "n": 2,
+      "title": "Tarihte Vakıflar - T.C. Vakıflar Genel Müdürlüğü",
+      "url": "https://www.vgm.gov.tr/kurumsal/tarihce/tarihte-vakiflar"
+    },
+    {
+      "n": 3,
+      "title": "Dayanışmadan Kalkınmaya: Kadın Kooperatifleri (1) – Nedir, Neden",
+      "url": "https://www.gazetepusula.net/yazarlar/fatih-kocak/dayanismadan-kalkinmaya-kadin-kooperatifleri-1-nedir-neden-onemli/2537/"
+    },
+    {
+      "n": 4,
+      "title": "Türkiye'de Faaliyet Alanlarına Göre Dernek Sayıları (29/06/2025)",
+      "url": "https://www.drdatastats.com/turkiyede-faaliyet-alanlarina-gore-dernek-sayilari/"
+    },
+    {
+      "n": 5,
+      "title": "İnsani Yardım ve Hak Temelli Çalışan Sivil Toplum Kuruluşlarında",
+      "url": "https://kapdem.org/insani-yardim-ve-hak-temelli-calisan-sivil-toplum-kuruluslarinda-surdurulebilirlik-kurumsal-dayaniklilik-etki-surekliligi-ve-yapisal-donusum"
+    },
+    {
+      "n": 6,
+      "title": "CIVICUS anketi: sivil toplum kuruluşlarının yüzde 34'ü fon kesintisi",
+      "url": "https://estk.org/gundem/civicus-anketi-sivil-toplum-kuruluslarinin-yuzde-34u-fon-kesintisi-nedeniyle-varligini-tehlikede-goruyor"
+    },
+    {
+      "n": 7,
+      "title": "Ahbap Derneği'ne yönelik soruşturmada savcılıktan yeni tespitler",
+      "url": "https://www.aa.com.tr/tr/gundem/ahbap-dernegine-yonelik-sorusturmada-savciliktan-yeni-tespitler/3999612"
+    },
+    {
+      "n": 8,
+      "title": "Araştırma: Haluk Levent, STK'lere Güveni Ne Kadar Sarstı?",
+      "url": "https://www.marketingturkiye.com.tr/haberler/arastirma/arastirma-haluk-levent-stklere-guveni-ne-kadar-sarsti/"
+    },
+    {
+      "n": 9,
+      "title": "Türkiye'de 100 binin üzerinde dernek bulunuyor - Anadolu Ajansı",
+      "url": "https://www.aa.com.tr/tr/gundem/turkiyede-100-binin-uzerinde-dernek-bulunuyor/3791999"
+    },
+    {
+      "n": 10,
+      "title": "102 BİN DERNEK! KİM NEYİN PEŞİNDE? - Üçüncü Göz Gazetesi",
+      "url": "https://www.ucuncugozgazetesi.com/102-bin-dernek-kim-neyin-pesinde-H1905955.htm"
+    },
+    {
+      "n": 11,
+      "title": "Spor Kulübü Dernek Farkı: 7405 Sayılı Kanun",
+      "url": "https://www.sarioglusefer.com/spor-kulubu-dernek-farki/"
+    },
+    {
+      "n": 12,
+      "title": "Spor Kulübü Beyannamesi 2026: Son Gün 31 Mart 2027 | Dernekçim",
+      "url": "https://dernekcim.com/rehber/spor-kulubu-beyannamesi/"
+    },
+    {
+      "n": 13,
+      "title": "7405 Sayılı Spor Kulüpleri ve Spor Federasyonları Kanunu",
+      "url": "https://www.ozgunhukuk.com/yayinlar/7405-sayili-spor-kulupleri-ve-spor-federasyonlari-kanunu-kapsaminda-spor-anonim-sirketleri"
+    },
+    {
+      "n": 14,
+      "title": "Faaliyet Alanlarına ve Bölgelere Göre Dernekler - Sosyal Veri",
+      "url": "https://sosyalveri.net/analiz/faaliyet-alanlarina-ve-bolgelere-gore-dernekler"
+    },
+    {
+      "n": 15,
+      "title": "Sivil Toplum Veri Tablosu - Sivil Atlas",
+      "url": "http://sivilatlas.org/table_index.php"
+    },
+    {
+      "n": 16,
+      "title": "Dini dernek sayısı patladı - BirGün Gazetesi",
+      "url": "https://www.birgun.net/haber/dini-dernek-sayisi-patladi-54248"
+    },
+    {
+      "n": 17,
+      "title": "KENTLİLEŞME SÜRECİNDE HEMŞEHRİ DERNEKLERİNİN ROLÜ",
+      "url": "https://stkdestek.org/wp-content/uploads/2025/12/Kentlilesme-surecinde-hemsehri-derneklerinin-rolu-Bursa-ornegi.pdf"
+    },
+    {
+      "n": 18,
+      "title": "sivil-toplum-strateji-belgesi-ve-eylem-plani-2022-2026 ... - bluesyemre",
+      "url": "https://bluesyemre.wordpress.com/wp-content/uploads/2022/01/sivil-toplum-strateji-belgesi-ve-eylem-plani-2022-2026-1.pdf"
+    },
+    {
+      "n": 19,
+      "title": "FAAL OLAN BÖLGE DERNEKLERİNE İLİŞKİN AÇIK",
+      "url": "https://sahamerkezi.org/wp-content/uploads/2020/12/DERNEK-BOLGE-DAGILIM-NITELIK-RAPORU-2015_2020-1.pdf"
+    },
+    {
+      "n": 20,
+      "title": "Sayısal Göstergelerle Türkiye'de Vakıflar - Sosyal Veri",
+      "url": "https://sosyalveri.net/analiz/sayisal-gostergelerle-turkiyede-vakiflar"
+    },
+    {
+      "n": 21,
+      "title": "5737 sayılı Vakıflar Kanunu - Hukuksal Eğitim",
+      "url": "https://www.hukuksalegitim.com/mevzuat/5737-sayili-vakiflar-kanunu"
+    },
+    {
+      "n": 22,
+      "title": "VAKIF VE İKTİSAT - Vakıflar Genel Müdürlüğü",
+      "url": "https://cdn.vgm.gov.tr/yayin/dergi/muhtelif/vakif-ve-iktisat-sempozyum.pdf"
+    },
+    {
+      "n": 23,
+      "title": "VAKIF KURULUŞU - Bekir Yıldırım SMMM",
+      "url": "https://www.bekiryildirimsmmm.com/?Syf=26&Syz=789045&/VAKIF-KURULU%C5%9EU"
+    },
+    {
+      "n": 24,
+      "title": "Vakıflarda Vergi Muafiyeti | Tax Guide Sirküler",
+      "url": "https://www.taxguideymm.com/tr/sirkulerler/vakiflarda-vergi-muafiyeti"
+    },
+    {
+      "n": 25,
+      "title": "izin almadan yardım toplayabilecek dernekler kimlerdir? - STK Destek",
+      "url": "https://stkdestek.org/izin-almadan-yardim-toplayabilecek-dernekler-kimlerdir/"
+    },
+    {
+      "n": 26,
+      "title": "TEV | Türk Eğitim Vakfı",
+      "url": "https://www.tev.org.tr/"
+    },
+    {
+      "n": 27,
+      "title": "Geleceğin Yetkinliklerini Birlikte İnşa Ediyoruz - YetGen",
+      "url": "https://yetkingencler.com/faaliyetlerimiz"
+    },
+    {
+      "n": 28,
+      "title": "Hayata Destek 2025 Faaliyet Raporu yayında",
+      "url": "https://www.hayatadestek.org/duyurular/hayata-destek-2025-faaliyet-raporu-yayinda/"
+    },
+    {
+      "n": 29,
+      "title": "COP31 Türkiye Antalya - Greenpeace",
+      "url": "https://www.greenpeace.org/turkey/cop31/"
+    },
+    {
+      "n": 30,
+      "title": "CANLI: COP31 Günlüğü - Greenpeace Türkiye",
+      "url": "https://www.greenpeace.org/turkey/blog/cop31-gunlugu/"
+    },
+    {
+      "n": 31,
+      "title": "COP31: Türkiye ve Avustralya'dan Fosil Yakıtlardan Çıkış Çağrısı",
+      "url": "https://iklimagi.org/cop31-turkiye-avustralya-fosil-yakitlardan-cikis-cagrisi/"
+    },
+    {
+      "n": 32,
+      "title": "Manisa mahkemesi, TİGEM eliyle Marmara Gölü'nü tarıma açan ÇED kararını iptal etti",
+      "url": "https://www.sondakika.com/guncel/haber-manisa-mahkemesi-tigem-eliyle-marmara-golu-nu-tari-20484053/"
+    },
+    {
+      "n": 33,
+      "title": "Sokakta yaşayan hayvanları besleme yasağına mahkemeden iptal",
+      "url": "https://www.cumhuriyet.com.tr/turkiye/sokakta-yasayan-hayvanlari-besleme-yasagina-mahkemeden-iptal-2542137"
+    },
+    {
+      "n": 34,
+      "title": "Hayvan beslenmesinin yasaklanmasına dair idare mahkemesine",
+      "url": "https://www.haytap.org/tr/hayvan-beslenmesinin-yasaklanmasina-dair-idare-mahkemesine-haytap-olarak-actigimiz-dava-2025-kasim-"
+    },
+    {
+      "n": 35,
+      "title": "Türkiye'de Sivil Toplum Algısı",
+      "url": "https://www.stgm.org.tr/sites/default/files/2024-11/sivil-toplum-algisi-raporu-2024-dijital.pdf"
+    },
+    {
+      "n": 36,
+      "title": "T3 Vakfı",
+      "url": "https://t3vakfi.org/"
+    },
+    {
+      "n": 37,
+      "title": "AI & HUMANITY – Kapsayıcı Gelecek Zirvesi 2026 - Kariyer Pusulan",
+      "url": "https://kariyerpusulan.com/programlar/ai-humanity-kapsayici-gelecek-zirvesi-2026"
+    },
+    {
+      "n": 38,
+      "title": "Tekirdağ'da öğretmenlere yapay zeka eğitimi Ebru Nayim Fen Lisesi'nde veriliyor",
+      "url": "https://www.sondakika.com/guncel/haber-tekirdag-da-ogretmenlere-yapay-zeka-egitimi-ebru-n-20467072/"
+    },
+    {
+      "n": 39,
+      "title": "Programlar - Kodluyoruz",
+      "url": "https://www.kodluyoruz.org/programlar"
+    },
+    {
+      "n": 40,
+      "title": "Platform Kuruluş İşlemleri - Sivil Toplumla İlişkiler Genel Müdürlüğü",
+      "url": "https://www.siviltoplum.gov.tr/ankara/platform-kurulus-islemleri"
+    },
+    {
+      "n": 41,
+      "title": "YABANCI STK - Sivil Toplumla İlişkiler Genel Müdürlüğü",
+      "url": "https://www.siviltoplum.gov.tr/yabanci-stk"
+    },
+    {
+      "n": 42,
+      "title": "Türkiye'de Faaliyetine İzin Verilen Yabancı Sivil Toplum Kuruluşları",
+      "url": "https://www.drdatastats.com/turkiyede-faaliyetine-izin-verilen-yabanci-sivil-toplum-kuruluslari-29-10-2022/"
+    },
+    {
+      "n": 43,
+      "title": "Si̇vi̇l Toplum Kuruluşlarinin Di̇ji̇tal İti̇bar Yöneti̇mi̇ Ve",
+      "url": "https://www.scribd.com/document/855642491/Si-vi-l-Toplum-Kurulu%C5%9Flarinin-Di-ji-tal-i-ti-bar-Yoneti-mi-Ve-Algisi-Tuki-ye-Deki-Kadin-Odakli-Stk-Lar-Uzeri-ne-Bi-r-Ara%C5%9Ftirma"
+    },
+    {
+      "n": 44,
+      "title": "Türkiye'deki 5 yabancı vakıf temsilciliği - eSTK",
+      "url": "https://estk.org/vakiflar/yabanci"
+    },
+    {
+      "n": 45,
+      "title": "CAF World Giving Report 2025.pdf - Fondation de France",
+      "url": "https://www.fondationdefrance.org/images/pdf/2025/CAF%20World%20Giving%20Report%202025.pdf"
+    },
+    {
+      "n": 46,
+      "title": "Most Charitable Countries 2026 - World Population Review",
+      "url": "https://worldpopulationreview.com/country-rankings/most-charitable-countries"
+    },
+    {
+      "n": 47,
+      "title": "CAF World Giving Report 2025 - Philanthropy Age",
+      "url": "https://www.philanthropyage.org/articles/caf-world-giving-report-2025/"
+    },
+    {
+      "n": 48,
+      "title": "Bireysel Bağışçılık ve Hayırseverlik Raporu | TÜSEV",
+      "url": "https://bireyselbagiscilikvehayirseverlik.tusev.org.tr/"
+    },
+    {
+      "n": 49,
+      "title": "Ahbap skandalı - Taha Akyol - KARAR",
+      "url": "https://www.karar.com/yazarlar/taha-akyol/ahbap-skandali-1608582"
+    },
+    {
+      "n": 50,
+      "title": "Fatih Altaylı: Haluk Levent Ahbap bağışlarının hesabını vermeli",
+      "url": "https://mansethaber.com/news/fatih-altayli-haluk-levent-ahbap-bagislarinin-hesabini-vermeli"
+    },
+    {
+      "n": 51,
+      "title": "Kurumsallaşan iyilik ve sarsılan güven - Independent Türkçe",
+      "url": "https://www.indyturk.com/node/780125/t%C3%BCrki%CC%87yeden-sesler/kurumsalla%C5%9Fan-iyilik-ve-sars%C4%B1lan-g%C3%BCven"
+    },
+    {
+      "n": 52,
+      "title": "Adliye'ye sevk edilen Haluk Levent'in ifadesi ortaya çıktı! - Son",
+      "url": "https://www.cumhuriyet.com.tr/turkiye/son-dakika-ahbap-dernegi-sorusturmasi-adliye-sevk-edilen-haluk-levent-in-ifadesi-ortaya-cikti-2520965"
+    },
+    {
+      "n": 53,
+      "title": "Son dakika haberi: Haluk Levent tutuklandı! Levent'in ifadesi ortaya",
+      "url": "https://www.hurriyet.com.tr/gundem/ahbap-dernegine-sorusturma-haluk-leventin-de-aralarinda-oldugu-23-kisi-adliyede-43240226"
+    },
+    {
+      "n": 54,
+      "title": "Haluk Levent ve AHBAP dosyası: İddialar, soruşturmalar ve",
+      "url": "https://gazeteoksijen.com/turkiye/haluk-levent-ve-ahbap-dosyasi-iddialar-sorusturmalar-ve-tartismalarin-kronolojisi-282167"
+    },
+    {
+      "n": 55,
+      "title": "Haluk Levent Neden Gözaltına Alındı? AHBAP Soruşturmasının",
+      "url": "https://www.elci.av.tr/makale/haluk-levent-neden-gozaltina-alindi-ahbap-sorusturmasinin-hukuki-boyutu-126"
+    },
+    {
+      "n": 56,
+      "title": "Derneklerin Yurt Dışından Yardım Alması 2026 | Bildirim, Denetim",
+      "url": "https://hukukcularevi.com/yurt-disi-bagis-dernek-vakif-denetim-7262/"
+    },
+    {
+      "n": 57,
+      "title": "Derneklere 2026 Müjdesi: Hibe Destekli Proje Başvuruları Başladı",
+      "url": "https://www.sebingundem.com/haber/derneklere-2026-mujdesi-hibe-destekli-proje-basvurulari-basladi-18995.html"
+    },
+    {
+      "n": 58,
+      "title": "Bingöl Derneklerinden Rekor Başarı: 10 Projeye 6.6 Milyon TL Hibe",
+      "url": "https://www.bingolsurmanset.com/bingol-derneklerinden-rekor-basari-10-projeye-66-milyon-tl-hibe"
+    },
+    {
+      "n": 59,
+      "title": "Amerika'nın desteğini geri çekmesi küresel iklim finansmanını zora",
+      "url": "https://sosyalup.net/amerikanin-destegini-geri-cekmesi-kuresel-iklim-finansmanini-zora-sokacak/"
+    },
+    {
+      "n": 60,
+      "title": "Medyayı ve sivil toplumu bekleyen tehlike: \"Etki ajanlığı\" tasarısı",
+      "url": "https://www.expressioninterrupted.com/tr/soylesi-medyayi-ve-sivil-toplumu-bekleyen-tehlike-etki-ajanligi-tasarisi/"
+    },
+    {
+      "n": 61,
+      "title": "TSRS Uyumlu SÜRDÜRÜLEBİLİRLİK RAPORU 2025",
+      "url": "https://www.isiklarenerjiyapiholding.com.tr/dosyalar/2026/07/2025-Yili-Isiklar-Enerji-TSRS-uyumlu-Surdurulebilirlik-raporu.pdf"
+    },
+    {
+      "n": 62,
+      "title": "2025 TSRS Uyumlu Entegre Faaliyet Raporu | PDF - Scribd",
+      "url": "https://www.scribd.com/document/1069844144/2025-TSRS-Uyumlu-Entegre-Faaliyet-Raporu"
+    },
+    {
+      "n": 63,
+      "title": "Alarko Holding 2025 Sürdürülebilirlik Raporu",
+      "url": "https://www.alarko.com.tr/media/b1dj4ouw/alarko-holding-2025-gri-uyumlu-suerdueruelebilirlik-raporu.pdf"
+    },
+    {
+      "n": 64,
+      "title": "tupras-2025-entegre-faaliyet-raporu.pdf - Tüpraş",
+      "url": "https://www.tupras.com.tr/assets/uploads/entegre-faaliyet/tupras-2025-entegre-faaliyet-raporu.pdf"
+    },
+    {
+      "n": 65,
+      "title": "Yardım Toplama Yetkisi Sorgulama - İçişleri Bakanlığı",
+      "url": "https://www.turkiye.gov.tr/icisleri-ddb-yardim-toplama-yetki-sorgu"
+    },
+    {
+      "n": 66,
+      "title": "Dernek Sorgulama - İçişleri Bakanlığı - e-Devlet Kapısı",
+      "url": "https://www.turkiye.gov.tr/icisleri-ddb-dernek-sorgulama"
+    },
+    {
+      "n": 67,
+      "title": "Arama - e-Devlet Kapısı",
+      "url": "https://www.turkiye.gov.tr/arama?aranan=%E6%97%A5%E6%9C%ACb1%E7%AF%AE%E7%90%83%E6%AF%94%E8%B5%9B%E7%9B%B4%E6%92%AD,%E7%9C%8B%E7%AF%AE%E7%90%83%E6%AF%94%E8%B5%9B%E7%9A%84app%E5%85%8D%E8%B4%B9,%E7%AF%AE%E7%90%83%E9%A6%86%E5%A4%96%E7%AB%8B%E9%9D%A2,%E7%AF%AE%E7%90%83%E9%A6%86%E7%85%A7%E5%BA%A6,%E5%B0%8F%E9%A9%AC%E5%88%BA%E7%AF%AE%E7%90%83%E9%A6%86%E7%AD%89%E6%AC%A2%E8%BF%8E%E8%AE%BF%E9%97%AE%E4%BD%93%E8%82%B2%E7%99%BE%E7%A7%91%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99:www.ty.gs"
+    },
+    {
+      "n": 68,
+      "title": "Dernek Üyeliği Sorgulama ve Sonlandırma - e-Devlet Kapısı",
+      "url": "https://www.turkiye.gov.tr/icisleri-dernek-uyeligi-sorgulama-ve-sonlandirma"
+    },
+    {
+      "n": 69,
+      "title": "e-devlet - Sivil Toplumla İlişkiler Genel Müdürlüğü",
+      "url": "https://www.siviltoplum.gov.tr/e-devlet"
+    },
+    {
+      "n": 70,
+      "title": "Online İşlemler - Sivil Toplumla İlişkiler Genel Müdürlüğü",
+      "url": "https://www.siviltoplum.gov.tr/online-islemler"
+    },
+    {
+      "n": 71,
+      "title": "Sıkça Sorulan Sorular - T.C. Vakıflar Genel Müdürlüğü",
+      "url": "https://www.vgm.gov.tr/sikca-sorulan-sorular"
+    },
+    {
+      "n": 72,
+      "title": "faaliyet belgesinin vbys 2.0 üzerinden alınması hakkında",
+      "url": "https://www.vgm.gov.tr/duyurular/faaliyet-belgesinin-vbys-20-uzerinden-alinmasi-hakkinda"
+    },
+    {
+      "n": 73,
+      "title": "Kullanıcı Adı Şifre - Vakıflar Genel Müdürlüğü",
+      "url": "https://cdn.vgm.gov.tr/duyuru/duyuru_6977_281125/faaliyet-belgesi-uyguylama-kullanim-kilavuzu.pdf"
+    },
+    {
+      "n": 74,
+      "title": "Kamu Yararına Çalışan Dernekler",
+      "url": "https://www.siviltoplum.gov.tr/kamu-yararina-calisan-dernekler"
+    },
+    {
+      "n": 75,
+      "title": "VERGİ MUAFİYETİ TANINAN VAKIFLARIN LİSTESİ",
+      "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/Vak%C4%B1flarListesi.pdf"
+    },
+    {
+      "n": 76,
+      "title": "İzin Almadan Yardım Toplama Hakkına Sahip Kuruluşlar",
+      "url": "https://www.siviltoplum.gov.tr/izin-almadan-yardim-toplama-hakkina-sahip-kuruluslar"
+    },
+    {
+      "n": 77,
+      "title": "AÇIK AÇIK DERNEĞİ FAALİYET RAPORU - Açık Açık Platformu",
+      "url": "https://acikacik.org/stk/uploads/report/AA-FaaliyetRaporu-2025_V1.pdf"
+    }
+  ],
+  "generatedFrom": "stk-raporu-2026-12.md"
+}

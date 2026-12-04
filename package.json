@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test:db": "node supabase/tests/rls.test.mjs",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:bundle": "node scripts/bundle-migrations.mjs",
+    "report:import": "python3 scripts/import-stk-report.py data/stk-raporu-2026-12.md src/data/stk-report.json"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

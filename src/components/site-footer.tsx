@@ -9,6 +9,7 @@ const COLUMNS = [
       { href: '/panel', label: 'Kurucu paneli' },
       { href: '/linkler', label: 'Link dizini' },
       { href: '/harita', label: 'Topluluk haritası' },
+      { href: '/raporlar', label: 'Sivil toplum raporu' },
       { href: '/#yolculuk', label: 'Kurucu Kampı' },
     ],
   },

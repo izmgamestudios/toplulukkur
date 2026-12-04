@@ -20,10 +20,12 @@ export const MEGA_MENU: NavGroup[] = [
     label: 'Keşfet',
     intro: 'Yakınındaki ya da dünyanın öbür ucundaki toplulukları bul.',
     items: [
+      { href: '/raporlar', title: 'Sivil toplum raporu', description: 'Dernek, vakıf ve STK sayıları, il dağılımı, envanter' },
       { href: '/harita', title: 'Topluluk haritası', description: 'OpenStreetMap üzerinde yerel buluşma noktaları' },
       { href: '/linkler?kapsam=local', title: 'Yerel topluluklar', description: 'Şehrindeki gruplar ve başvurular' },
       { href: '/linkler?kapsam=national', title: 'Ulusal topluluklar', description: 'Ülke çapındaki kanallar' },
       { href: '/linkler?kapsam=international', title: 'Uluslararası', description: 'Sınır tanımayan topluluklar' },
+      { href: '/raporlar#envanter', title: 'STK envanteri', description: '78 kuruluş, tema ve statüye göre aranabilir' },
     ],
   },
   {

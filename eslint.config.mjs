@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored third-party libraries of the static GitHub Pages demo.
+    "demo/vendor/**",
   ]),
 ]);
 

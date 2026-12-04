@@ -1,7 +1,9 @@
+// next.config.ts
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Self-contained server bundle for the Docker image (Coolify).
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
