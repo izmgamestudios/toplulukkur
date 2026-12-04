@@ -353,4 +353,22 @@ check('nobody forges audit rows', await as('authenticated',ROOT,()=>expectErr(()
 
 check('admin loads one member', (await as('authenticated',ROOT,()=>q(`select email from admin_member('${U1}')`))).rows[0].email==='ayse@x.com');
 check('member cannot load member detail', await as('authenticated',U1,()=>expectErr(()=>q(`select * from admin_member('${U2}')`),/not_authorized/)));
+
+// ---- ads, scope, platform posts (20261205030000) ----
+check('member cannot create ad', await as('authenticated',U1,()=>expectErr(()=>q(`insert into ads(slot,title,target_url) values ('header','X Sponsor','https://example.org')`),/row-level security/)));
+await as('authenticated',ROOT,()=>q(`insert into ads(slot,title,target_url,label) values ('header','Aktif Sponsor','https://example.org','destekci'),('footer','Pasif','https://example.org','sponsor')`));
+await as('authenticated',ROOT,()=>q(`update ads set is_active=false where title='Pasif'`));
+await as('authenticated',ROOT,()=>q(`insert into ads(slot,title,target_url,starts_at,ends_at) values ('feed','Bitmiş','https://example.org', now()-interval '3 days', now()-interval '1 day'), ('feed','Gelecek','https://example.org', now()+interval '1 day', null)`));
+const adsAnon=(await as('anon',null,()=>q(`select title from ads order by title`))).rows.map(r=>r.title);
+check('anon sees only active ads in their window', adsAnon.length===1 && adsAnon[0]==='Aktif Sponsor');
+check('admin sees all ads', (await as('authenticated',ROOT,()=>q(`select count(*)::int n from ads`))).rows[0].n===4);
+check('ad slot is validated', await as('authenticated',ROOT,()=>expectErr(()=>q(`insert into ads(slot,title,target_url) values ('banner','Yanlış','https://example.org')`),/check constraint/)));
+check('ad target must be https', await as('authenticated',ROOT,()=>expectErr(()=>q(`insert into ads(slot,title,target_url) values ('header','Yanlış','javascript:alert(1)')`),/check constraint/)));
+check('member cannot edit ads', (await as('authenticated',U1,()=>q(`update ads set title='hack' returning id`))).rows.length===0);
+check('owner sets community scope', (await as('authenticated',A,()=>q(`update communities set scope='local' where id=$1 returning scope`,[cid]))).rows[0].scope==='local');
+check('member cannot publish platform post', await as('authenticated',U1,()=>expectErr(()=>q(`insert into platform_posts(title) values ('Duyuru')`),/row-level security/)));
+await as('authenticated',ROOT,()=>q(`insert into platform_posts(title,body,link_url,pinned) values ('Hoş geldiniz','İlk duyuru','/sss',true),('Gizli','x',null,false)`));
+await as('authenticated',ROOT,()=>q(`update platform_posts set status='hidden' where title='Gizli'`));
+check('anon reads published platform posts only', (await as('anon',null,()=>q(`select title from platform_posts`))).rows.map(r=>r.title).join()==='Hoş geldiniz');
+check('platform post link must be internal path or https', await as('authenticated',ROOT,()=>expectErr(()=>q(`insert into platform_posts(title,link_url) values ('Kötü','//evil.example')`),/check constraint/)));
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail?1:0);

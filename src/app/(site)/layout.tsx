@@ -6,6 +6,7 @@ import { BottomNav, BottomNavFallback } from '@/components/nav/bottom-nav';
 import { MegaMenu } from '@/components/nav/mega-menu';
 import { MegaMenuData } from '@/components/nav/mega-menu-data';
 import { TopNav, TopNavFallback } from '@/components/nav/top-nav';
+import { AdSlot } from '@/components/ads/ad-slot';
 import { HelpChat } from '@/components/help-chat';
 import { SiteFooter } from '@/components/site-footer';
 import { DEFAULT_NAV_ITEMS } from '@/lib/navigation';
@@ -40,9 +41,12 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
           </Suspense>
         </div>
       </header>
+      <AdSlot slot="header" className="mx-auto w-full max-w-6xl px-4 pt-3" />
       <div id="icerik" className="flex-1">
         {children}
       </div>
+      <AdSlot slot="footer" className="mx-auto w-full max-w-6xl px-4 pb-6" />
+      <AdSlot slot="popup" />
       <SiteFooter />
       <HelpChat />
       <Suspense fallback={<BottomNavFallback />}>

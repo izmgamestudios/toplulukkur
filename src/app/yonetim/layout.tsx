@@ -43,6 +43,8 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
     {
       label: 'Site',
       items: [
+        { href: '/yonetim/akis', label: 'Akış gönderileri', icon: 'image' },
+        { href: '/yonetim/reklamlar', label: 'Sponsor alanları', icon: 'link' },
         { href: '/yonetim/menu', label: 'Mega menü', icon: 'compass' },
         { href: '/harita', label: 'Harita', icon: 'map' },
         { href: '/kurallar', label: 'Kurallar ve sorumluluk', icon: 'book' },

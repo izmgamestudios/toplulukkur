@@ -92,6 +92,7 @@ type CommunityRow = {
   waiver_text: string | null;
   consent_text: string | null;
   approval_status: ApprovalStatus;
+  scope: LinkScope | null;
   approved_at: string | null;
   rejection_reason: string | null;
   country_code: string | null;
@@ -160,6 +161,36 @@ export type Database = {
   };
   public: {
     Tables: {
+      ads: {
+        Row: AdRow;
+        Insert: {
+          slot: AdSlotId;
+          label?: AdLabel;
+          title: string;
+          body?: string | null;
+          image_url?: string | null;
+          target_url: string;
+          is_active?: boolean;
+          starts_at?: string;
+          ends_at?: string | null;
+          sort_order?: number;
+        };
+        Update: Partial<Omit<AdRow, 'id' | 'created_at' | 'created_by'>>;
+        Relationships: [];
+      };
+      platform_posts: {
+        Row: PlatformPostRow;
+        Insert: {
+          title: string;
+          body?: string | null;
+          image_url?: string | null;
+          link_url?: string | null;
+          pinned?: boolean;
+          status?: 'published' | 'hidden';
+        };
+        Update: Partial<Omit<PlatformPostRow, 'id' | 'created_at' | 'created_by'>>;
+        Relationships: [];
+      };
       user_accounts: {
         Row: UserAccountRow;
         Insert: never;
@@ -667,4 +698,37 @@ export type AdminMemberCommunityRow = {
   name: string;
   role: MemberRole;
   joined_at: string;
+};
+
+export type AdSlotId =
+  | 'header' | 'sidebar' | 'feed' | 'list_top' | 'list_bottom'
+  | 'content_top' | 'content_bottom' | 'footer' | 'popup';
+export type AdLabel = 'sponsor' | 'destekci';
+
+export type AdRow = {
+  id: string;
+  slot: AdSlotId;
+  label: AdLabel;
+  title: string;
+  body: string | null;
+  image_url: string | null;
+  target_url: string;
+  is_active: boolean;
+  starts_at: string;
+  ends_at: string | null;
+  sort_order: number;
+  created_by: string | null;
+  created_at: string;
+};
+
+export type PlatformPostRow = {
+  id: string;
+  title: string;
+  body: string | null;
+  image_url: string | null;
+  link_url: string | null;
+  pinned: boolean;
+  status: 'published' | 'hidden';
+  created_by: string | null;
+  created_at: string;
 };

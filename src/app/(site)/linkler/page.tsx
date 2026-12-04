@@ -1,4 +1,5 @@
 // src/app/(site)/linkler/page.tsx
+import { AdSlot } from '@/components/ads/ad-slot';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -24,6 +25,7 @@ export default function LinksDirectoryPage({ searchParams }: PageProps<'/linkler
         Resmi, yerel, ulusal ve uluslararası toplulukların onaylı kayıt formları, web siteleri, e-posta, telefon ve sosyal
         medya kanalları. Konuma ve platforma göre filtrele.
       </p>
+      <AdSlot slot="list_top" className="mt-6" />
       <Suspense fallback={<div className="mt-8 h-40 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <OfficialCommunities />
       </Suspense>
@@ -31,6 +33,7 @@ export default function LinksDirectoryPage({ searchParams }: PageProps<'/linkler
       <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <Directory searchParams={searchParams} />
       </Suspense>
+      <AdSlot slot="list_bottom" className="mt-10" />
     </main>
   );
 }

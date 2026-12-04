@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { HomeFeed } from '@/components/home/home-feed';
+import { HomeStrips } from '@/components/home/home-strips';
 
 export default function HomePage() {
   return (
@@ -24,6 +25,10 @@ export default function HomePage() {
           <HomeFeed />
         </Suspense>
       </section>
+
+      <Suspense fallback={<div className="mt-8 h-56 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
+        <HomeStrips />
+      </Suspense>
 
       <section aria-labelledby="girisim-baslik" className="mt-10 grid gap-4 rounded-3xl border border-line bg-white p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
         <div>

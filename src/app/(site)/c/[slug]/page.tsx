@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { LinkTypeBadge, LocationLabel } from '@/components/link-badge';
+import { AdSlot } from '@/components/ads/ad-slot';
 import { EditDock } from '@/components/edit-dock';
 import { VerifiedBadge } from '@/components/verified-badge';
 import { getCurrentUser } from '@/lib/auth';
@@ -24,9 +25,12 @@ const TYPE_ORDER: LinkType[] = ['website', 'email', 'phone', 'form', 'whatsapp',
 export default function PublicCommunityPage({ params, searchParams }: PageProps<'/c/[slug]'>) {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 md:py-12">
+      <AdSlot slot="content_top" className="mb-6" />
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-white" aria-busy="true" />}>
         <PublicCommunity params={params} searchParams={searchParams} />
       </Suspense>
+      <AdSlot slot="content_bottom" className="mt-8" />
+      <AdSlot slot="sidebar" className="mt-6 max-w-sm" />
     </main>
   );
 }
