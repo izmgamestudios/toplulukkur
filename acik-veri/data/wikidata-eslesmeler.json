@@ -1,0 +1,222 @@
+{
+  "darussafaka-cemiyeti": {
+    "qid": "Q2676582",
+    "website": "https://www.darussafaka.org",
+    "city": ""
+  },
+  "turk-egitim-dernegi": {
+    "qid": "Q131429920",
+    "website": "https://www.ted.org.tr",
+    "city": ""
+  },
+  "turk-egitim-vakfi": {
+    "qid": "Q6084094",
+    "website": "http://www.tev.org.tr/",
+    "city": ""
+  },
+  "turkiye-egitim-gonulluleri-vakfi": {
+    "qid": "Q6097991",
+    "website": "http://www.tegv.org/tr",
+    "city": ""
+  },
+  "cagdas-yasami-destekleme-dernegi": {
+    "qid": "Q6065140",
+    "website": "https://www.cydd.org.tr",
+    "city": ""
+  },
+  "anne-cocuk-egitim-vakfi": {
+    "qid": "Q6046590",
+    "website": "https://www.acev.org",
+    "city": ""
+  },
+  "koruncuk-vakfi": {
+    "qid": "Q131429923",
+    "website": "https://www.koruncuk.org",
+    "city": ""
+  },
+  "toplum-gonulluleri-vakfi": {
+    "qid": "Q6095653",
+    "website": "https://www.tog.org.tr",
+    "city": ""
+  },
+  "turkiye-diyanet-vakfi": {
+    "qid": "Q19310322",
+    "website": "https://tdv.org/tr-TR/",
+    "city": ""
+  },
+  "turk-kizilay": {
+    "qid": "Q1059602",
+    "website": "https://www.kizilay.org.tr/",
+    "city": "Ankara"
+  },
+  "ihh-insani-yardim-vakfi": {
+    "qid": "Q343978",
+    "website": "http://www.ihh.org.tr/",
+    "city": "İstanbul"
+  },
+  "akut-arama-kurtarma-dernegi": {
+    "qid": "Q294286",
+    "website": "https://akut.org.tr",
+    "city": "Şişli"
+  },
+  "hayata-destek-dernegi": {
+    "qid": "Q131429925",
+    "website": "https://www.hayatadestek.org",
+    "city": ""
+  },
+  "temel-ihtiyac-dernegi": {
+    "qid": "Q131429926",
+    "website": "https://www.tider.org",
+    "city": ""
+  },
+  "ahbap-dernegi": {
+    "qid": "Q85967603",
+    "website": "https://www.ahbap.org/",
+    "city": ""
+  },
+  "losev": {
+    "qid": "Q28940770",
+    "website": "http://www.losev.org.tr/v2/tr/default.asp",
+    "city": ""
+  },
+  "tohum-otizm-vakfi": {
+    "qid": "Q131429924",
+    "website": "https://www.tohumotizm.org.tr",
+    "city": ""
+  },
+  "turkiye-spastik-cocuklar-vakfi": {
+    "qid": "Q131429921",
+    "website": "https://www.tscv.org.tr",
+    "city": ""
+  },
+  "turkiye-omurilik-felclileri-dernegi": {
+    "qid": "Q131429918",
+    "website": "https://www.tofd.org.tr",
+    "city": ""
+  },
+  "tema-vakfi": {
+    "qid": "Q7669991",
+    "website": "https://www.tema.org.tr/",
+    "city": "Levent"
+  },
+  "wwf-turkiye": {
+    "qid": "Q19684042",
+    "website": "https://www.wwf.org.tr",
+    "city": ""
+  },
+  "deniztemiz-dernegi-turmepa": {
+    "qid": "Q131429915",
+    "website": "https://www.turmepa.org.tr",
+    "city": ""
+  },
+  "doga-dernegi": {
+    "qid": "Q6082103",
+    "website": "https://www.dogadernegi.org",
+    "city": ""
+  },
+  "greenpeace-turkiye-iklim-agi": {
+    "qid": "Q6025346",
+    "website": "",
+    "city": ""
+  },
+  "haytap": {
+    "qid": "Q24898",
+    "website": "http://www.haytap.org/",
+    "city": "İstanbul"
+  },
+  "haciko": {
+    "qid": "Q131429892",
+    "website": "https://haciko.org.tr/",
+    "city": ""
+  },
+  "insan-haklari-dernegi": {
+    "qid": "Q343974",
+    "website": "http://www.ihd.org.tr/",
+    "city": "Ankara"
+  },
+  "turkiye-insan-haklari-vakfi": {
+    "qid": "Q1920824",
+    "website": "http://www.tihv.org.tr/",
+    "city": "Ankara"
+  },
+  "mazlumder": {
+    "qid": "Q2120376",
+    "website": "http://www.mazlumder.org/",
+    "city": "Molla Gürani Mahallesi"
+  },
+  "kadin-emegini-degerlendirme-vakfi": {
+    "qid": "Q131429889",
+    "website": "https://www.kedv.org.tr",
+    "city": ""
+  },
+  "turkiye-kadin-girisimciler-dernegi": {
+    "qid": "Q6069099",
+    "website": "",
+    "city": ""
+  },
+  "istanbul-kultur-sanat-vakfi": {
+    "qid": "Q6052802",
+    "website": "https://www.iksv.org/tr",
+    "city": "Beyoğlu"
+  },
+  "haci-omer-sabanci-vakfi": {
+    "qid": "Q5637426",
+    "website": "",
+    "city": ""
+  },
+  "vehbi-koc-vakfi": {
+    "qid": "Q7918404",
+    "website": "",
+    "city": ""
+  },
+  "suna-ve-inan-kirac-vakfi": {
+    "qid": "Q108286287",
+    "website": "https://www.sunaveinankiracvakfi.org.tr",
+    "city": ""
+  },
+  "kodluyoruz-dernegi": {
+    "qid": "Q131429895",
+    "website": "https://www.kodluyoruz.org",
+    "city": ""
+  },
+  "sisterslab": {
+    "qid": "Q131429830",
+    "website": "https://sisterslab.org",
+    "city": ""
+  },
+  "bilim-akademisi-bilim-kahramanlari-dernegi": {
+    "qid": "Q17512817",
+    "website": "https://bilimakademisi.org",
+    "city": "İstanbul"
+  },
+  "turkiye-ucuncu-sektor-vakfi": {
+    "qid": "Q7784954",
+    "website": "https://tusev.org.tr",
+    "city": "İstanbul"
+  },
+  "sivil-toplum-gelistirme-merkezi-dernegi": {
+    "qid": "Q141655763",
+    "website": "",
+    "city": "Ankara"
+  },
+  "acik-acik-dernegi": {
+    "qid": "Q97217777",
+    "website": "https://acikacik.org",
+    "city": ""
+  },
+  "adim-adim-dernegi": {
+    "qid": "Q153410",
+    "website": "https://adimadim.org/",
+    "city": ""
+  },
+  "turkiye-acik-kaynak-platformu": {
+    "qid": "Q118957415",
+    "website": "https://www.turkiyeacikkaynakplatformu.com",
+    "city": ""
+  },
+  "teyit-org-dogruluk-payi": {
+    "qid": "Q98091532",
+    "website": "https://teyit.org/",
+    "city": ""
+  }
+}

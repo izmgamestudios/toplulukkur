@@ -1,0 +1,76 @@
+/* src/app/globals.css */
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fff4ec;
+  --color-brand-100: #ffe3cf;
+  --color-brand-500: #e8590c;
+  --color-brand-600: #d9480f;
+  --color-brand-700: #b8390b;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #e7e5e4;
+  --color-canvas: #fafaf9;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* Leaflet markers and popups (map pins are divIcons: no external marker images) */
+.tk-marker {
+  background: transparent;
+  border: 0;
+}
+.tk-marker span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px 999px 999px 0;
+  transform: rotate(-45deg);
+  background: var(--color-brand-600);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  color: #fff;
+  font: 700 10px/1 var(--font-sans);
+}
+.tk-marker-community span {
+  background: var(--color-ink);
+  border-color: var(--color-brand-500);
+}
+.tk-marker span::first-line {
+  line-height: 1;
+}
+.tk-popup strong {
+  display: block;
+  font-size: 14px;
+}
+.tk-popup-meta {
+  color: var(--color-muted);
+  font-size: 12px;
+  margin: 2px 0 8px;
+}
+.tk-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+.tk-popup-actions a {
+  color: var(--color-brand-700);
+  font-weight: 600;
+}
